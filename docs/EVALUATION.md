@@ -1,6 +1,6 @@
 # WorldOcc-Bench on clip maps
 
-Follow [the asset guide](DATA.md) to prepare the 150 nuScenes validation maps in `maps/val`. The entry point discovers `scene-*.wmap` in lexicographic order. Keep a single split and depth in that directory. No raw annotation file is read during a rollout.
+Use [the 150 prebuilt nuScenes validation maps](DATA.md#download-reconstructed-maps) or [build them locally](DATA.md#1-occ3d-nuscenes). Commands below assume `maps/val`. For the prebuilt collection, replace that path with `maps/WorldOcc-nuScenes/maps`. The entry point discovers `scene-*.wmap` in lexicographic order. Keep a single split and depth in that directory. No raw annotation file is read during a rollout.
 
 ## Recorded traffic
 

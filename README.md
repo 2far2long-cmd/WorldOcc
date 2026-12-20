@@ -21,15 +21,26 @@ The same vehicle crosses the road twice. Coasting produces contact at 0.65 s, be
 
 ### Scene assets
 
-Use the [local build recipes](docs/DATA.md) to generate maps from licensed inputs. The code license does not cover scene data. Keep each collection in a separate directory.
+Download a bundle from **Hugging Face** or [build it locally](docs/DATA.md). Read each dataset card before downloading. The code license does not cover scene data. Keep each collection in a separate directory.
 
-| Source | Coverage | Depth | Terms |
+| Hugging Face dataset | Coverage | Depth | Terms |
 | --- | --- | --- | --- |
-| nuScenes | All 150 validation scenes, 6,019 samples | 16 | [Motional terms](https://www.nuscenes.org/terms-of-use), CC BY-NC-SA 4.0 and [Occ3D notice](https://github.com/Tsinghua-MARS-Lab/Occ3D#license) |
-| PandaSet | Sequences 021, 027 and 095 | 12 | CC BY 4.0 and PandaSet Dataset Terms of Use |
-| KITTI-360 | SSCBench clips from 0000, 0004 and 0005 | 12 | [CC BY-NC-SA 3.0](https://github.com/ai4ce/SSCBench/blob/main/dataset/KITTI-360/README.md#license) |
+| [nuScenes](https://huggingface.co/datasets/HF-Boy/WorldOcc-nuScenes) | All 150 validation scenes, 6,019 samples | 16 | [Motional terms](https://www.nuscenes.org/terms-of-use), CC BY-NC-SA 4.0 and [Occ3D notice](https://github.com/Tsinghua-MARS-Lab/Occ3D#license) |
+| [PandaSet](https://huggingface.co/datasets/HF-Boy/WorldOcc-PandaSet) | Sequences 021, 027 and 095 | 12 | CC BY 4.0 and PandaSet Dataset Terms of Use |
+| [KITTI-360](https://huggingface.co/datasets/HF-Boy/WorldOcc-KITTI-360) | SSCBench clips from 0000, 0004 and 0005 | 12 | [CC BY-NC-SA 3.0](https://github.com/ai4ce/SSCBench/blob/main/dataset/KITTI-360/README.md#license) |
 
 Only the 16-layer nuScenes set is used for the current Bench protocol. The two sample sets support simulator exploration. KITTI-360 retains moving voxels without per-actor IDs. For nuScenes, [register with the data provider](https://www.nuscenes.org/nuscenes) and accept the linked terms before use.
+
+After the [CPU installation](docs/INSTALL.md), download and check the validation set, then run one scene without any checkpoints.
+
+```bash
+python -m pip install -U 'huggingface_hub>=1.0,<2'
+hf download HF-Boy/WorldOcc-nuScenes --repo-type dataset --local-dir maps/WorldOcc-nuScenes
+python -m tools.clip_map.bundle verify maps/WorldOcc-nuScenes/maps
+python scripts/eval_closedloop.py --clip-root maps/WorldOcc-nuScenes/maps --planner gt --n-scenes 1
+```
+
+See [download commands and checks](docs/DATA.md#download-reconstructed-maps) for all three collections.
 
 #### Local-only datasets
 
@@ -53,7 +64,7 @@ python -m tools.clip_map.assets inspect maps/waymo/*.wmap maps/nuplan/*.wmap map
 ### Build and evaluate a scene
 
 1. [Install the CPU stack](docs/INSTALL.md). CUDA is optional for basic rollouts.
-2. [Build maps from local data](docs/DATA.md). The six adapters have different annotation requirements. Start with one scene.
+2. [Download the validation maps](docs/DATA.md#download-reconstructed-maps) or [build them locally](docs/DATA.md#1-occ3d-nuscenes).
 3. [Run closed-loop evaluation](docs/EVALUATION.md) or supply a six-waypoint plan through [WorldOccBenchEnv](worldocc/simulator/clip_env.py).
 4. [Check the model inventory](docs/MODELS.md) for learned planners and traffic policies.
 

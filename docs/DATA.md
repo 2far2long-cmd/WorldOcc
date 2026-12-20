@@ -13,6 +13,46 @@ All commands run from the repository root. Obtain source files from their provid
 
 Only nuScenes validation maps with 16 layers are used by the paper evaluation commands. A successful map conversion does not establish planner accuracy on another dataset.
 
+## Download reconstructed maps
+
+Use the Hugging Face CLI in a separate environment if your model dependencies require an older Hub client. Before downloading, review the terms on each dataset card. Register with [nuScenes](https://www.nuscenes.org/nuscenes) and agree to the [Motional terms](https://www.nuscenes.org/terms-of-use) before using the nuScenes maps. The downloads below are pinned to the verified release commits. Omit the revision only when you want the newest version.
+
+```bash
+python -m pip install -U 'huggingface_hub>=1.0,<2'
+```
+
+### nuScenes
+
+See the [nuScenes](https://huggingface.co/datasets/HF-Boy/WorldOcc-nuScenes) dataset card for source attribution and terms.
+
+```bash
+hf download HF-Boy/WorldOcc-nuScenes --repo-type dataset --revision 3a7c23195353f6fa7b1b92bb7a6fbbece6b7e4c7 \
+  --local-dir maps/WorldOcc-nuScenes
+python -m tools.clip_map.bundle verify maps/WorldOcc-nuScenes/maps
+```
+
+### PandaSet
+
+See the [PandaSet](https://huggingface.co/datasets/HF-Boy/WorldOcc-PandaSet) dataset card for source attribution and terms.
+
+```bash
+hf download HF-Boy/WorldOcc-PandaSet --repo-type dataset --revision a8e0ee4719459ad8e7c765ed0b593a1d4520c7bd \
+  --local-dir maps/WorldOcc-PandaSet
+python -m tools.clip_map.bundle verify maps/WorldOcc-PandaSet/maps
+```
+
+### KITTI-360
+
+See the [KITTI-360](https://huggingface.co/datasets/HF-Boy/WorldOcc-KITTI-360) dataset card for source attribution and terms.
+
+```bash
+hf download HF-Boy/WorldOcc-KITTI-360 --repo-type dataset --revision a7f46135a0c249090c6c9a4377c73760935c90d7 \
+  --local-dir maps/WorldOcc-KITTI-360
+python -m tools.clip_map.bundle verify maps/WorldOcc-KITTI-360/maps
+```
+
+If a mirror is missing a revision, use the official Hugging Face endpoint. The downloaded folder contains the dataset card, license notices and a nested `maps/` directory. Pass that inner directory to the simulator. Use a fresh folder for each version. Verification reopens all maps and checks their inventories, which can take several minutes for nuScenes. On a mismatch, download the pinned version into a new folder. Keep all source notices and terms with the maps.
+
 ## 1. Occ3D-nuScenes
 
 Install the nuScenes devkit in the asset environment. Set `NUS` to the directory containing the official `v1.0-trainval/` tables and `GTS` to the Occ3D directory containing `scene-XXXX/<sample_token>/labels.npz`. The builder reads `semantics` in XYZ order, 200 × 200 × 16, with labels 0–17. It matches the exact sample token, uses the LIDAR_TOP timestamps and extrinsics, and obtains persistent object IDs from the annotations.
@@ -101,7 +141,7 @@ python -m tools.clip_map.assets inspect maps/nuplan/*.wmap
 
 The reader checks the file layout and timeline. The inventory reports a basename, SHA-256, byte count, dimensions, duration, tracks and scripted windows. Inspect a map before distribution. Zero scripted windows is valid for a recorded scene. KITTI-360 and CarlaSC have no track IDs. Inspect results separately for each dataset and preserve the source split.
 
-If a hosted asset is unavailable, run its local recipe. For a potential Hugging Face release, maintain a separate inventory per dataset with the original source, version, terms, split, builder commit and hashes. Only stage explicitly cleared maps. Keep caches, pickles, RGB, checkpoints and unrelated datasets out of the upload directory. No hosting or automatic upload is part of the builders.
+If a hosted asset is unavailable, run its local recipe. For any subsequent Hugging Face release, maintain a separate inventory per dataset with the original source, version, terms, split, builder commit and hashes. Only stage explicitly cleared maps. Keep caches, pickles, RGB, checkpoints and unrelated datasets out of the upload directory. No hosting or automatic upload is part of the builders.
 
 ### Local bundles for optional hosting
 
