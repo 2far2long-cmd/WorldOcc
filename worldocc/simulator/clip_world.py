@@ -319,6 +319,7 @@ class ClipWorldState:
             raise ValueError("A clip requires at least two recorded poses")
         if self.traffic is not None:
             self.traffic.reset(self._clip_level)
+        self.controller.reset()
         # TrafficFrame grids/boxes are scene-specific; never reuse frames from
         # the previous episode after env.reset().
         self._clip_frame_cache = {}

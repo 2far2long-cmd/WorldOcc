@@ -68,6 +68,9 @@ class TrajectoryController:
     """Interface: decode an ego-centred 6-frame plan into a (acc, steer_rate)
     command for one env frame."""
 
+    def reset(self):
+        """Discard episode state. Stateless controllers have nothing to clear."""
+
     def decode(self, state: EgoState, plan) -> tuple:
         raise NotImplementedError
 
@@ -123,6 +126,10 @@ class ILQRController(TrajectoryController):
             self._solver = ILQRSolver(
                 solver_params=ILQRSolverParameters(**fields),
                 warm_start_params=warm_start_params)
+        self.reset()
+
+    def reset(self):
+        # A contact can end an episode partway through the current control block.
         self._controls = None
         self._steps_left = 0
         self._consume_index = 0

@@ -11,7 +11,7 @@ import numpy as np
 from worldocc.simulator.clip_env import WorldOccBenchEnv, DT
 from worldocc.simulator.traj_controller import GtReplayPlanner
 
-PROTOCOL = 'clip-v2'
+PROTOCOL = 'clip-v2.1'
 PLANNERS = ('gt', 'go-straight', 'ego-mlp', 'bev-plus', 'bev-plusplus',
             'resworld', 'resworld-bev-plan', 'ssr', 'diffusion',
             'worldengine-imitation', 'worldengine-rlft', 'occworld')

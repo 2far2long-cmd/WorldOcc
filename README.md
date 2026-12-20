@@ -73,7 +73,7 @@ python -m tools.clip_map.assets inspect maps/waymo/*.wmap maps/nuplan/*.wmap map
 
 ### Scope
 
-This code implements the **clip-v2** protocol. The original paper used a retired per-frame transition. Its tables and timing results describe that earlier implementation. This release does not reproduce those numbers. [Validation status](docs/RELEASE.md) distinguishes simulator tests, model integration and full evaluation.
+This code implements the **clip-v2.1** protocol. The original paper used a retired per-frame transition. Its tables and timing results describe that earlier implementation. This release does not reproduce those numbers. [Validation status](docs/RELEASE.md) distinguishes simulator tests, model integration and full evaluation.
 
 Scene reconstruction uses observations from the full recording, including later frames. Recorded actors use logged motion. The scene has finite spatial support, and interventions cannot establish the ground truth of an unobserved outcome. Dynamic coverage depends on each dataset's annotations. This is an offline simulation benchmark.
 

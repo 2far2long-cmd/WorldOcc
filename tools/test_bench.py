@@ -17,6 +17,31 @@ def test_crossing():
     main()
 
 
+def test_ilqr_episode_isolation(tmp_path, monkeypatch):
+    """A mid-decision collision must not shift the next rollout's controls."""
+    from worldocc.simulator.clip_env import WorldOccBenchEnv as ClipEnv
+    from worldocc.simulator import clip_world
+
+    path = tmp_path / 'crossing.wmap'
+    path.touch()
+    monkeypatch.setattr(clip_world, 'load_clip_map', lambda _: crossing())
+    batch = dict(clip_map_path=path)
+    reused = ClipEnv(iter([batch, batch]))
+    first = evaluate(reused, None, 'go-straight')
+    assert first['term'] == 'collision'
+    assert first['ticks'] % clip_world.TICKS_PER_FRAME != 0
+    # Change the requested motion so a stale straight command is observable.
+    turn = np.column_stack((4. * np.arange(1, 7), .25 * np.arange(1, 7)**2))
+
+    def start(env):
+        env.reset()
+        info = env.step(turn)[-1]
+        return info['world_pose']
+
+    fresh = ClipEnv(iter([batch]))
+    np.testing.assert_array_equal(start(reused), start(fresh))
+
+
 def test_no_fallback():
     with pytest.raises(ValueError):
         WorldOccBenchEnv(iter([]), sim_backend='frame')

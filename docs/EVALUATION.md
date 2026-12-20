@@ -2,6 +2,8 @@
 
 Use [the 150 prebuilt nuScenes validation scenes](DATA.md#download-reconstructed-scenes) or [build them locally](DATA.md#1-occ3d-nuscenes). Commands below assume `maps/val`. For the prebuilt collection, replace that path with `data/WorldOcc/nuScenes/maps`. The entry point discovers `scene-*.wmap` in lexicographic order. Keep a single split and depth in that directory. No raw annotation file is read during a rollout.
 
+Use a fresh output directory for **clip-v2.1**. During clip-v2 runs, early termination could leave unused iLQR commands for the next scene. Recompute scores and closed-loop timings when migrating. Reconstructed scenes and checkpoints are unchanged.
+
 ## Recorded traffic
 
 ```bash

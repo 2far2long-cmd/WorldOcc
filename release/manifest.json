@@ -7,8 +7,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 311,
-      "sha256": "b88e47a2ad6c40e43fb5fd204f2e9bb74e7cf9e663eb41491f6740b94cde91db"
+      "bytes": 471,
+      "sha256": "4795f5ad17f81af04619234e44bb0de9ec04ac8f56b3a7c56a84b1cc7d8282fd"
     },
     {
       "path": "CITATION.cff",
@@ -52,8 +52,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6403,
-      "sha256": "60b409a223fc56166d00fd9c851132fe5e97400246c04e1d3fd9c51e88fbb28d"
+      "bytes": 6405,
+      "sha256": "717b519ad4f8e2c2b14b2f713eda2633e18327c3e19e7259ac21e334baad6648"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -142,13 +142,13 @@
     },
     {
       "path": "docs/DATA.md",
-      "bytes": 16501,
-      "sha256": "d67343ef6afab1cb3ba723b8d4fe6e3ee50e51e3cb0469e83b7f0cc5893fd100"
+      "bytes": 16503,
+      "sha256": "ab6da0b84369a83e1e1dd1170f358a541937b10158415fbee86c7f72c0447a6f"
     },
     {
       "path": "docs/EVALUATION.md",
-      "bytes": 5445,
-      "sha256": "74f40c2176604ed2416572c7b61c83e52db97e6e96bc3302e37462eac109e2d4"
+      "bytes": 5695,
+      "sha256": "7cd17e1cfd5ff25d6ac4eb08a309e97c15770f1314dc1ea41e39b8c6c204f9cf"
     },
     {
       "path": "docs/INSTALL.md",
@@ -162,8 +162,8 @@
     },
     {
       "path": "docs/RELEASE.md",
-      "bytes": 1328,
-      "sha256": "bc24a0efeefe58bb9e135d7cbdedcd066cd03f67a38f0329cb7c99b00cdc068d"
+      "bytes": 1330,
+      "sha256": "944336f6dcba61e80905ff68da479cc7b21322e59e969b1b7b661b8cee87a14d"
     },
     {
       "path": "examples/__init__.py",
@@ -1177,8 +1177,8 @@
     },
     {
       "path": "tools/test_bench.py",
-      "bytes": 2416,
-      "sha256": "324ebc579f6389ee6da4185a12514e101d133b3ee1de98671643a880dc59cceb"
+      "bytes": 3394,
+      "sha256": "5981e0fc552d10fdcbf68243409cf7897da582655fc73ba6dd0f10ba4b6d4e85"
     },
     {
       "path": "tools/test_clip_map.py",
@@ -1222,8 +1222,8 @@
     },
     {
       "path": "worldocc/eval/closedloop/runner.py",
-      "bytes": 10983,
-      "sha256": "4f236e657f7fd561cdf4549ad715eb0f4ad6c9928c310d2187a877e9bb77e2be"
+      "bytes": 10985,
+      "sha256": "31c26475656a7c9ef816af99e02de77e57fedf9c1013a6ff392046ac777891ac"
     },
     {
       "path": "worldocc/metrics/__init__.py",
@@ -1322,8 +1322,8 @@
     },
     {
       "path": "worldocc/simulator/clip_world.py",
-      "bytes": 26075,
-      "sha256": "95ce6ded7152193e12bbeb6814a728c240bb12bdc81d8bdf17e2d411af087ab4"
+      "bytes": 26107,
+      "sha256": "a37ac6c2823dda064a2d79cfa7a44dd5354aa19b3c1743eadff6e11fc3df2c19"
     },
     {
       "path": "worldocc/simulator/ilqr/__init__.py",
@@ -1357,8 +1357,8 @@
     },
     {
       "path": "worldocc/simulator/traj_controller.py",
-      "bytes": 13444,
-      "sha256": "ef079a17dbb7d61d023037483c095d81fa9a376f84d195d570d4ffc88eecec68"
+      "bytes": 13673,
+      "sha256": "ca6f923f28620416efb7156abd36b143b9f4f2ba49017d8cac924e43f685dc88"
     },
     {
       "path": "worldocc/simulator/world.py",
