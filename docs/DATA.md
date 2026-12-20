@@ -15,43 +15,52 @@ Only nuScenes validation maps with 16 layers are used by the paper evaluation co
 
 ## Download reconstructed maps
 
-Use the Hugging Face CLI in a separate environment if your model dependencies require an older Hub client. Before downloading, review the terms on each dataset card. Register with [nuScenes](https://www.nuscenes.org/nuscenes) and agree to the [Motional terms](https://www.nuscenes.org/terms-of-use) before using the nuScenes maps. The downloads below are pinned to the verified release commits. Omit the revision only when you want the newest version.
+Use the Hugging Face CLI in a separate environment if your model dependencies require an older Hub client. All three collections share [one Hugging Face repository](https://huggingface.co/datasets/HF-Boy/WorldOcc). Before downloading, review the [terms for each folder](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md). Register with [nuScenes](https://www.nuscenes.org/nuscenes) and agree to the [Motional terms](https://www.nuscenes.org/terms-of-use) before using the nuScenes maps. The downloads below are pinned to one verified release commit. Omit the revision only when you want the newest version.
 
 ```bash
 python -m pip install -U 'huggingface_hub>=1.0,<2'
 ```
 
-### nuScenes
-
-See the [nuScenes](https://huggingface.co/datasets/HF-Boy/WorldOcc-nuScenes) dataset card for source attribution and terms.
+### All collections
 
 ```bash
-hf download HF-Boy/WorldOcc-nuScenes --repo-type dataset --revision 3a7c23195353f6fa7b1b92bb7a6fbbece6b7e4c7 \
-  --local-dir maps/WorldOcc-nuScenes
-python -m tools.clip_map.bundle verify maps/WorldOcc-nuScenes/maps
+hf download HF-Boy/WorldOcc --repo-type dataset --revision 9f43c9be44852885537ebefa57e65395cff9f908 \
+  --local-dir data/WorldOcc
+```
+
+To download one collection instead, use one of the following commands. The case-sensitive folder filter includes the license notices and inventory.
+
+### nuScenes
+
+See the [nuScenes](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/nuScenes/README.md) folder README for source attribution and terms.
+
+```bash
+hf download HF-Boy/WorldOcc --repo-type dataset --include 'nuScenes/*' --revision 9f43c9be44852885537ebefa57e65395cff9f908 \
+  --local-dir data/WorldOcc
+python -m tools.clip_map.bundle verify data/WorldOcc/nuScenes/maps
 ```
 
 ### PandaSet
 
-See the [PandaSet](https://huggingface.co/datasets/HF-Boy/WorldOcc-PandaSet) dataset card for source attribution and terms.
+See the [PandaSet](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/PandaSet/README.md) folder README for source attribution and terms.
 
 ```bash
-hf download HF-Boy/WorldOcc-PandaSet --repo-type dataset --revision a8e0ee4719459ad8e7c765ed0b593a1d4520c7bd \
-  --local-dir maps/WorldOcc-PandaSet
-python -m tools.clip_map.bundle verify maps/WorldOcc-PandaSet/maps
+hf download HF-Boy/WorldOcc --repo-type dataset --include 'PandaSet/*' --revision 9f43c9be44852885537ebefa57e65395cff9f908 \
+  --local-dir data/WorldOcc
+python -m tools.clip_map.bundle verify data/WorldOcc/PandaSet/maps
 ```
 
 ### KITTI-360
 
-See the [KITTI-360](https://huggingface.co/datasets/HF-Boy/WorldOcc-KITTI-360) dataset card for source attribution and terms.
+See the [KITTI-360](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/KITTI-360/README.md) folder README for source attribution and terms.
 
 ```bash
-hf download HF-Boy/WorldOcc-KITTI-360 --repo-type dataset --revision a7f46135a0c249090c6c9a4377c73760935c90d7 \
-  --local-dir maps/WorldOcc-KITTI-360
-python -m tools.clip_map.bundle verify maps/WorldOcc-KITTI-360/maps
+hf download HF-Boy/WorldOcc --repo-type dataset --include 'KITTI-360/*' --revision 9f43c9be44852885537ebefa57e65395cff9f908 \
+  --local-dir data/WorldOcc
+python -m tools.clip_map.bundle verify data/WorldOcc/KITTI-360/maps
 ```
 
-If a mirror is missing a revision, use the official Hugging Face endpoint. The downloaded folder contains the dataset card, license notices and a nested `maps/` directory. Pass that inner directory to the simulator. Use a fresh folder for each version. Verification reopens all maps and checks their inventories, which can take several minutes for nuScenes. On a mismatch, download the pinned version into a new folder. Keep all source notices and terms with the maps.
+If a mirror is missing a revision, use the official Hugging Face endpoint. Each dataset folder under `data/WorldOcc/` contains a README, license notices and a nested `maps/` directory. Pass that inner directory to the simulator. Use a fresh folder for each version. Verification reopens all maps and checks their inventories, which can take several minutes for nuScenes. On a mismatch, download the pinned version into a new folder. Keep all source notices and terms with the maps.
 
 ## 1. Occ3D-nuScenes
 

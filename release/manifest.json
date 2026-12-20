@@ -52,8 +52,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5705,
-      "sha256": "030da68d3fcffa0fd7ecb9beacb8c9b72201cce6fe0d6e81ec0f4af2723e1468"
+      "bytes": 5863,
+      "sha256": "80b54bb4c5d3dcdfcba262ff5999684eaf9895b5f8095cceaa2d51c1b3e2a80b"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -142,13 +142,13 @@
     },
     {
       "path": "docs/DATA.md",
-      "bytes": 14332,
-      "sha256": "2f782813e595a460f7e2af34dd24a5562960cdb3c1d4033303ef774a4a49b285"
+      "bytes": 14909,
+      "sha256": "672dd502f1377e0719a76c3661081ec2389f8ed0c37140615921905d39a1779b"
     },
     {
       "path": "docs/EVALUATION.md",
       "bytes": 5402,
-      "sha256": "d4d2920da3b28be5c494a3c0af7640ec75662761ae0e5b9b683a5b34c5f28afd"
+      "sha256": "1445587f091aee5b089f6dabb63fdbcbe4754a08de30d5bb1b43dc7b1547d964"
     },
     {
       "path": "docs/INSTALL.md",
