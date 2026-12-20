@@ -52,8 +52,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2629,
-      "sha256": "d0a09334ce3d48a2683c71a7d345be3889d4174890dd23b24d3c39e064559fc6"
+      "bytes": 4908,
+      "sha256": "9c8a6e9705cfb2433fbb5df462e102dc89b4e2a942d28a53b23c0f025d0ae8a1"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -142,8 +142,8 @@
     },
     {
       "path": "docs/DATA.md",
-      "bytes": 11591,
-      "sha256": "f306b7aac53fa4bc426cc4677d48f61d9a8f4621a0d320b50c841456b7fd239c"
+      "bytes": 12203,
+      "sha256": "6626c1b2196c10ea30efa76bf6c9fa5afe81c9db3bb0d8d9526b03f5bdca66d8"
     },
     {
       "path": "docs/EVALUATION.md",

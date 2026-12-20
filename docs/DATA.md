@@ -1,6 +1,6 @@
 # Build scene assets locally
 
-All commands run from the repository root. Obtain source files from their providers under the terms for your use. This workflow makes no network requests. Only load trusted pickle files and checkpoints. The default output contains occupancy and motion, with no RGB images. Use a separate directory for each dataset, split and depth.
+All commands run from the repository root. Obtain source files from their providers under the terms for your use. The local builders make no network requests. Only load trusted pickle files and checkpoints. The default output contains occupancy and motion, with no RGB images. Use a separate directory for each dataset, split and depth.
 
 | Input | Builder | Motion | Output |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Expect 150 maps. For a mini installation use `--split mini_val` and matching lab
 
 ## 2. Occ3D-Waymo
 
-Start with the processed validation split and its synchronized KITTI-style Waymo info pickle. The adapter expects `validation/007/000_04.npz`, `001_04.npz` and so on, with `voxel_label` and a 4 × 4 `ego2global` matrix. The info list must have `image.image_idx % 1000000 = 1000 × scene + frame`, `annos` (name, location, dimensions in length/height/width order, rotation_y), and `calib` (Tr_velo_to_cam and R0_rect, both 4 × 4). The raw Waymo TFRecords alone do not satisfy this interface.
+Register with [Waymo](https://waymo.com/open/), accept the [Waymo Dataset License](https://waymo.com/open/terms/) and read the [Occ3D terms](https://github.com/Tsinghua-MARS-Lab/Occ3D#license). Keep generated maps local. Start with the processed validation split and its synchronized KITTI-style Waymo info pickle. The adapter expects `validation/007/000_04.npz`, `001_04.npz` and so on, with `voxel_label` and a 4 × 4 `ego2global` matrix. The info list must have `image.image_idx % 1000000 = 1000 × scene + frame`, `annos` (name, location, dimensions in length/height/width order, rotation_y), and `calib` (Tr_velo_to_cam and R0_rect, both 4 × 4). The raw Waymo TFRecords alone do not satisfy this interface.
 
 ```bash
 python -m tools.clip_map.assets waymo --scene 7 --source /path/to/occ3d-waymo \
@@ -52,7 +52,7 @@ The conversion associates same-class boxes across adjacent observations with a 3
 
 ## 3. nuPlan-Occupancy and OpenScene
 
-Use processed dense 0.5 m occupancy, one `<sample_token>.npz` under the source tree per sample. The `occ` array must be 200 × 200 × 16 with origin (−50, −50, −3) m. The input is distinct from the 0.125 m sparse format. Supply a matching OpenScene log pickle containing time-ordered records with token, timestamp in microseconds, sample_prev, sample_next, ego2global, identity lidar2ego, and anns containing track_tokens, gt_boxes and gt_names. Boxes are ego-aligned XYZ, length, width, height, yaw. Choose a contiguous 2 Hz range and a local numeric scene ID.
+Check the [nuPlan terms](https://www.nuscenes.org/terms-of-use), [OpenScene data license](https://github.com/OpenDriveLab/OpenScene#license-and-citation) and permissions for the [occupancy labels](https://huggingface.co/datasets/Arlolo0/Nuplan-Occupancy) separately. Use processed dense 0.5 m occupancy, one `<sample_token>.npz` under the source tree per sample. The `occ` array must be 200 × 200 × 16 with origin (−50, −50, −3) m. The input is distinct from the 0.125 m sparse format. Supply a matching OpenScene log pickle containing time-ordered records with token, timestamp in microseconds, sample_prev, sample_next, ego2global, identity lidar2ego, and anns containing track_tokens, gt_boxes and gt_names. Boxes are ego-aligned XYZ, length, width, height, yaw. Choose a contiguous 2 Hz range and a local numeric scene ID.
 
 ```bash
 python -m tools.clip_map.assets nuplan --scene 77 --source /path/to/dense-occ \
@@ -86,7 +86,7 @@ A full eight-second log yields 16 keyframes, 7.5 seconds between endpoints. KITT
 
 ## 6. CarlaSC
 
-Provide the Cartesian Test directory containing `Town10_Light/cartesian/poses.txt` (one flattened 3 × 4 transform per frame) and `evaluation/001580.label` etc. under the same cartesian folder. Labels are uint32 arrays of size 128 × 128 × 8. The presets sample 40 frames at stride five starting at Light 1580, Medium 620 or Heavy 760.
+Obtain the [CarlaSC Cartesian Test split](https://umich-curly.github.io/CarlaSC.github.io/download/) from its provider. Provide the Cartesian Test directory containing `Town10_Light/cartesian/poses.txt` (one flattened 3 × 4 transform per frame) and `evaluation/001580.label` etc. under the same cartesian folder. Labels are uint32 arrays of size 128 × 128 × 8. The presets sample 40 frames at stride five starting at Light 1580, Medium 620 or Heavy 760.
 
 ```bash
 python -m tools.clip_map.carlasc carlasc-light --source /path/to/Cartesian/Test --out maps/carla

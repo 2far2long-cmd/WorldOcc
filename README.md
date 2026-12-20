@@ -19,6 +19,37 @@ python -m examples.clip_smoke
 
 The same vehicle crosses the road twice. Coasting produces contact at 0.65 s, between two decisions. Braking avoids contact through the end of the three-second clip. The example uses a synthetic scene and needs no downloads beyond NumPy.
 
+### Scene assets
+
+Use the [local build recipes](docs/DATA.md) to generate maps from licensed inputs. The code license does not cover scene data. Keep each collection in a separate directory.
+
+| Source | Coverage | Depth | Terms |
+| --- | --- | --- | --- |
+| nuScenes | All 150 validation scenes, 6,019 samples | 16 | [Motional terms](https://www.nuscenes.org/terms-of-use), CC BY-NC-SA 4.0 and [Occ3D notice](https://github.com/Tsinghua-MARS-Lab/Occ3D#license) |
+| PandaSet | Sequences 021, 027 and 095 | 12 | CC BY 4.0 and PandaSet Dataset Terms of Use |
+| KITTI-360 | SSCBench clips from 0000, 0004 and 0005 | 12 | [CC BY-NC-SA 3.0](https://github.com/ai4ce/SSCBench/blob/main/dataset/KITTI-360/README.md#license) |
+
+Only the 16-layer nuScenes set is used for the current Bench protocol. The two sample sets support simulator exploration. KITTI-360 retains moving voxels without per-actor IDs. For nuScenes, [register with the data provider](https://www.nuscenes.org/nuscenes) and accept the linked terms before use.
+
+#### Local-only datasets
+
+The following maps are not distributed here. Use your own authorized inputs. Run the examples from the checkout root and replace the source paths. The linked recipes describe the expected layouts and input metadata.
+
+| Dataset | Input preparation | Builder |
+| --- | --- | --- |
+| [Occ3D-Waymo](docs/DATA.md#2-occ3d-waymo) | Processed validation labels and matching KITTI-style box metadata | [Waymo adapter](tools/clip_map/waymo.py) |
+| [nuPlan](docs/DATA.md#3-nuplan-occupancy-and-openscene) | Dense 0.5 m occupancy and an aligned OpenScene log | [nuPlan adapter](tools/clip_map/nuplan.py) |
+| [CarlaSC](docs/DATA.md#6-carlasc) | Cartesian Test labels and poses | [CarlaSC builder](tools/clip_map/carlasc.py) |
+
+```bash
+python -m tools.clip_map.assets waymo --scene 7 --source /path/to/occ3d-waymo \
+  --metadata /path/to/waymo_infos_val.pkl --out maps/waymo
+python -m tools.clip_map.assets nuplan --scene 77 --source /path/to/dense-occ \
+  --metadata /path/to/log.pkl --start 0 --length 40 --out maps/nuplan
+python -m tools.clip_map.carlasc carlasc-light --source /path/to/Cartesian/Test --out maps/carla
+python -m tools.clip_map.assets inspect maps/waymo/*.wmap maps/nuplan/*.wmap maps/carla/*.wmap
+```
+
 ### Build and evaluate a scene
 
 1. [Install the CPU stack](docs/INSTALL.md). CUDA is optional for basic rollouts.
@@ -34,4 +65,4 @@ Maps use observations from the full recording, including later frames. Recorded 
 
 ### Citation and licensing
 
-See [CITATION.cff](CITATION.cff) for the paper and authors. The [MIT license](LICENSE) covers WorldOcc contributions. [Third-party notices](THIRD_PARTY_NOTICES.md) describe adapted code. Dataset terms and model terms remain separate. No maps, sensor images, annotations or weights are bundled.
+See [CITATION.cff](CITATION.cff) for the paper and authors. The [MIT license](LICENSE) covers WorldOcc contributions. [Third-party notices](THIRD_PARTY_NOTICES.md) describe adapted code. Dataset terms and model terms remain separate. The Git repository contains no recorded maps, sensor images, annotations or weights.
