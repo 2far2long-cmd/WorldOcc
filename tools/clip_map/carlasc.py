@@ -1,4 +1,4 @@
-"""Package a CarlaSC Cartesian Test clip as a WorldOcc Drive clip map.
+"""Package a CarlaSC Cartesian Test clip as a WorldOcc occupancy scene.
 
 CarlaSC frames are ego-centred 128 x 128 x 8 semantic grids at 0.4 m and
 10 Hz.  The Test split has no box/track annotations, so moving vehicles are

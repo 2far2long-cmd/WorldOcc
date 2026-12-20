@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "worldocc"
 version = "0.1.0.dev0"
-description = "Counterfactual simulation and closed-loop evaluation on reconstructed occupancy maps"
+description = "Counterfactual simulation and closed-loop evaluation on reconstructed 3D occupancy scenes"
 readme = "README.md"
 requires-python = ">=3.8"
 dynamic = ["dependencies"]

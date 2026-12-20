@@ -1,8 +1,8 @@
-"""Build 16-layer whole-clip maps for nuScenes val Bench scenes.
+"""Reconstruct 16-layer occupancy scenes for the nuScenes validation split.
 
-The browser demo scenes keep their 12-layer assets; the Python Bench maps use
+The browser demo scenes keep their 12-layer assets; the Python Bench scenes use
 the same v3 ``.wmap`` format with the full Occ3D depth of 16 and the same
-static-map + actor-timeline semantics.  Run on a machine with the licensed
+static occupancy and actor timeline conventions.  Run on a machine with the licensed
 nuScenes Occ3D validation directory, e.g.:
 
     python -m tools.clip_map.build_bench --out /path/maps --workers 8

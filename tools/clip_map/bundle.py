@@ -1,4 +1,4 @@
-"""Stage selected maps locally or verify a downloaded directory. No network I/O."""
+"""Stage selected occupancy scenes locally or verify a downloaded directory. No network I/O."""
 import argparse
 import json
 import os
@@ -17,10 +17,10 @@ INDEX = "inventory.json"
 
 def validate_names(dataset, names):
     if not names or len(names) != len(set(names)):
-        raise ValueError("Supply a nonempty list of unique map files")
+        raise ValueError("Supply a nonempty list of unique scene files")
     for name in names:
         if not re.fullmatch(PREFIX[dataset] + r"[a-zA-Z0-9_-]+\.wmap", name):
-            raise ValueError(f"Unexpected {dataset} map name: {name}")
+            raise ValueError(f"Unexpected {dataset} scene name: {name}")
 
 
 def verify(root):
@@ -33,7 +33,7 @@ def verify(root):
     for item in rows:
         p = root / item["file"]
         if p.is_symlink() or not p.is_file() or inspect(p) != item:
-            raise ValueError(f"Map differs from inventory: {p.name}")
+            raise ValueError(f"Scene differs from inventory: {p.name}")
     return len(names)
 
 
@@ -54,7 +54,8 @@ def stage(files, dest, dataset, split, source, terms, revision):
             target = root / path.name
             shutil.copyfile(path, target)
             rows.append(inspect(target))
-        inventory = dict(dataset=dataset, split=split, source=source, terms=terms,
+        inventory = dict(asset_type="reconstructed_3d_occupancy_scene",
+                         dataset=dataset, split=split, source=source, terms=terms,
                          builder_revision=revision, maps=rows)
         (root / INDEX).write_text(json.dumps(inventory, indent=2) + "\n")
         n = verify(root)
@@ -78,7 +79,7 @@ def main():
                       args.source, args.terms, args.revision)
     else:
         count = verify(args.directory)
-    print(f"Verified {count} maps")
+    print(f"Verified {count} scenes")
 
 
 if __name__ == "__main__":

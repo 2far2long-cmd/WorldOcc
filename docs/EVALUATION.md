@@ -1,6 +1,6 @@
-# WorldOcc-Bench on clip maps
+# WorldOcc-Bench on reconstructed occupancy scenes
 
-Use [the 150 prebuilt nuScenes validation maps](DATA.md#download-reconstructed-maps) or [build them locally](DATA.md#1-occ3d-nuscenes). Commands below assume `maps/val`. For the prebuilt collection, replace that path with `data/WorldOcc/nuScenes/maps`. The entry point discovers `scene-*.wmap` in lexicographic order. Keep a single split and depth in that directory. No raw annotation file is read during a rollout.
+Use [the 150 prebuilt nuScenes validation scenes](DATA.md#download-reconstructed-scenes) or [build them locally](DATA.md#1-occ3d-nuscenes). Commands below assume `maps/val`. For the prebuilt collection, replace that path with `data/WorldOcc/nuScenes/maps`. The entry point discovers `scene-*.wmap` in lexicographic order. Keep a single split and depth in that directory. No raw annotation file is read during a rollout.
 
 ## Recorded traffic
 
@@ -42,7 +42,7 @@ python scripts/bench_3level.py --clip-root maps/val --out-root results
 python scripts/bench_3level.py --clip-root maps/val --out-root results --summary-only
 ```
 
-The default driver runs 12 planners, one Recorded cell and 40 cells per learned mode per planner. Spatial selects up to 1, 2 or 4 actors at one start. Temporal makes up to 1, 2, 4, 8 or 16 attempts at distinct starts. Both use seeds 1–5. Selection is seeded by scene ID and seed, using the reference route and class-dependent reach for matched candidates. An early stop, missing track or insufficient candidates can reduce realized counts. Selected tracks stay controlled until termination. Unselected actors advance on the scene clock. The 972 cells cover 145,800 episodes. Use a separate output root for each protocol, checkpoint set and split. Interrupted runs can resume completed cells. The driver checks planner, mode, seed, schedule, scene count and map digests. Keep code and weights fixed across resumes.
+The default driver runs 12 planners, one Recorded cell and 40 cells per learned mode per planner. Spatial selects up to 1, 2 or 4 actors at one start. Temporal makes up to 1, 2, 4, 8 or 16 attempts at distinct starts. Both use seeds 1–5. Selection is seeded by scene ID and seed, using the reference route and class-dependent reach for matched candidates. An early stop, missing track or insufficient candidates can reduce realized counts. Selected tracks stay controlled until termination. Unselected actors advance on the scene clock. The 972 cells cover 145,800 episodes. Use a separate output root for each protocol, checkpoint set and split. Interrupted runs can resume completed cells. The driver checks planner, mode, seed, schedule, scene count and scene digests. Keep code and weights fixed across resumes.
 
 To split a cell, use disjoint `--skip` and `--n-scenes` ranges and a distinct `--out-json` for each. Combine only matching shards with `python scripts/eval_closedloop.py --combine results/gt/s*.json --out-json results/gt.json`.
 
@@ -50,7 +50,7 @@ To split a cell, use disjoint `--skip` and `--n-scenes` ranges and a distinct `-
 
 A rollout stops at contact, loss of whole-scene support or clip end. There is no distance-to-reference cutoff. Per-step PDMS is NC × DAC × (5 × TTC + 2 × comfort) / 7. The WorldOcc-Score in the summary is 100 times the mean of each episode's mean PDMS multiplied by its own route completion. Individual diagnostic components and the per-scene driving_score stay in [0, 1]. Each complete schedule/count/seed cell has equal weight within its mode. Average the three mode scores with equal weights for the overall score.
 
-DAC uses observed ground. TTC uses future boxes at 0.5 s and 1 s. Recorded traffic can query the logged map timeline after an early stop. Controlled traffic uses the realized box history up to termination. Unavailable horizons add no conflict and are counted in `ttc_missing_horizons`. Report missing coverage when comparing settings. The protocol differs from the original publication.
+DAC uses observed ground. TTC uses future boxes at 0.5 s and 1 s. Recorded traffic can query the recorded traffic timeline after an early stop. Controlled traffic uses the realized box history up to termination. Unavailable horizons add no conflict and are counted in `ttc_missing_horizons`. Report missing coverage when comparing settings. The protocol differs from the original publication.
 
 ## Timing
 
@@ -59,4 +59,4 @@ python -m tools.bench_clip --clip-root maps/val --n-scenes 10 --out cpu.json
 python -m tools.bench_clip_gpu --clip-root maps/val --n-scenes 10 --out cuda.json
 ```
 
-The CPU script warms up on the first map, then times GT-Following from the first plan to the last observation, excluding reset, offline map building and scoring. It separately times observation rendering on the driven poses with cached traffic frames. The CUDA microbenchmark compares dense labels with the reference renderer and times resident static-grid, residual and live-layer sampling at 30 poses. It excludes actor preparation, transfers, control, collision checking and scoring. It is a standalone operator benchmark. The rollout path uses the CPU sampler. Decisions per wall second, physics ticks and rendered browser frames have different meanings.
+The CPU script warms up on the first scene, then times GT-Following from the first plan to the last observation, excluding reset, offline scene reconstruction and scoring. It separately times observation rendering on the driven poses with cached traffic frames. The CUDA microbenchmark compares dense labels with the reference renderer and times resident static-grid, residual and live-layer sampling at 30 poses. It excludes actor preparation, transfers, control, collision checking and scoring. It is a standalone operator benchmark. The rollout path uses the CPU sampler. Decisions per wall second, physics ticks and rendered browser frames have different meanings.

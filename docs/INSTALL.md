@@ -1,6 +1,6 @@
 # Installation
 
-Run the commands from a source checkout. Use a fresh environment for map building and CPU evaluation. A tested combination is Python 3.9, NumPy 1.23.5, SciPy 1.10.1, Numba 0.60.0 and Shapely 2.0.7.
+Run the commands from a source checkout. Use a fresh environment for scene reconstruction and CPU evaluation. A tested combination is Python 3.9, NumPy 1.23.5, SciPy 1.10.1, Numba 0.60.0 and Shapely 2.0.7.
 
 ```bash
 python -m venv .venv
@@ -10,7 +10,7 @@ python -m examples.clip_smoke
 python -m pytest -q tools/test_bench.py tools/test_assets.py tools/test_clip_map.py
 ```
 
-The synthetic tests run without data. Drive parity tests skip if their specific local map fixtures are missing. [Asset preparation](DATA.md) explains optional provider dependencies. Run CLI modules from the source directory even when the library is installed.
+The synthetic tests run without data. Drive parity tests skip if their specific local scene fixtures are missing. [Asset preparation](DATA.md) explains optional provider dependencies. Run CLI modules from the source directory even when the library is installed.
 
 ## Learned planners and actor policies
 

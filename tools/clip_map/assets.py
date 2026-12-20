@@ -1,4 +1,4 @@
-"""Pack local data, or validate an existing map and print its inventory."""
+"""Pack local data, or validate a reconstructed occupancy scene and print its inventory."""
 import argparse
 import hashlib
 import json
@@ -12,7 +12,7 @@ from .build_bench import build_scene
 def inspect(p):
     m = load_clip_map(p)
     if m.id != p.stem or not len(m.route) >= 2 or len(m.timeline) != m.period+1:
-        raise ValueError("Inconsistent map identity or timeline")
+        raise ValueError("Inconsistent scene identity or timeline")
     return dict(file=p.name, bytes=p.stat().st_size, sha256=hashlib.sha256(p.read_bytes()).hexdigest(),
                 shape=[*map(int, m.shape), m.depth], duration=m.period/20,
                 tracks=len(m.meta.get("actors", [])), windows=len(m.meta.get("windows", [])))

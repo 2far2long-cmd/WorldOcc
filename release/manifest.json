@@ -52,8 +52,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6118,
-      "sha256": "c1486996d5619a92443ee426b2984d73a0430d01ca8d617d5a611d2fce686b31"
+      "bytes": 6403,
+      "sha256": "60b409a223fc56166d00fd9c851132fe5e97400246c04e1d3fd9c51e88fbb28d"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -142,18 +142,18 @@
     },
     {
       "path": "docs/DATA.md",
-      "bytes": 16212,
-      "sha256": "93d8a9759fd2ca020da8e97d04f627c5e2a39c7825d788daaab8b6fdc878b614"
+      "bytes": 16501,
+      "sha256": "d67343ef6afab1cb3ba723b8d4fe6e3ee50e51e3cb0469e83b7f0cc5893fd100"
     },
     {
       "path": "docs/EVALUATION.md",
-      "bytes": 5402,
-      "sha256": "1445587f091aee5b089f6dabb63fdbcbe4754a08de30d5bb1b43dc7b1547d964"
+      "bytes": 5445,
+      "sha256": "74f40c2176604ed2416572c7b61c83e52db97e6e96bc3302e37462eac109e2d4"
     },
     {
       "path": "docs/INSTALL.md",
-      "bytes": 1372,
-      "sha256": "db22f44806dc6e45984f4abd98c2544c157941112022516a4bebe6098094f81a"
+      "bytes": 1382,
+      "sha256": "0023217b0fbbb29c7bb4d53a46568f48ea61f7f86473b33b756e7f507a4e9687"
     },
     {
       "path": "docs/MODELS.md",
@@ -162,8 +162,8 @@
     },
     {
       "path": "docs/RELEASE.md",
-      "bytes": 1320,
-      "sha256": "539c7de11f7ac6e484681e0eb4abbebdbd5027f029a22dd9fa749ca88d70e5ed"
+      "bytes": 1328,
+      "sha256": "bc24a0efeefe58bb9e135d7cbdedcd066cd03f67a38f0329cb7c99b00cdc068d"
     },
     {
       "path": "examples/__init__.py",
@@ -1042,8 +1042,8 @@
     },
     {
       "path": "pyproject.toml",
-      "bytes": 715,
-      "sha256": "2ecec15d5781df92a8927ad94e287237b409da6a859da593b6814c0c0b355c63"
+      "bytes": 720,
+      "sha256": "4e83c8eaced4f6816e7f9f1d0358a0f699a8dac69edbee7e01c82acbea9d7fe7"
     },
     {
       "path": "release/checkpoints.json",
@@ -1112,8 +1112,8 @@
     },
     {
       "path": "tools/clip_map/assets.py",
-      "bytes": 2825,
-      "sha256": "a3604fa68532fa873e3ab88153222244e8f81ff93fba86979487e05e0ed89f40"
+      "bytes": 2843,
+      "sha256": "6424ed4185a0597e3276b16f40ef37c50a8a09d66052cd162dbdb513b774b9b4"
     },
     {
       "path": "tools/clip_map/build.py",
@@ -1122,23 +1122,23 @@
     },
     {
       "path": "tools/clip_map/build_bench.py",
-      "bytes": 8146,
-      "sha256": "5a51ebe61b6e5fe43853da97ecbb7788120441caefc79cf568bb519d31b63ede"
+      "bytes": 8169,
+      "sha256": "99df37b3d7a779977f36598fd05773cf22bf0edb933c41c5854e20ac2afe5639"
     },
     {
       "path": "tools/clip_map/bundle.py",
-      "bytes": 3214,
-      "sha256": "a2cd1a22f49ec49ae66330438d3e71b15931104cc89ba95d00ff971920633c45"
+      "bytes": 3306,
+      "sha256": "a7830b31af02140dd3d2d02812fc887c1e4dbdd2583963f5a5868d618baa6264"
     },
     {
       "path": "tools/clip_map/carlasc.py",
-      "bytes": 6968,
-      "sha256": "86f542abca3c9ad66b640a2af2639a7d1a2f270851eda1c49f1ce7b7eb48be90"
+      "bytes": 6969,
+      "sha256": "881c85415592b7bff3ea2b2c29ab1c26b4d63002bfc94afc34a70f35bebae6c6"
     },
     {
       "path": "tools/clip_map/kitti360.py",
-      "bytes": 8345,
-      "sha256": "2b2332748acfdd2a6d54f4ab6f3caea543d06eb15cd6553fd31d6809a5e2fd0f"
+      "bytes": 8346,
+      "sha256": "097767854a14e5c9214f23a84002023e15b03f24cbf9bf44b7f04332df208419"
     },
     {
       "path": "tools/clip_map/kitti_poses.py",
@@ -1147,8 +1147,8 @@
     },
     {
       "path": "tools/clip_map/nuplan.py",
-      "bytes": 6082,
-      "sha256": "249e752c250c3bb7b9f457244f5286c0acce6be5f439b34ab950430798b777c0"
+      "bytes": 6084,
+      "sha256": "196addb30f72e75e3856cab3d8b94698311b7382c7ad2b2cccca66e8499145fd"
     },
     {
       "path": "tools/clip_map/nuscenes.py",
@@ -1157,8 +1157,8 @@
     },
     {
       "path": "tools/clip_map/pandaset.py",
-      "bytes": 17458,
-      "sha256": "f103d8d8aa492d2a73d1732e5c086f91ba7cc1fe47fe5841a83aaef336cb9866"
+      "bytes": 17459,
+      "sha256": "3333cddd3f43ec1231cddc02975a608fe40a84481e6c6fe63e7561d0f48c82fe"
     },
     {
       "path": "tools/clip_map/parking.py",

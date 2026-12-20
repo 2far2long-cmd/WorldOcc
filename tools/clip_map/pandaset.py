@@ -1,4 +1,4 @@
-"""Build WorldOcc Drive clip maps from PandaSet semantic LiDAR and cuboids.
+"""Build WorldOcc occupancy scenes from PandaSet semantic LiDAR and cuboids.
 
 PandaSet ships world-frame semantic LiDAR points, tracked 3D cuboids and
 camera images for each 8 s log.  The upstream SSCBench-PandaSet occupancy

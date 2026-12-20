@@ -1,4 +1,4 @@
-"""Package SSCBench-KITTI-360 occupancy grids as WorldOcc Drive clip maps.
+"""Package SSCBench-KITTI-360 occupancy grids as WorldOcc occupancy scenes.
 
 SSCBench-KITTI-360 provides 256 x 256 x 32 voxel semantic grids at 0.2 m,
 sampled every five raw 10 Hz frames (2 Hz).  The grid is in the KITTI-360

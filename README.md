@@ -6,7 +6,7 @@
 
 Cong Feng, Jiakai Wang, Haozheng Wang, Pu Feng, Xuesong Bai, Hui He, Xianglong Liu
 
-What happens if the ego brakes earlier? How does a planner respond if a nearby driver changes course? WorldOcc reconstructs a static occupancy map from a recorded clip, places traffic on a shared clock and samples a new ego-centric observation at each driven pose. The planner acts at 2 Hz. Motion and contact checks run at 20 Hz.
+What happens if the ego brakes earlier? How does a planner respond if a nearby driver changes course? WorldOcc reconstructs static 3D occupancy from a recorded clip, places traffic on a shared clock and samples a new ego-centric observation at each driven pose. The planner acts at 2 Hz. Motion and contact checks run at 20 Hz.
 
 ### Try a crossing in under a minute
 
@@ -21,17 +21,19 @@ The same vehicle crosses the road twice. Coasting produces contact at 0.65 s, be
 
 ### Scene assets
 
-All **156 published maps** are in [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc). Each ZIP includes the maps, inventory, attribution and license notices. Read the [per-dataset terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md) before use. The software license does not cover the maps.
+Download **156 reconstructed 3D occupancy scenes** from [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc). Each ZIP includes the scene files, inventory, attribution and license notices. Read the [per-dataset terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md) before use. The software license does not cover the scenes.
 
-| Download | Coverage | Depth | Terms |
+| Download | Coverage | Height layers | Terms |
 | --- | --- | --- | --- |
 | [nuScenes ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/main/nuScenes/WorldOcc-nuScenes.zip?download=true) | All 150 validation scenes, 6,019 samples | 16 | [Motional terms](https://www.nuscenes.org/terms-of-use), CC BY-NC-SA 4.0 and [Occ3D notice](https://github.com/Tsinghua-MARS-Lab/Occ3D#license) |
 | [PandaSet ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/main/PandaSet/WorldOcc-PandaSet.zip?download=true) | Sequences 021, 027 and 095 | 12 | CC BY 4.0 and PandaSet Dataset Terms of Use |
 | [KITTI-360 ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/main/KITTI-360/WorldOcc-KITTI-360.zip?download=true) | SSCBench clips from 0000, 0004 and 0005 | 12 | [CC BY-NC-SA 3.0](https://github.com/ai4ce/SSCBench/blob/main/dataset/KITTI-360/README.md#license) |
 
+Each `.wmap` represents one recorded clip. It combines a static occupancy grid, time-varying traffic and a reference ego trajectory. The simulator reads these files directly without MapAPI or a separate HD lane graph.
+
 Only the 16-layer nuScenes set is used for the current Bench protocol. The two sample sets support simulator exploration. KITTI-360 retains moving voxels without per-actor IDs. For nuScenes, [register with the data provider](https://www.nuscenes.org/nuscenes) and accept the linked terms before use.
 
-After the [CPU installation](docs/INSTALL.md), download and extract the nuScenes ZIP. The example verifies the validation maps and runs one scene without any checkpoints.
+After the [CPU installation](docs/INSTALL.md), download and extract the nuScenes ZIP. The example verifies the validation scenes and runs one scene without any checkpoints.
 
 ```bash
 python -m pip install -U 'huggingface_hub>=1.0,<2'
@@ -41,11 +43,11 @@ python -m tools.clip_map.bundle verify data/WorldOcc/nuScenes/maps
 python scripts/eval_closedloop.py --clip-root data/WorldOcc/nuScenes/maps --planner gt --n-scenes 1
 ```
 
-See [download commands and SHA-256 checks](docs/DATA.md#download-reconstructed-maps) for all three collections.
+See [download commands and SHA-256 checks](docs/DATA.md#download-reconstructed-scenes) for all three collections.
 
 #### Local-only datasets
 
-The following maps are not distributed here. Use your own authorized inputs. Run the examples from the checkout root and replace the source paths. The linked recipes describe the expected layouts and input metadata.
+Build Waymo, nuPlan and CarlaSC scenes locally. Use your own authorized inputs. Run the examples from the checkout root and replace the source paths. The linked recipes describe the expected layouts and input metadata.
 
 | Dataset | Input preparation | Builder |
 | --- | --- | --- |
@@ -65,7 +67,7 @@ python -m tools.clip_map.assets inspect maps/waymo/*.wmap maps/nuplan/*.wmap map
 ### Build and evaluate a scene
 
 1. [Install the CPU stack](docs/INSTALL.md). CUDA is optional for basic rollouts.
-2. [Download the validation maps](docs/DATA.md#download-reconstructed-maps) or [build them locally](docs/DATA.md#1-occ3d-nuscenes).
+2. [Download the validation scenes](docs/DATA.md#download-reconstructed-scenes) or [build them locally](docs/DATA.md#1-occ3d-nuscenes).
 3. [Run closed-loop evaluation](docs/EVALUATION.md) or supply a six-waypoint plan through [WorldOccBenchEnv](worldocc/simulator/clip_env.py).
 4. [Check the model inventory](docs/MODELS.md) for learned planners and traffic policies.
 
@@ -73,8 +75,8 @@ python -m tools.clip_map.assets inspect maps/waymo/*.wmap maps/nuplan/*.wmap map
 
 This code implements the **clip-v2** protocol. The original paper used a retired per-frame transition. Its tables and timing results describe that earlier implementation. This release does not reproduce those numbers. [Validation status](docs/RELEASE.md) distinguishes simulator tests, model integration and full evaluation.
 
-Maps use observations from the full recording, including later frames. Recorded actors use logged motion. The scene has finite spatial support, and interventions cannot establish the ground truth of an unobserved outcome. Dynamic coverage depends on each dataset's annotations. This is an offline simulation benchmark.
+Scene reconstruction uses observations from the full recording, including later frames. Recorded actors use logged motion. The scene has finite spatial support, and interventions cannot establish the ground truth of an unobserved outcome. Dynamic coverage depends on each dataset's annotations. This is an offline simulation benchmark.
 
 ### Citation and licensing
 
-See [CITATION.cff](CITATION.cff) for the paper and authors. The [MIT license](LICENSE) covers WorldOcc contributions. [Third-party notices](THIRD_PARTY_NOTICES.md) describe adapted code. Dataset terms and model terms remain separate. The Git repository contains no recorded maps, sensor images, annotations or weights.
+See [CITATION.cff](CITATION.cff) for the paper and authors. The [MIT license](LICENSE) covers WorldOcc contributions. [Third-party notices](THIRD_PARTY_NOTICES.md) describe adapted code. Dataset terms and model terms remain separate. The Git repository contains no recorded scenes, sensor images, annotations or weights.

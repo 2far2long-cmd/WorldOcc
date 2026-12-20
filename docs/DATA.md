@@ -11,11 +11,15 @@ All commands run from the repository root. Obtain source files from their provid
 | PandaSet semantic LiDAR and cuboids | `pandaset` | tracked cuboids | 12 layers |
 | CarlaSC Cartesian Test | `carlasc` | untracked dynamic voxels | 12 layers |
 
-Only nuScenes validation maps with 16 layers are used by the paper evaluation commands. A successful map conversion does not establish planner accuracy on another dataset.
+Only the 16-layer validation scenes from nuScenes are used by the clip-v2 evaluation commands. A successful scene conversion does not establish planner accuracy on another dataset.
 
-## Download reconstructed maps
+<a id="download-reconstructed-maps"></a>
 
-Use the Hugging Face CLI in a separate environment if your model dependencies require an older Hub client. All three collections share [one Hugging Face repository](https://huggingface.co/datasets/HF-Boy/WorldOcc). Before downloading, review the [terms for each folder](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md). Register with [nuScenes](https://www.nuscenes.org/nuscenes) and agree to the [Motional terms](https://www.nuscenes.org/terms-of-use) before using the nuScenes maps. The downloads below are pinned to one verified release commit. Omit the revision only when you want the newest version.
+## Download reconstructed scenes
+
+Each `.wmap` file stores a reconstructed 3D occupancy scene. We retain the `maps/` directory and the `maps` field in `inventory.json` for compatibility with existing loaders.
+
+Use the Hugging Face CLI in a separate environment if your model dependencies require an older Hub client. All three collections share [one Hugging Face repository](https://huggingface.co/datasets/HF-Boy/WorldOcc). Before downloading, review the [terms for each folder](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md). Register with [nuScenes](https://www.nuscenes.org/nuscenes) and agree to the [Motional terms](https://www.nuscenes.org/terms-of-use) before using the nuScenes collection. The downloads below are pinned to one verified release commit. Omit the revision only when you want the newest version.
 
 ```bash
 python -m pip install -U 'huggingface_hub>=1.0,<2'
@@ -23,10 +27,10 @@ python -m pip install -U 'huggingface_hub>=1.0,<2'
 
 ### All collections
 
-Each ZIP contains the maps, inventory, README and applicable notices in a separate folder. Use a clean extraction directory. Download all three archives with the following command.
+Each ZIP contains the scenes, inventory, README and applicable notices in a separate folder. Use a clean extraction directory. Download all three archives with the following command.
 
 ```bash
-hf download HF-Boy/WorldOcc --repo-type dataset --include '*/*.zip' --revision 25d7924f103db74e37fd3ce11b7217df179a1d28 \
+hf download HF-Boy/WorldOcc --repo-type dataset --include '*/*.zip' --revision 7fd3fbbf043ffb14f465881f076810bb91d293b9 \
   --local-dir cache/worldocc
 python -m zipfile -e cache/worldocc/nuScenes/WorldOcc-nuScenes.zip data/WorldOcc
 python -m zipfile -e cache/worldocc/PandaSet/WorldOcc-PandaSet.zip data/WorldOcc
@@ -35,14 +39,14 @@ python -m zipfile -e cache/worldocc/KITTI-360/WorldOcc-KITTI-360.zip data/WorldO
 
 ### Archive checksums
 
-Check the archives against [SHA256SUMS](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/25d7924f103db74e37fd3ce11b7217df179a1d28/SHA256SUMS) before extraction. The inventory inside each ZIP lists hashes for the individual maps. The following commands download and verify one collection at a time. Skip the download and extraction steps for any collection already unpacked above.
+Check the archives against [SHA256SUMS](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/7fd3fbbf043ffb14f465881f076810bb91d293b9/SHA256SUMS) before extraction. The inventory inside each ZIP lists hashes for the individual scenes. The following commands download and verify one collection at a time. Skip the download and extraction steps for any collection already unpacked above.
 
 ### nuScenes
 
-[ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/25d7924f103db74e37fd3ce11b7217df179a1d28/nuScenes/WorldOcc-nuScenes.zip?download=true) · [Attribution and terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/25d7924f103db74e37fd3ce11b7217df179a1d28/nuScenes/README.md)
+[ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/7fd3fbbf043ffb14f465881f076810bb91d293b9/nuScenes/WorldOcc-nuScenes.zip?download=true) · [Attribution and terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/7fd3fbbf043ffb14f465881f076810bb91d293b9/nuScenes/README.md)
 
 ```bash
-hf download HF-Boy/WorldOcc nuScenes/WorldOcc-nuScenes.zip --repo-type dataset --revision 25d7924f103db74e37fd3ce11b7217df179a1d28 \
+hf download HF-Boy/WorldOcc nuScenes/WorldOcc-nuScenes.zip --repo-type dataset --revision 7fd3fbbf043ffb14f465881f076810bb91d293b9 \
   --local-dir cache/worldocc
 python -m zipfile -e cache/worldocc/nuScenes/WorldOcc-nuScenes.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/nuScenes/maps
@@ -50,10 +54,10 @@ python -m tools.clip_map.bundle verify data/WorldOcc/nuScenes/maps
 
 ### PandaSet
 
-[ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/25d7924f103db74e37fd3ce11b7217df179a1d28/PandaSet/WorldOcc-PandaSet.zip?download=true) · [Attribution and terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/25d7924f103db74e37fd3ce11b7217df179a1d28/PandaSet/README.md)
+[ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/7fd3fbbf043ffb14f465881f076810bb91d293b9/PandaSet/WorldOcc-PandaSet.zip?download=true) · [Attribution and terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/7fd3fbbf043ffb14f465881f076810bb91d293b9/PandaSet/README.md)
 
 ```bash
-hf download HF-Boy/WorldOcc PandaSet/WorldOcc-PandaSet.zip --repo-type dataset --revision 25d7924f103db74e37fd3ce11b7217df179a1d28 \
+hf download HF-Boy/WorldOcc PandaSet/WorldOcc-PandaSet.zip --repo-type dataset --revision 7fd3fbbf043ffb14f465881f076810bb91d293b9 \
   --local-dir cache/worldocc
 python -m zipfile -e cache/worldocc/PandaSet/WorldOcc-PandaSet.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/PandaSet/maps
@@ -61,16 +65,16 @@ python -m tools.clip_map.bundle verify data/WorldOcc/PandaSet/maps
 
 ### KITTI-360
 
-[ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/25d7924f103db74e37fd3ce11b7217df179a1d28/KITTI-360/WorldOcc-KITTI-360.zip?download=true) · [Attribution and terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/25d7924f103db74e37fd3ce11b7217df179a1d28/KITTI-360/README.md)
+[ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/7fd3fbbf043ffb14f465881f076810bb91d293b9/KITTI-360/WorldOcc-KITTI-360.zip?download=true) · [Attribution and terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/7fd3fbbf043ffb14f465881f076810bb91d293b9/KITTI-360/README.md)
 
 ```bash
-hf download HF-Boy/WorldOcc KITTI-360/WorldOcc-KITTI-360.zip --repo-type dataset --revision 25d7924f103db74e37fd3ce11b7217df179a1d28 \
+hf download HF-Boy/WorldOcc KITTI-360/WorldOcc-KITTI-360.zip --repo-type dataset --revision 7fd3fbbf043ffb14f465881f076810bb91d293b9 \
   --local-dir cache/worldocc
 python -m zipfile -e cache/worldocc/KITTI-360/WorldOcc-KITTI-360.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/KITTI-360/maps
 ```
 
-If a mirror is missing the pinned revision, use the official Hugging Face endpoint. Point the simulator at the extracted `maps/` directory, for example `data/WorldOcc/nuScenes/maps`. Verification opens every map and can take several minutes for nuScenes. On a mismatch, download the pinned version again into a fresh directory. Keep the included notices with the maps.
+If a mirror is missing the pinned revision, use the official Hugging Face endpoint. Point the simulator at the extracted `maps/` directory, for example `data/WorldOcc/nuScenes/maps`. Verification opens every scene and can take several minutes for nuScenes. On a mismatch, download the pinned version again into a fresh directory. Keep the included notices with the scenes.
 
 ## 1. Occ3D-nuScenes
 
@@ -96,11 +100,11 @@ python -m tools.clip_map.build_bench --infos cache/val.pkl \
 python -m tools.clip_map.assets inspect maps/val/*.wmap > cache/val-inventory.json
 ```
 
-Expect 150 maps. For a mini installation use `--split mini_val` and matching labels. Index creation refuses to overwrite an existing pickle. The builder reuses nonempty scene archives by name. Use `--rebuild-archives` after changing the source or choose a new cache. A compatible existing `world-nuscenes_infos_val.pkl` can replace the index. Each row of its `infos` list must contain scene_token, timestamp, occ_path (sample directory), ego2global_rotation (wxyz), ego2global_translation, ego_from_sensor, gt_boxes (sensor XYZ, length, width, height, yaw), gt_names and aligned instance_tokens. Verify the box convention before using another converter.
+Expect 150 scenes. For a mini installation use `--split mini_val` and matching labels. Index creation refuses to overwrite an existing pickle. The builder reuses nonempty scene archives by name. Use `--rebuild-archives` after changing the source or choose a new cache. A compatible existing `world-nuscenes_infos_val.pkl` can replace the index. Each row of its `infos` list must contain scene_token, timestamp, occ_path (sample directory), ego2global_rotation (wxyz), ego2global_translation, ego_from_sensor, gt_boxes (sensor XYZ, length, width, height, yaw), gt_names and aligned instance_tokens. Verify the box convention before using another converter.
 
 ## 2. Occ3D-Waymo
 
-Register with [Waymo](https://waymo.com/open/), accept the [Waymo Dataset License](https://waymo.com/open/terms/) and read the [Occ3D terms](https://github.com/Tsinghua-MARS-Lab/Occ3D#license). Keep generated maps local. Start with the processed validation split and its synchronized KITTI-style Waymo info pickle. The adapter expects `validation/007/000_04.npz`, `001_04.npz` and so on, with `voxel_label` and a 4 × 4 `ego2global` matrix. The info list must have `image.image_idx % 1000000 = 1000 × scene + frame`, `annos` (name, location, dimensions in length/height/width order, rotation_y), and `calib` (Tr_velo_to_cam and R0_rect, both 4 × 4). The raw Waymo TFRecords alone do not satisfy this interface.
+Register with [Waymo](https://waymo.com/open/), accept the [Waymo Dataset License](https://waymo.com/open/terms/) and read the [Occ3D terms](https://github.com/Tsinghua-MARS-Lab/Occ3D#license). Keep generated scenes local. Start with the processed validation split and its synchronized KITTI-style Waymo info pickle. The adapter expects `validation/007/000_04.npz`, `001_04.npz` and so on, with `voxel_label` and a 4 × 4 `ego2global` matrix. The info list must have `image.image_idx % 1000000 = 1000 × scene + frame`, `annos` (name, location, dimensions in length/height/width order, rotation_y), and `calib` (Tr_velo_to_cam and R0_rect, both 4 × 4). The raw Waymo TFRecords alone do not satisfy this interface.
 
 ```bash
 python -m tools.clip_map.assets waymo --scene 7 --source /path/to/occ3d-waymo \
@@ -118,7 +122,7 @@ python -m tools.clip_map.assets nuplan --scene 77 --source /path/to/dense-occ \
   --metadata /path/to/log.pkl --start 0 --length 40 --out maps/nuplan
 ```
 
-The join rejects duplicate tokens, broken sample chains and unsupported poses. The map is resampled at 0.4 m. For a pre-joined file, use `--archive /path/to/77.npz` in place of `--source` and `--metadata`. [The adapter](../tools/clip_map/nuplan.py) specifies the 2 Hz time checks, class remapping and local track format.
+The join rejects duplicate tokens, broken sample chains and unsupported poses. The occupancy grid is resampled at 0.4 m. For a pre-joined file, use `--archive /path/to/77.npz` in place of `--source` and `--metadata`. [The adapter](../tools/clip_map/nuplan.py) specifies the 2 Hz time checks, class remapping and local track format.
 
 ## 4. SSCBench-KITTI-360
 
@@ -158,15 +162,15 @@ python -m tools.clip_map.assets inspect maps/waymo/*.wmap
 python -m tools.clip_map.assets inspect maps/nuplan/*.wmap
 ```
 
-The reader checks the file layout and timeline. The inventory reports a basename, SHA-256, byte count, dimensions, duration, tracks and scripted windows. Inspect a map before distribution. Zero scripted windows is valid for a recorded scene. KITTI-360 and CarlaSC have no track IDs. Inspect results separately for each dataset and preserve the source split.
+The reader checks the file layout and timeline. The inventory reports a basename, SHA-256, byte count, dimensions, duration, tracks and scripted windows. Inspect a scene file before distribution. Zero scripted windows is valid for a recorded scene. KITTI-360 and CarlaSC have no track IDs. Inspect results separately for each dataset and preserve the source split.
 
-If a hosted asset is unavailable, run its local recipe. For any subsequent Hugging Face release, maintain a separate inventory per dataset with the original source, version, terms, split, builder commit and hashes. Only stage explicitly cleared maps. Keep caches, pickles, RGB, checkpoints and unrelated datasets out of the upload directory. No hosting or automatic upload is part of the builders.
+If a hosted asset is unavailable, run its local recipe. For any subsequent Hugging Face release, maintain a separate inventory per dataset with the original source, version, terms, split, builder commit and hashes. Only stage explicitly cleared scenes. Keep caches, pickles, RGB, checkpoints and unrelated datasets out of the upload directory. No hosting or automatic upload is part of the builders.
 
 ### Local bundles for optional hosting
 
-A map can be built and used entirely offline once the source inputs are present. An inventory can also describe a subset distributed separately from the code. Keep one dataset, source version, split and builder revision per bundle. Record the revision used to **build** the maps. If distributing from Hugging Face, keep the dataset card and terms alongside the bundle folder, outside the verified directory.
+A scene can be built and used entirely offline once the source inputs are present. An inventory can also describe a subset distributed separately from the code. Keep one dataset, source version, split and builder revision per bundle. Record the revision used to **build** the scenes. If distributing from Hugging Face, keep the dataset card and terms alongside the bundle folder, outside the verified directory.
 
-For example, after the full nuScenes build above, select one map. Set `SOURCE_VERSION` to the exact source releases used and `TERMS` to the applicable terms or links covering all sources. Set `BUILDER_REV` to the builder's Git commit, e.g. with `export BUILDER_REV=$(git rev-parse HEAD)` for a clean checkout used for this build.
+For example, after the full nuScenes build above, select one scene. Set `SOURCE_VERSION` to the exact source releases used and `TERMS` to the applicable terms or links covering all sources. Set `BUILDER_REV` to the builder's Git commit, e.g. with `export BUILDER_REV=$(git rev-parse HEAD)` for a clean checkout used for this build.
 
 ```bash
 python -m tools.clip_map.bundle stage --dataset nuscenes --split val \
@@ -176,17 +180,17 @@ python -m tools.clip_map.bundle stage --dataset nuscenes --split val \
 python -m tools.clip_map.bundle verify maps/bundles/nuscenes-val
 ```
 
-The new folder contains the named maps and `inventory.json`. Add more filenames explicitly for a larger subset. Dataset keys are `nuscenes`, `waymo`, `nuplan`, `kitti360`, `pandaset` and `carlasc`. Staging rejects duplicate names, mismatched prefixes, symbolic link inputs and existing destinations. Verification checks for missing or extra entries, then re-reads each map and compares its metadata and digest against the inventory. A recipient can run the same verification command on a downloaded folder. Use a trusted copy of the inventory for integrity checks.
+The new folder contains the named scenes and `inventory.json`. Add more filenames explicitly for a larger subset. Dataset keys are `nuscenes`, `waymo`, `nuplan`, `kitti360`, `pandaset` and `carlasc`. Staging rejects duplicate names, mismatched prefixes, symbolic link inputs and existing destinations. Verification checks for missing or extra entries, then re-reads each scene and compares its metadata and digest against the inventory. A recipient can run the same verification command on a downloaded folder. Use a trusted copy of the inventory for integrity checks.
 
-The tool cannot establish rights or validate provenance. Review the original terms for each source, including the annotations used to construct tracks, before distributing selected maps. Keep any dataset that cannot be redistributed local and point users to its build recipe. A hosted subset may be too small to reproduce the paper. Run the full validation build for Bench.
+The tool cannot establish rights or validate provenance. Review the original terms for each source, including the annotations used to construct tracks, before distributing selected scenes. Keep any dataset that cannot be redistributed local and point users to its build recipe. A hosted subset may be too small to reproduce the paper. Run the full validation build for Bench.
 
 ### Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
 | nuScenes token missing | Check the release and split, then locate `GTS/scene-XXXX/<token>/labels.npz`. Keep the full sample sequence. |
-| Maps differ after changing labels | Regenerate the index in a fresh directory, rebuild the archives and choose a clean map output. Check split, depth and code revision. |
+| Scenes differ after changing labels | Regenerate the index in a fresh directory, rebuild the archives and choose a clean output directory. Check split, depth and code revision. |
 | Waymo missing frame or info index | Check that the validation scene ID, zero-based frame numbers and box metadata refer to the same sequence. Keep all 10 Hz frames through the last required keyframe. |
 | nuPlan broken sample chain | Use a contiguous range inside one log. Check the previous and next tokens, OCC file stems and microsecond timestamps. |
-| Memory pressure | Start with one nuScenes scene and one worker. Increase parallelism after checking memory usage. |
+| Memory pressure | Start with one validation scene and one worker. Increase parallelism after checking memory usage. |
 | Fewer than 150 scenes in Bench | Count the 16-layer `scene-*.wmap` files, verify their split and inspect each. Use a smaller `--n-scenes` only for a smoke test. |

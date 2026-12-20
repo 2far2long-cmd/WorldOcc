@@ -1,4 +1,4 @@
-"""Package a token-verified 2 Hz nuPlan-Occupancy and OpenScene subset as a Drive map."""
+"""Package a token-verified 2 Hz nuPlan-Occupancy and OpenScene subset as a Drive scene."""
 
 import json
 from pathlib import Path
