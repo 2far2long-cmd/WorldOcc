@@ -23,44 +23,54 @@ python -m pip install -U 'huggingface_hub>=1.0,<2'
 
 ### All collections
 
+Each ZIP contains the maps, inventory, README and applicable notices in a separate folder. Use a clean extraction directory. Download all three archives with the following command.
+
 ```bash
-hf download HF-Boy/WorldOcc --repo-type dataset --revision 9f43c9be44852885537ebefa57e65395cff9f908 \
-  --local-dir data/WorldOcc
+hf download HF-Boy/WorldOcc --repo-type dataset --include '*/*.zip' --revision 25d7924f103db74e37fd3ce11b7217df179a1d28 \
+  --local-dir cache/worldocc
+python -m zipfile -e cache/worldocc/nuScenes/WorldOcc-nuScenes.zip data/WorldOcc
+python -m zipfile -e cache/worldocc/PandaSet/WorldOcc-PandaSet.zip data/WorldOcc
+python -m zipfile -e cache/worldocc/KITTI-360/WorldOcc-KITTI-360.zip data/WorldOcc
 ```
 
-To download one collection instead, use one of the following commands. The case-sensitive folder filter includes the license notices and inventory.
+### Archive checksums
+
+Check the archives against [SHA256SUMS](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/25d7924f103db74e37fd3ce11b7217df179a1d28/SHA256SUMS) before extraction. The inventory inside each ZIP lists hashes for the individual maps. The following commands download and verify one collection at a time. Skip the download and extraction steps for any collection already unpacked above.
 
 ### nuScenes
 
-See the [nuScenes](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/nuScenes/README.md) folder README for source attribution and terms.
+[ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/25d7924f103db74e37fd3ce11b7217df179a1d28/nuScenes/WorldOcc-nuScenes.zip?download=true) · [Attribution and terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/25d7924f103db74e37fd3ce11b7217df179a1d28/nuScenes/README.md)
 
 ```bash
-hf download HF-Boy/WorldOcc --repo-type dataset --include 'nuScenes/*' --revision 9f43c9be44852885537ebefa57e65395cff9f908 \
-  --local-dir data/WorldOcc
+hf download HF-Boy/WorldOcc nuScenes/WorldOcc-nuScenes.zip --repo-type dataset --revision 25d7924f103db74e37fd3ce11b7217df179a1d28 \
+  --local-dir cache/worldocc
+python -m zipfile -e cache/worldocc/nuScenes/WorldOcc-nuScenes.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/nuScenes/maps
 ```
 
 ### PandaSet
 
-See the [PandaSet](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/PandaSet/README.md) folder README for source attribution and terms.
+[ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/25d7924f103db74e37fd3ce11b7217df179a1d28/PandaSet/WorldOcc-PandaSet.zip?download=true) · [Attribution and terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/25d7924f103db74e37fd3ce11b7217df179a1d28/PandaSet/README.md)
 
 ```bash
-hf download HF-Boy/WorldOcc --repo-type dataset --include 'PandaSet/*' --revision 9f43c9be44852885537ebefa57e65395cff9f908 \
-  --local-dir data/WorldOcc
+hf download HF-Boy/WorldOcc PandaSet/WorldOcc-PandaSet.zip --repo-type dataset --revision 25d7924f103db74e37fd3ce11b7217df179a1d28 \
+  --local-dir cache/worldocc
+python -m zipfile -e cache/worldocc/PandaSet/WorldOcc-PandaSet.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/PandaSet/maps
 ```
 
 ### KITTI-360
 
-See the [KITTI-360](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/KITTI-360/README.md) folder README for source attribution and terms.
+[ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/25d7924f103db74e37fd3ce11b7217df179a1d28/KITTI-360/WorldOcc-KITTI-360.zip?download=true) · [Attribution and terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/25d7924f103db74e37fd3ce11b7217df179a1d28/KITTI-360/README.md)
 
 ```bash
-hf download HF-Boy/WorldOcc --repo-type dataset --include 'KITTI-360/*' --revision 9f43c9be44852885537ebefa57e65395cff9f908 \
-  --local-dir data/WorldOcc
+hf download HF-Boy/WorldOcc KITTI-360/WorldOcc-KITTI-360.zip --repo-type dataset --revision 25d7924f103db74e37fd3ce11b7217df179a1d28 \
+  --local-dir cache/worldocc
+python -m zipfile -e cache/worldocc/KITTI-360/WorldOcc-KITTI-360.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/KITTI-360/maps
 ```
 
-If a mirror is missing a revision, use the official Hugging Face endpoint. Each dataset folder under `data/WorldOcc/` contains a README, license notices and a nested `maps/` directory. Pass that inner directory to the simulator. Use a fresh folder for each version. Verification reopens all maps and checks their inventories, which can take several minutes for nuScenes. On a mismatch, download the pinned version into a new folder. Keep all source notices and terms with the maps.
+If a mirror is missing the pinned revision, use the official Hugging Face endpoint. Point the simulator at the extracted `maps/` directory, for example `data/WorldOcc/nuScenes/maps`. Verification opens every map and can take several minutes for nuScenes. On a mismatch, download the pinned version again into a fresh directory. Keep the included notices with the maps.
 
 ## 1. Occ3D-nuScenes
 
