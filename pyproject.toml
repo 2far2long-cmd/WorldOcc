@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "worldocc"
+version = "0.1.0.dev0"
+description = "Counterfactual simulation and closed-loop evaluation on reconstructed occupancy maps"
+readme = "README.md"
+requires-python = ">=3.8"
+dynamic = ["dependencies"]
+license = {file = "LICENSE"}
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools]
+license-files = ["LICENSE", "LICENSES/*.txt", "THIRD_PARTY_NOTICES.md"]
+
+[tool.setuptools.packages.find]
+include = ["worldocc", "worldocc.*", "mmdet3d", "mmdet3d.*"]
+exclude = ["third_party*", "result*", "report*", "notes*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tools"]

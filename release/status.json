@@ -1,0 +1,12 @@
+{
+  "phase": "private-preparation",
+  "public_release_authorized": false,
+  "gates": {
+    "worldocc_license_and_copyright_confirmed": true,
+    "adapted_code_license_mapping_complete": false,
+    "clean_machine_installation_verified": false,
+    "public_data_and_weight_distribution_documented": false,
+    "external_integrations_verified": false
+  },
+  "note": "These are unresolved factual release requirements, not an automatic permission request. No tool in this preparation publishes a repository."
+}

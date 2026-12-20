@@ -1,0 +1,104 @@
+# Build scene assets locally
+
+All commands run from the repository root. Obtain source files from their providers under the terms for your use. This workflow makes no network requests. Only load trusted pickle files and checkpoints. The default output contains occupancy and motion, with no RGB images. Use a separate directory for each dataset, split and depth.
+
+| Input | Builder | Motion | Output |
+| --- | --- | --- | --- |
+| Occ3D-nuScenes + nuScenes | `nuscenes`, `build_bench` | annotated instance IDs | 16 layers for Bench, 12 optional |
+| Occ3D-Waymo + matching box metadata | `assets waymo` | associated 10 Hz boxes | 12 or 16 layers |
+| nuPlan-Occupancy + OpenScene | `assets nuplan` | annotated track tokens | 12 layers |
+| SSCBench-KITTI-360 + KITTI-360 | `kitti_poses`, `kitti360` | untracked dynamic voxels | 12 layers |
+| PandaSet semantic LiDAR and cuboids | `pandaset` | tracked cuboids | 12 layers |
+| CarlaSC Cartesian Test | `carlasc` | untracked dynamic voxels | 12 layers |
+
+Only nuScenes validation maps with 16 layers are used by the paper evaluation commands. A successful map conversion does not establish planner accuracy on another dataset.
+
+## 1. Occ3D-nuScenes
+
+Install the nuScenes devkit in the asset environment. Set `NUS` to the directory containing the official `v1.0-trainval/` tables and `GTS` to the Occ3D directory containing `scene-XXXX/<sample_token>/labels.npz`. The builder reads `semantics` in XYZ order, 200 × 200 × 16, with labels 0–17. It matches the exact sample token, uses the LIDAR_TOP timestamps and extrinsics, and obtains persistent object IDs from the annotations.
+
+```bash
+python -m pip install nuscenes-devkit
+export NUS=/path/to/nuscenes GTS=/path/to/occ3d/gts
+python -m tools.clip_map.nuscenes --root "$NUS" --gts "$GTS" \
+  --split val --max-scenes 1 --out cache/pilot.pkl
+python -m tools.clip_map.build_bench --infos cache/pilot.pkl \
+  --archive-dir cache/pilot --out maps/pilot --depth 16 --workers 1
+python -m tools.clip_map.assets inspect maps/pilot/*.wmap
+python scripts/eval_closedloop.py --clip-root maps/pilot --planner gt --n-scenes 1
+```
+
+For the complete validation split, remove the pilot limit and use fresh output paths.
+
+```bash
+python -m tools.clip_map.nuscenes --root "$NUS" --gts "$GTS" --split val --out cache/val.pkl
+python -m tools.clip_map.build_bench --infos cache/val.pkl \
+  --archive-dir cache/val --out maps/val --depth 16 --workers 4
+python -m tools.clip_map.assets inspect maps/val/*.wmap > cache/val-inventory.json
+```
+
+Expect 150 maps. For a mini installation use `--split mini_val` and matching labels. Index creation refuses to overwrite an existing pickle. The builder reuses nonempty scene archives by name. Use `--rebuild-archives` after changing the source or choose a new cache. A compatible existing `world-nuscenes_infos_val.pkl` can replace the index. Each row of its `infos` list must contain scene_token, timestamp, occ_path (sample directory), ego2global_rotation (wxyz), ego2global_translation, ego_from_sensor, gt_boxes (sensor XYZ, length, width, height, yaw), gt_names and aligned instance_tokens. Verify the box convention before using another converter.
+
+## 2. Occ3D-Waymo
+
+Start with the processed validation split and its synchronized KITTI-style Waymo info pickle. The adapter expects `validation/007/000_04.npz`, `001_04.npz` and so on, with `voxel_label` and a 4 × 4 `ego2global` matrix. The info list must have `image.image_idx % 1000000 = 1000 × scene + frame`, `annos` (name, location, dimensions in length/height/width order, rotation_y), and `calib` (Tr_velo_to_cam and R0_rect, both 4 × 4). The raw Waymo TFRecords alone do not satisfy this interface.
+
+```bash
+python -m tools.clip_map.assets waymo --scene 7 --source /path/to/occ3d-waymo \
+  --metadata /path/to/waymo_infos_val.pkl --out maps/waymo
+```
+
+The conversion associates same-class boxes across adjacent observations with a 3.5 m distance gate. IDs are estimates. It preserves native 10 Hz tracks, samples occupancy every fifth frame and trims to a common endpoint. To use an existing paired archive instead, run `python -m tools.clip_map.assets archive --archive /path/to/waymo-007.npz --out maps/waymo`. The archive contains scene, hz, ref, rt and annotations. See [the writer](../tools/clip_map/waymo.py) for exact fields.
+
+## 3. nuPlan-Occupancy and OpenScene
+
+Use processed dense 0.5 m occupancy, one `<sample_token>.npz` under the source tree per sample. The `occ` array must be 200 × 200 × 16 with origin (−50, −50, −3) m. The input is distinct from the 0.125 m sparse format. Supply a matching OpenScene log pickle containing time-ordered records with token, timestamp in microseconds, sample_prev, sample_next, ego2global, identity lidar2ego, and anns containing track_tokens, gt_boxes and gt_names. Boxes are ego-aligned XYZ, length, width, height, yaw. Choose a contiguous 2 Hz range and a local numeric scene ID.
+
+```bash
+python -m tools.clip_map.assets nuplan --scene 77 --source /path/to/dense-occ \
+  --metadata /path/to/log.pkl --start 0 --length 40 --out maps/nuplan
+```
+
+The join rejects duplicate tokens, broken sample chains and unsupported poses. The map is resampled at 0.4 m. For a pre-joined file, use `--archive /path/to/77.npz` in place of `--source` and `--metadata`. [The adapter](../tools/clip_map/nuplan.py) specifies the 2 Hz time checks, class remapping and local track format.
+
+## 4. SSCBench-KITTI-360
+
+Place `perspective.txt` and `calib_cam_to_velo.txt` in `data/kitti/calibration/`. Place the 256 × 256 × 32 uint16 voxel labels in `data/kitti/kitti-0000/voxels/`. Pair the local SSCBench frame numbers with global KITTI-360 numbers using the sequence mapping. The example starts at local 8160 and global 8703. Change both values for another segment. The pose file has a frame index followed by the 16 entries of a rectified camera-to-world matrix.
+
+```bash
+python -m tools.clip_map.kitti_poses --poses /path/to/cam0_to_world.txt \
+  --root data/kitti/kitti-0000 --first-local 8160 --first-global 8703
+python -m tools.clip_map.kitti360 kitti-0000 --source data/kitti --out maps/kitti
+```
+
+The first command writes `poses.json` for 40 aligned samples with a stride of five. Skip it if you already have this manifest. Check the alignment at both endpoints. Choose a different continuous range if a pose is missing.
+
+## 5. PandaSet
+
+Install pandas. Under `data/panda/021/` keep `lidar/poses.json`, `annotations/semseg/classes.json` and matched `00.pkl.gz` through `79.pkl.gz` under each of `lidar/`, `annotations/semseg/` and `annotations/cuboids/`. Point rows and semantic rows must correspond. The adapter fits a local road plane, fuses nearby static scans, and reconstructs moving objects from the current scan and cuboids.
+
+```bash
+python -m pip install pandas
+python -m tools.clip_map.pandaset pandaset-021 --source data/panda --out maps/panda
+```
+
+A full eight-second log yields 16 keyframes, 7.5 seconds between endpoints. KITTI-360 and PandaSet accept an optional `--front` to build a local preview with Pillow and matching camera files. Keep previews separate from any shared inventory.
+
+## 6. CarlaSC
+
+Provide the Cartesian Test directory containing `Town10_Light/cartesian/poses.txt` (one flattened 3 × 4 transform per frame) and `evaluation/001580.label` etc. under the same cartesian folder. Labels are uint32 arrays of size 128 × 128 × 8. The presets sample 40 frames at stride five starting at Light 1580, Medium 620 or Heavy 760.
+
+```bash
+python -m tools.clip_map.carlasc carlasc-light --source /path/to/Cartesian/Test --out maps/carla
+```
+
+## Verify and inventory
+
+```bash
+python -m tools.clip_map.assets inspect maps/waymo/*.wmap
+python -m tools.clip_map.assets inspect maps/nuplan/*.wmap
+```
+
+The reader checks the file layout and timeline. The inventory reports a basename, SHA-256, byte count, dimensions, duration, tracks and scripted windows. Inspect a map before distribution. Zero scripted windows is valid for a recorded scene. KITTI-360 and CarlaSC have no track IDs. Inspect results separately for each dataset and preserve the source split.
+
+If a hosted asset is unavailable, run its local recipe. For a potential Hugging Face release, maintain a separate inventory per dataset with the original source, version, terms, split, builder commit and hashes. Only stage explicitly cleared maps. Keep caches, pickles, RGB, checkpoints and unrelated datasets out of the upload directory. No hosting or automatic upload is part of the builders.

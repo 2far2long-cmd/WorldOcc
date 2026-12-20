@@ -1,0 +1,23 @@
+{
+  "scope": "upstream license text inventory, not a complete file-level rights audit",
+  "files": [
+    {
+      "path": "LICENSES/OpenMMLab-MMDetection3D-Apache-2.0.txt",
+      "source": "https://raw.githubusercontent.com/open-mmlab/mmdetection3d/v1.0.0rc6/LICENSE",
+      "source_reference": "v1.0.0rc6",
+      "sha256": "02c5c55e19772184872c6c455553b15e4acac4b3a757550e7374f47723868ce1"
+    },
+    {
+      "path": "LICENSES/OccWorld-Apache-2.0.txt",
+      "source": "https://raw.githubusercontent.com/wzzheng/OccWorld/main/LICENSE",
+      "source_reference": "main, fetched 2026-11-27; actual adapted revision remains to verify",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "LICENSES/HUGSIM-MIT.txt",
+      "source": "https://raw.githubusercontent.com/hyzhou404/HUGSIM/main/LICENSE",
+      "source_reference": "main, fetched 2026-11-27; nested file origins remain to verify",
+      "sha256": "c5acad54bc534fe3bd574cd2ffd10cfd037b98590f01388163f51ea36035c322"
+    }
+  ]
+}

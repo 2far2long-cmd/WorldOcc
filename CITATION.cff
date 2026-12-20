@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the linked WorldOcc paper when using this software."
+type: software
+title: "WorldOcc: A Real-Time Occupancy Simulator Towards Closed-Loop Evaluation with Diverse and Learnable Traffic Behaviors"
+url: "https://arxiv.org/abs/2611.36881"
+repository-code: "https://github.com/2far2long-cmd/WorldOcc"
+authors:
+  - family-names: Feng
+    given-names: Cong
+  - family-names: Wang
+    given-names: Jiakai
+  - family-names: Wang
+    given-names: Haozheng
+  - family-names: Feng
+    given-names: Pu
+  - family-names: Bai
+    given-names: Xuesong
+  - family-names: He
+    given-names: Hui
+  - family-names: Liu
+    given-names: Xianglong
