@@ -142,8 +142,8 @@
     },
     {
       "path": "docs/DATA.md",
-      "bytes": 8501,
-      "sha256": "621fe9f1bf80a33f545d3877f0e427faf7f95b8299f6c9fcfcfa564765d7913a"
+      "bytes": 11591,
+      "sha256": "f306b7aac53fa4bc426cc4677d48f61d9a8f4621a0d320b50c841456b7fd239c"
     },
     {
       "path": "docs/EVALUATION.md",
@@ -1126,6 +1126,11 @@
       "sha256": "5a51ebe61b6e5fe43853da97ecbb7788120441caefc79cf568bb519d31b63ede"
     },
     {
+      "path": "tools/clip_map/bundle.py",
+      "bytes": 3214,
+      "sha256": "a2cd1a22f49ec49ae66330438d3e71b15931104cc89ba95d00ff971920633c45"
+    },
+    {
       "path": "tools/clip_map/carlasc.py",
       "bytes": 6968,
       "sha256": "86f542abca3c9ad66b640a2af2639a7d1a2f270851eda1c49f1ce7b7eb48be90"
@@ -1167,8 +1172,8 @@
     },
     {
       "path": "tools/test_assets.py",
-      "bytes": 2170,
-      "sha256": "10956a2a4bed524fb92be5b0e58cd15feb7d906a941b5a2bef8a5fc35799c774"
+      "bytes": 3347,
+      "sha256": "3756af8a245260ad41a1d593f944330a6ffcfc6a289f6938734d7788bad54df6"
     },
     {
       "path": "tools/test_bench.py",

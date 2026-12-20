@@ -102,3 +102,32 @@ python -m tools.clip_map.assets inspect maps/nuplan/*.wmap
 The reader checks the file layout and timeline. The inventory reports a basename, SHA-256, byte count, dimensions, duration, tracks and scripted windows. Inspect a map before distribution. Zero scripted windows is valid for a recorded scene. KITTI-360 and CarlaSC have no track IDs. Inspect results separately for each dataset and preserve the source split.
 
 If a hosted asset is unavailable, run its local recipe. For a potential Hugging Face release, maintain a separate inventory per dataset with the original source, version, terms, split, builder commit and hashes. Only stage explicitly cleared maps. Keep caches, pickles, RGB, checkpoints and unrelated datasets out of the upload directory. No hosting or automatic upload is part of the builders.
+
+### Local bundles for optional hosting
+
+A map can be built and used entirely offline once the source inputs are present. An inventory can also describe a subset distributed separately from the code. Keep one dataset, source version, split and builder revision per bundle. Record the revision used to **build** the maps. If distributing from Hugging Face, keep the dataset card and terms alongside the bundle folder, outside the verified directory.
+
+For example, after the full nuScenes build above, select one map. Set `SOURCE_VERSION` to the exact source releases used and `TERMS` to the applicable terms or links covering all sources. Set `BUILDER_REV` to the builder's Git commit, e.g. with `export BUILDER_REV=$(git rev-parse HEAD)` for a clean checkout used for this build.
+
+```bash
+python -m tools.clip_map.bundle stage --dataset nuscenes --split val \
+  --source "${SOURCE_VERSION:?set the input versions}" \
+  --terms "${TERMS:?set the source terms}" --revision "${BUILDER_REV:?set the revision}" \
+  --out maps/bundles/nuscenes-val maps/val/scene-0092.wmap
+python -m tools.clip_map.bundle verify maps/bundles/nuscenes-val
+```
+
+The new folder contains the named maps and `inventory.json`. Add more filenames explicitly for a larger subset. Dataset keys are `nuscenes`, `waymo`, `nuplan`, `kitti360`, `pandaset` and `carlasc`. Staging rejects duplicate names, mismatched prefixes, symbolic link inputs and existing destinations. Verification checks for missing or extra entries, then re-reads each map and compares its metadata and digest against the inventory. A recipient can run the same verification command on a downloaded folder. Use a trusted copy of the inventory for integrity checks.
+
+The tool cannot establish rights or validate provenance. Review the original terms for each source, including the annotations used to construct tracks, before distributing selected maps. Keep any dataset that cannot be redistributed local and point users to its build recipe. A hosted subset may be too small to reproduce the paper. Run the full validation build for Bench.
+
+### Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| nuScenes token missing | Check the release and split, then locate `GTS/scene-XXXX/<token>/labels.npz`. Keep the full sample sequence. |
+| Maps differ after changing labels | Regenerate the index in a fresh directory, rebuild the archives and choose a clean map output. Check split, depth and code revision. |
+| Waymo missing frame or info index | Check that the validation scene ID, zero-based frame numbers and box metadata refer to the same sequence. Keep all 10 Hz frames through the last required keyframe. |
+| nuPlan broken sample chain | Use a contiguous range inside one log. Check the previous and next tokens, OCC file stems and microsecond timestamps. |
+| Memory pressure | Start with one nuScenes scene and one worker. Increase parallelism after checking memory usage. |
+| Fewer than 150 scenes in Bench | Count the 16-layer `scene-*.wmap` files, verify their split and inspect each. Use a smaller `--n-scenes` only for a smoke test. |

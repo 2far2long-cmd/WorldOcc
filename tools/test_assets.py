@@ -54,3 +54,32 @@ def test_nuplan_join(tmp_path):
     path.write_bytes(pickle.dumps(rows))
     with pytest.raises(ValueError, match='Broken sample chain'):
         nuplan.export(path, tmp_path, 0, 4, archive)
+
+
+def test_local_inventory(tmp_path):
+    from tools.clip_map.bundle import stage, verify
+    path = tmp_path / "scene-0001.npz"
+    grids = np.full((3, 200, 200, 16), 17, np.uint8)
+    grids[:, :, :, 1] = 11
+    ann = dict(ego_from_sensor=np.eye(4).tolist(), instance_tokens=[],
+               gt_boxes=[], gt_names=[])
+    np.savez_compressed(path, scene=path.stem, ref=grids, rt=np.stack([np.eye(4)]*2),
+                        annotations=json.dumps([ann]*3))
+    build_scene((path, tmp_path, 16))
+    src = path.with_suffix(".wmap")
+    dest = tmp_path / "out"
+    args = (dest, "nuscenes", "test", "synthetic", "fixture", "test")
+    for wrong in ([src, src], [path], [tmp_path/"waymo-001.wmap"]):
+        with pytest.raises(ValueError):
+            stage(wrong, *args)
+    assert stage([src], *args) == verify(dest) == 1
+    with pytest.raises(FileExistsError):
+        stage([src], *args)
+    (dest / "extra.pkl").touch()
+    with pytest.raises(ValueError, match="extra"):
+        verify(dest)
+    (dest / "extra.pkl").unlink()
+    with (dest / src.name).open("ab") as f:
+        f.write(b"\0")
+    with pytest.raises(ValueError, match="differs"):
+        verify(dest)
