@@ -9,6 +9,12 @@ import re
 import sys
 from update_manifest import files
 
+# Only these reviewed README images may ship alongside the source files.
+README_IMAGES = {
+    'docs/images/clip-scene-method.png': '7ccd30f63581b321ecee4a43801993d710e58f92c6384ff6a13f0700e2b725c9',
+    'docs/images/worldocc.png': '6ddc99af4cfa9bc6626f90bd7a84fc5570e9c0e685825bb9de659761bb1fca7b',
+}
+
 REQUIRED = ('README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'CITATION.cff',
             'CONTRIBUTING.md', 'pyproject.toml', 'setup.py', 'requirements.txt',
             'docs/INSTALL.md', 'docs/DATA.md', 'docs/MODELS.md', 'docs/EVALUATION.md',
@@ -24,7 +30,7 @@ def main():
     args = parser.parse_args()
     root = Path(args.root).resolve()
     errors, paths, machine_paths = [], [], []
-    for name in REQUIRED:
+    for name in (*REQUIRED, *README_IMAGES):
         if not (root / name).is_file():
             errors.append('Missing required file: ' + name)
     for directory in ('worldocc', 'mmdet3d', 'configs', 'scripts', 'tools', 'examples'):
@@ -60,6 +66,10 @@ def main():
                 errors.append('Excluded research file: ' + name)
             if p.is_symlink() or not p.is_file():
                 errors.append('Non-regular file: ' + name)
+                continue
+            if name in README_IMAGES:
+                if hashlib.sha256(p.read_bytes()).hexdigest() != README_IMAGES[name]:
+                    errors.append('Unreviewed README image: ' + name)
                 continue
             if p.suffix not in {'.py', '.cff', '.txt', '.toml', '.md', '.json'} and name not in {'LICENSE', '.gitignore'}:
                 errors.append('Unexpected payload: ' + name)

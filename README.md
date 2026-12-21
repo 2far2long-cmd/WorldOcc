@@ -1,12 +1,34 @@
-# WorldOcc
+<p align="center">
+  <img src="docs/images/worldocc.png" width="116" alt="WorldOcc voxel globe with a car on a ring road">
+</p>
 
-**Counterfactual simulation and closed-loop planner evaluation in 3D occupancy**
+<h1 align="center">WorldOcc</h1>
 
-[Paper](https://arxiv.org/abs/2611.36881) · [Project page](https://2far2long-cmd.github.io/page/) · [Drive in your browser](https://2far2long-cmd.github.io/WorldOcc-Drive/) · [Build scene assets](docs/DATA.md) · [Run Bench](docs/EVALUATION.md)
+<p align="center">
+  <strong>Counterfactual simulation and closed-loop planner evaluation in 3D occupancy</strong><br>
+  Cong Feng, Jiakai Wang, Haozheng Wang, Pu Feng, Xuesong Bai, Hui He, Xianglong Liu
+</p>
 
-Cong Feng, Jiakai Wang, Haozheng Wang, Pu Feng, Xuesong Bai, Hui He, Xianglong Liu
+<p align="center">
+  <a href="https://arxiv.org/abs/2611.36881"><img alt="arXiv 2611.36881" src="https://img.shields.io/badge/arXiv-2611.36881-B31B1B?style=flat-square"></a>
+  <a href="https://2far2long-cmd.github.io/page/"><img alt="Project page" src="https://img.shields.io/badge/Project-Website-315B88?style=flat-square"></a>
+  <a href="https://2far2long-cmd.github.io/WorldOcc-Drive/"><img alt="Play WorldOcc Drive" src="https://img.shields.io/badge/WorldOcc_Drive-Play-00796B?style=flat-square"></a>
+  <a href="https://huggingface.co/datasets/HF-Boy/WorldOcc"><img alt="Hugging Face · 405 gated scenes" src="https://img.shields.io/badge/Hugging_Face-405_scenes-D89B18?style=flat-square"></a>
+  <a href="LICENSE"><img alt="WorldOcc code license · MIT" src="https://img.shields.io/badge/Code-MIT-546880?style=flat-square"></a>
+</p>
 
-What happens if the ego brakes earlier? How does a planner respond if a nearby driver changes course? WorldOcc reconstructs static 3D occupancy from a recorded clip, places traffic on a shared clock and samples a new ego-centric observation at each driven pose. The planner acts at 2 Hz. Motion and contact checks run at 20 Hz.
+<p align="center">
+  <a href="#try-a-crossing-in-under-a-minute">Quick start</a> ·
+  <a href="https://2far2long-cmd.github.io/WorldOcc-Drive/demo/WorldOcc-Drive.mp4">Watch demo</a> ·
+  <a href="docs/DATA.md">Build scenes</a> ·
+  <a href="docs/EVALUATION.md">Run Bench</a>
+</p>
+
+What happens if the ego vehicle brakes earlier, or another driver changes course? WorldOcc lets you try both decisions on the same recorded street. The planner acts at 2 Hz. The simulator updates motion and checks for collisions at 20 Hz.
+
+[![WorldOcc pipeline showing clip reconstruction, ego-centered occupancy, actor placement and policy control](docs/images/clip-scene-method.png)](docs/images/clip-scene-method.png)
+
+**How it works.** WorldOcc separates traffic from static geometry **(a)** and rebuilds the occupancy grid around the driven vehicle **(b)**. For controlled actors, the simulator uses the executed pose for both occupancy and collision checks **(c)**. The actor policy samples nearby occupancy features to choose its next target **(d)**.
 
 ## Release timeline
 

@@ -52,8 +52,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8700,
-      "sha256": "d759f68f331ebba326b64d3fedda0e2a6b2b40f07fa9cc473b7f99903eaf2871"
+      "bytes": 10195,
+      "sha256": "90f2d1e7ebd051c48b1427106bda5eb570ff109abf176888201f2b9765242f7f"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -164,6 +164,16 @@
       "path": "docs/RELEASE.md",
       "bytes": 2682,
       "sha256": "15b998984cdb29b7710da8ce13f5c63b257d4eb310254200d618a1c1153e20f7"
+    },
+    {
+      "path": "docs/images/clip-scene-method.png",
+      "bytes": 305849,
+      "sha256": "7ccd30f63581b321ecee4a43801993d710e58f92c6384ff6a13f0700e2b725c9"
+    },
+    {
+      "path": "docs/images/worldocc.png",
+      "bytes": 50423,
+      "sha256": "6ddc99af4cfa9bc6626f90bd7a84fc5570e9c0e685825bb9de659761bb1fca7b"
     },
     {
       "path": "examples/__init__.py",
@@ -1097,8 +1107,8 @@
     },
     {
       "path": "tools/check_release.py",
-      "bytes": 5696,
-      "sha256": "7ac098663d635f2bea4eeb4f215e562160d446f5c9a077e2c9ba08ce41fb1ac8"
+      "bytes": 6237,
+      "sha256": "21156d271524b4de171803cf808a3121e0cbea7f72f666f8a63c0dc214ee0930"
     },
     {
       "path": "tools/clip_map/__init__.py",
