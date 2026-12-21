@@ -8,7 +8,22 @@ Cong Feng, Jiakai Wang, Haozheng Wang, Pu Feng, Xuesong Bai, Hui He, Xianglong L
 
 What happens if the ego brakes earlier? How does a planner respond if a nearby driver changes course? WorldOcc reconstructs static 3D occupancy from a recorded clip, places traffic on a shared clock and samples a new ego-centric observation at each driven pose. The planner acts at 2 Hz. Motion and contact checks run at 20 Hz.
 
-### Try a crossing in under a minute
+## Release timeline
+
+**Coming soon · WorldOcc 2.0 paper.** We’re preparing an updated paper on clip-based simulation and closed-loop planner evaluation.
+
+| Date | Where | What changed |
+| --- | --- | --- |
+| 2026-12-21 | [WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/) | Enabled simulated LiDAR in every scene and added a [narrated walkthrough](https://2far2long-cmd.github.io/WorldOcc-Drive/demo/WorldOcc-Drive.mp4) with English and Chinese subtitles in the browser player. |
+| 2026-12-20 | [Hugging Face](https://huggingface.co/datasets/HF-Boy/WorldOcc) | Added 405 validation clips across nuScenes, Waymo, KITTI-360 and PandaSet in one gated dataset. |
+| 2026-12-20 | [GitHub](https://github.com/2far2long-cmd/WorldOcc/commit/081544dfa6090ae18446e5c96de7f45a0ae38e76) | Staged the simulator, WorldOcc Bench, local scene builders and a runnable crossing example for private review. |
+| 2026-12-19 | [WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/) | Added two-player Dual Mode and a neural planner that runs in the browser. |
+| 2026-12-18 | [Browser demo](https://2far2long-cmd.github.io/WorldOcc-Drive/) | Launched WorldOcc Drive with synthetic crossings, recorded nuScenes clips and local scoring. |
+| 2026-12-18 | [Project page](https://2far2long-cmd.github.io/page/) | Added the English overview video and side-by-side driving comparisons. |
+| 2026-11-27 | [arXiv](https://arxiv.org/abs/2611.36881v1) | Submitted the original WorldOcc paper. |
+| 2026-08-25 | [Project page](https://2far2long-cmd.github.io/page/) | Added the first version of the WorldOcc project website to GitHub. |
+
+## Try a crossing in under a minute
 
 From the repository root, run the following in a Python environment.
 
@@ -19,33 +34,35 @@ python -m examples.clip_smoke
 
 The same vehicle crosses the road twice. Coasting produces contact at 0.65 s, between two decisions. Braking avoids contact through the end of the three-second clip. The example uses a synthetic scene and needs no downloads beyond NumPy.
 
-### Scene assets
+## Scene assets
 
-Download **156 reconstructed 3D occupancy scenes** from [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc). Each ZIP includes the scene files, inventory, attribution and license notices. Read the [per-dataset terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md) before use. The software license does not cover the scenes.
+Request access to **405 reconstructed 3D occupancy scenes** from [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc). One manually reviewed request covers all four collections. [Register with Waymo](https://waymo.com/open/) and accept the [Waymo terms](https://waymo.com/open/terms/) before requesting access, even for a single collection. Each ZIP includes the scene files, inventory, attribution and license notices. Read the [per-dataset terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md) before use. The software license does not cover the scenes.
 
 | Download | Coverage | Height layers | Terms |
 | --- | --- | --- | --- |
 | [nuScenes ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/main/nuScenes/WorldOcc-nuScenes.zip?download=true) | All 150 validation scenes, 6,019 samples | 16 | [Motional terms](https://www.nuscenes.org/terms-of-use), CC BY-NC-SA 4.0 and [Occ3D notice](https://github.com/Tsinghua-MARS-Lab/Occ3D#license) |
-| [PandaSet ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/main/PandaSet/WorldOcc-PandaSet.zip?download=true) | Sequences 021, 027 and 095 | 12 | CC BY 4.0 and PandaSet Dataset Terms of Use |
-| [KITTI-360 ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/main/KITTI-360/WorldOcc-KITTI-360.zip?download=true) | SSCBench clips from 0000, 0004 and 0005 | 12 | [CC BY-NC-SA 3.0](https://github.com/ai4ce/SSCBench/blob/main/dataset/KITTI-360/README.md#license) |
+| [PandaSet ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/main/PandaSet/WorldOcc-PandaSet.zip?download=true) | 7 sequences from the [Duerr et al. validation list](https://arxiv.org/pdf/2103.02263#page=11), 560 source scans | 12 | CC BY 4.0 and PandaSet Dataset Terms of Use |
+| [KITTI-360 ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/main/KITTI-360/WorldOcc-KITTI-360-val.zip?download=true) | 46 clips from SSCBench drive 0006, 1,812 frames | 12 | [CC BY-NC-SA 3.0](https://github.com/ai4ce/SSCBench/blob/main/dataset/KITTI-360/README.md#license) |
+| [Waymo ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/main/Waymo/WorldOcc-Waymo-val.zip?download=true) | 202 Occ3D-Waymo validation segments, 8,069 keyframes | 16 | [Waymo terms](https://waymo.com/open/terms/) and [Occ3D notice](https://github.com/Tsinghua-MARS-Lab/Occ3D#license) |
 
 Each `.wmap` represents one recorded clip. It combines a static occupancy grid, time-varying traffic and a reference ego trajectory. The simulator reads these files directly without MapAPI or a separate HD lane graph.
 
-Only the 16-layer nuScenes set is used for the current Bench protocol. The two sample sets support simulator exploration. KITTI-360 retains moving voxels without per-actor IDs. For nuScenes, [register with the data provider](https://www.nuscenes.org/nuscenes) and accept the linked terms before use.
+Only the 16-layer nuScenes set is used for the current Bench protocol. WorldOcc reconstructs PandaSet occupancy from semantic LiDAR and tracked cuboids. KITTI-360 retains moving voxels without per-actor IDs. For nuScenes, [register with the data provider](https://www.nuscenes.org/nuscenes) and accept the linked terms before use.
 
 After the [CPU installation](docs/INSTALL.md), download and extract the nuScenes ZIP. The example verifies the validation scenes and runs one scene without any checkpoints.
 
 ```bash
 python -m pip install -U 'huggingface_hub>=1.0,<2'
+hf auth login
 hf download HF-Boy/WorldOcc nuScenes/WorldOcc-nuScenes.zip --repo-type dataset --local-dir cache/worldocc
 python -m zipfile -e cache/worldocc/nuScenes/WorldOcc-nuScenes.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/nuScenes/maps
 python scripts/eval_closedloop.py --clip-root data/WorldOcc/nuScenes/maps --planner gt --n-scenes 1
 ```
 
-See [download commands and SHA-256 checks](docs/DATA.md#download-reconstructed-scenes) for all three collections.
+See [download commands and SHA-256 checks](docs/DATA.md#download-reconstructed-scenes) for all four collections.
 
-#### Local-only datasets
+### Local scene builders
 
 Build Waymo, nuPlan and CarlaSC scenes locally. Use your own authorized inputs. Run the examples from the checkout root and replace the source paths. The linked recipes describe the expected layouts and input metadata.
 
@@ -64,19 +81,19 @@ python -m tools.clip_map.carlasc carlasc-light --source /path/to/Cartesian/Test 
 python -m tools.clip_map.assets inspect maps/waymo/*.wmap maps/nuplan/*.wmap maps/carla/*.wmap
 ```
 
-### Build and evaluate a scene
+## Build and evaluate a scene
 
 1. [Install the CPU stack](docs/INSTALL.md). CUDA is optional for basic rollouts.
 2. [Download the validation scenes](docs/DATA.md#download-reconstructed-scenes) or [build them locally](docs/DATA.md#1-occ3d-nuscenes).
 3. [Run closed-loop evaluation](docs/EVALUATION.md) or supply a six-waypoint plan through [WorldOccBenchEnv](worldocc/simulator/clip_env.py).
 4. [Check the model inventory](docs/MODELS.md) for learned planners and traffic policies.
 
-### Scope
+## Scope
 
 This code implements the **clip-v2.1** protocol. The original paper used a retired per-frame transition. Its tables and timing results describe that earlier implementation. This release does not reproduce those numbers. [Validation status](docs/RELEASE.md) distinguishes simulator tests, model integration and full evaluation.
 
 Scene reconstruction uses observations from the full recording, including later frames. Recorded actors use logged motion. The scene has finite spatial support, and interventions cannot establish the ground truth of an unobserved outcome. Dynamic coverage depends on each dataset's annotations. This is an offline simulation benchmark.
 
-### Citation and licensing
+## Citation and licensing
 
 See [CITATION.cff](CITATION.cff) for the paper and authors. The [MIT license](LICENSE) covers WorldOcc contributions. [Third-party notices](THIRD_PARTY_NOTICES.md) describe adapted code. Dataset terms and model terms remain separate. The Git repository contains no recorded scenes, sensor images, annotations or weights.

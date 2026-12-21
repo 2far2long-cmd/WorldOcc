@@ -19,59 +19,32 @@ Only the 16-layer validation scenes from nuScenes are used by the clip-v2.1 eval
 
 Each `.wmap` file stores a reconstructed 3D occupancy scene. We retain the `maps/` directory and the `maps` field in `inventory.json` for compatibility with existing loaders.
 
-Use the Hugging Face CLI in a separate environment if your model dependencies require an older Hub client. All three collections share [one Hugging Face repository](https://huggingface.co/datasets/HF-Boy/WorldOcc). Before downloading, review the [terms for each folder](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md). Register with [nuScenes](https://www.nuscenes.org/nuscenes) and agree to the [Motional terms](https://www.nuscenes.org/terms-of-use) before using the nuScenes collection. The downloads below are pinned to one verified release commit. Omit the revision only when you want the newest version.
+All four archives share [one gated dataset](https://huggingface.co/datasets/HF-Boy/WorldOcc). [Register with Waymo](https://waymo.com/open/), accept its [terms](https://waymo.com/open/terms/) and request access on Hugging Face. This applies even if you only need nuScenes. Review the [per-collection terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md). For nuScenes, [register](https://www.nuscenes.org/nuscenes) and accept the [Motional terms](https://www.nuscenes.org/terms-of-use).
+
+Once approved, sign in with the approved account. Use a separate CLI environment if your model dependencies require an older Hub client. Extract into a fresh directory to avoid mixing validation scenes with older demo clips.
 
 ```bash
 python -m pip install -U 'huggingface_hub>=1.0,<2'
+hf auth login
+REV=75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9
+hf download HF-Boy/WorldOcc --repo-type dataset --revision "$REV" --include '*/*.zip' SHA256SUMS --local-dir cache/worldocc
+(cd cache/worldocc && shasum -a 256 -c SHA256SUMS)
 ```
 
-### All collections
-
-Each ZIP contains the scenes, inventory, README and applicable notices in a separate folder. Use a clean extraction directory. Download all three archives with the following command.
+For a single collection, replace `'*/*.zip'` with its archive path below. Instead of running the full checksum command, compare the output of `shasum -a 256 cache/worldocc/nuScenes/WorldOcc-nuScenes.zip` (adjust the path for your collection) with its entry in [SHA256SUMS](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9/SHA256SUMS) before extracting. Run only the pair of commands for each downloaded collection.
 
 ```bash
-hf download HF-Boy/WorldOcc --repo-type dataset --include '*/*.zip' --revision 7fd3fbbf043ffb14f465881f076810bb91d293b9 \
-  --local-dir cache/worldocc
-python -m zipfile -e cache/worldocc/nuScenes/WorldOcc-nuScenes.zip data/WorldOcc
-python -m zipfile -e cache/worldocc/PandaSet/WorldOcc-PandaSet.zip data/WorldOcc
-python -m zipfile -e cache/worldocc/KITTI-360/WorldOcc-KITTI-360.zip data/WorldOcc
-```
-
-### Archive checksums
-
-Check the archives against [SHA256SUMS](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/7fd3fbbf043ffb14f465881f076810bb91d293b9/SHA256SUMS) before extraction. The inventory inside each ZIP lists hashes for the individual scenes. The following commands download and verify one collection at a time. Skip the download and extraction steps for any collection already unpacked above.
-
-### nuScenes
-
-[ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/7fd3fbbf043ffb14f465881f076810bb91d293b9/nuScenes/WorldOcc-nuScenes.zip?download=true) · [Attribution and terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/7fd3fbbf043ffb14f465881f076810bb91d293b9/nuScenes/README.md)
-
-```bash
-hf download HF-Boy/WorldOcc nuScenes/WorldOcc-nuScenes.zip --repo-type dataset --revision 7fd3fbbf043ffb14f465881f076810bb91d293b9 \
-  --local-dir cache/worldocc
 python -m zipfile -e cache/worldocc/nuScenes/WorldOcc-nuScenes.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/nuScenes/maps
-```
 
-### PandaSet
-
-[ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/7fd3fbbf043ffb14f465881f076810bb91d293b9/PandaSet/WorldOcc-PandaSet.zip?download=true) · [Attribution and terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/7fd3fbbf043ffb14f465881f076810bb91d293b9/PandaSet/README.md)
-
-```bash
-hf download HF-Boy/WorldOcc PandaSet/WorldOcc-PandaSet.zip --repo-type dataset --revision 7fd3fbbf043ffb14f465881f076810bb91d293b9 \
-  --local-dir cache/worldocc
 python -m zipfile -e cache/worldocc/PandaSet/WorldOcc-PandaSet.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/PandaSet/maps
-```
 
-### KITTI-360
+python -m zipfile -e cache/worldocc/KITTI-360/WorldOcc-KITTI-360-val.zip data/WorldOcc
+python -m tools.clip_map.bundle verify data/WorldOcc/KITTI-360/validation/maps
 
-[ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/7fd3fbbf043ffb14f465881f076810bb91d293b9/KITTI-360/WorldOcc-KITTI-360.zip?download=true) · [Attribution and terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/7fd3fbbf043ffb14f465881f076810bb91d293b9/KITTI-360/README.md)
-
-```bash
-hf download HF-Boy/WorldOcc KITTI-360/WorldOcc-KITTI-360.zip --repo-type dataset --revision 7fd3fbbf043ffb14f465881f076810bb91d293b9 \
-  --local-dir cache/worldocc
-python -m zipfile -e cache/worldocc/KITTI-360/WorldOcc-KITTI-360.zip data/WorldOcc
-python -m tools.clip_map.bundle verify data/WorldOcc/KITTI-360/maps
+python -m zipfile -e cache/worldocc/Waymo/WorldOcc-Waymo-val.zip data/WorldOcc
+python -m tools.clip_map.bundle verify data/WorldOcc/Waymo/maps
 ```
 
 If a mirror is missing the pinned revision, use the official Hugging Face endpoint. Point the simulator at the extracted `maps/` directory, for example `data/WorldOcc/nuScenes/maps`. Verification opens every scene and can take several minutes for nuScenes. On a mismatch, download the pinned version again into a fresh directory. Keep the included notices with the scenes.

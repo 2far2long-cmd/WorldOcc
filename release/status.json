@@ -5,8 +5,8 @@
     "worldocc_license_and_copyright_confirmed": true,
     "adapted_code_license_mapping_complete": false,
     "clean_machine_installation_verified": false,
-    "public_data_and_weight_distribution_documented": false,
+    "public_data_and_weight_distribution_documented": true,
     "external_integrations_verified": false
   },
-  "note": "These are unresolved factual release requirements, not an automatic permission request. No tool in this preparation publishes a repository."
+  "note": "Scene access and checkpoint exclusions are documented in docs/DATA.md and docs/MODELS.md. See docs/RELEASE.md for the private review. Publication remains unauthorized."
 }

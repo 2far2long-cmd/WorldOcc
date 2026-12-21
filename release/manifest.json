@@ -52,8 +52,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6405,
-      "sha256": "717b519ad4f8e2c2b14b2f713eda2633e18327c3e19e7259ac21e334baad6648"
+      "bytes": 8700,
+      "sha256": "d759f68f331ebba326b64d3fedda0e2a6b2b40f07fa9cc473b7f99903eaf2871"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -142,8 +142,8 @@
     },
     {
       "path": "docs/DATA.md",
-      "bytes": 16503,
-      "sha256": "ab6da0b84369a83e1e1dd1170f358a541937b10158415fbee86c7f72c0447a6f"
+      "bytes": 15006,
+      "sha256": "ac469c9348536ed33889d8d8bb13c4b846811c91eeb47c0d8e1b787ca2a18a2b"
     },
     {
       "path": "docs/EVALUATION.md",
@@ -157,13 +157,13 @@
     },
     {
       "path": "docs/MODELS.md",
-      "bytes": 1354,
-      "sha256": "f9924a2ac2da96c67dbd432691e31080185c0eeff9b190121ff10661a9ac45e9"
+      "bytes": 1610,
+      "sha256": "5db982f19c62ffcd1e2b25224399856dfa0d8364f0dd2be20dd494532bcef12a"
     },
     {
       "path": "docs/RELEASE.md",
-      "bytes": 1330,
-      "sha256": "944336f6dcba61e80905ff68da479cc7b21322e59e969b1b7b661b8cee87a14d"
+      "bytes": 2682,
+      "sha256": "15b998984cdb29b7710da8ce13f5c63b257d4eb310254200d618a1c1153e20f7"
     },
     {
       "path": "examples/__init__.py",
@@ -1052,8 +1052,8 @@
     },
     {
       "path": "release/status.json",
-      "bytes": 507,
-      "sha256": "bace398aa6f4c88e7ca4e4f649f0d0e511766eaeb22ed46791f4fdad4aab224c"
+      "bytes": 534,
+      "sha256": "58f8bec72be805e99ede059b4f2b756a355712320fd82b9c8529e7e9c2c95273"
     },
     {
       "path": "requirements.txt",

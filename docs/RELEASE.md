@@ -10,4 +10,16 @@
 
 The research checkout and this inference distribution have different package layouts. Passing a sample integration check does not establish full-run score parity. The distribution contains neither source datasets nor browser deployment services.
 
-The [status file](../release/status.json) tracks remaining work on third-party attribution, a clean GPU installation, model and data availability, external integrations and authorization to publish. Use `python tools/check_release.py` for the source inventory. The separate `--for-publication` check also evaluates these unresolved items.
+## Private release review · 2026-12-21
+
+We tested the GitHub source at `338acbd` in a fresh macOS CPU environment with Python 3.12.14, NumPy 1.26.4, SciPy 1.17.1, Numba 0.68.1 and Shapely 2.2.0. All 22 tests in the [CPU installation instructions](INSTALL.md) passed. The crossing example reproduced both outcomes. The one-scene GT-Following command ran on nuScenes scene 0003 and reported a collision. This checks execution only.
+
+The four ZIP hashes matched the [pinned Hugging Face release](https://huggingface.co/datasets/HF-Boy/WorldOcc/tree/75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9). All 405 scene files matched their archive inventories. See [data access](DATA.md#download-reconstructed-scenes) and [checkpoint availability](MODELS.md). The synthetic crossing example requires no weights.
+
+### Before making the repository public
+
+- Complete the [source attribution review](../THIRD_PARTY_NOTICES.md). All three recorded upstream license files match their stored hashes. Verify the source revisions and changes for the two OccWorld tokenizer files, the HUGSIM and nuPlan controller utilities, the planner ports and the modified OpenMMLab tree.
+- Reproduce the [Linux GPU installation](INSTALL.md#learned-planners-and-actor-policies) in a clean environment. Exercise the learned adapters and external integrations using the release package and authorized checkpoints.
+- Recheck the intended Bench version and run the checks on the exact candidate. Keep the repository private until publication is authorized.
+
+Run `python tools/check_release.py` for the source inventory and `python tools/check_release.py --for-publication` for the [remaining release checks](../release/status.json).
