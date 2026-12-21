@@ -116,6 +116,12 @@ This code implements the **clip-v2.1** protocol. The original paper used a retir
 
 Scene reconstruction uses observations from the full recording, including later frames. Recorded actors use logged motion. The scene has finite spatial support, and interventions cannot establish the ground truth of an unobserved outcome. Dynamic coverage depends on each dataset's annotations. This is an offline simulation benchmark.
 
+## Acknowledgements
+
+We thank the **I²-World**, [OccWorld](https://github.com/wzzheng/OccWorld) and [MMDetection3D](https://github.com/open-mmlab/mmdetection3d) teams for the code we built on for occupancy tokenization and 3D perception. [HUGSIM](https://github.com/hyzhou404/HUGSIM) informed our vehicle controller and closed-loop scoring. We also thank the **WorldEngine**, **DOME** and **DynamicCity** teams for sharing their research on driving scene generation.
+
+We thank the teams who made the [scene builders](docs/DATA.md) possible. [Occ3D](https://github.com/Tsinghua-MARS-Lab/Occ3D) provided occupancy labels for nuScenes and Waymo, and [SSCBench](https://github.com/ai4ce/SSCBench) provided them for KITTI-360. We reconstructed PandaSet occupancy from its semantic LiDAR labels and 3D cuboids. Our other builders use nuPlan logs with [OpenScene](https://github.com/OpenDriveLab/OpenScene) and [UniScene’s occupancy labels](https://huggingface.co/datasets/Arlolo0/Nuplan-Occupancy), and [CarlaSC](https://umich-curly.github.io/CarlaSC.github.io/) occupancy grids.
+
 ## Citation and licensing
 
 See [CITATION.cff](CITATION.cff) for the paper and authors. The [MIT license](LICENSE) covers WorldOcc contributions. [Third-party notices](THIRD_PARTY_NOTICES.md) describe adapted code. Dataset terms and model terms remain separate. The Git repository contains no recorded scenes, sensor images, annotations or weights.
