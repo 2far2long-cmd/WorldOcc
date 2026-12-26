@@ -15,6 +15,8 @@ from .clip_map import (
 from .traj_controller import EgoState, build_controller, ego_centered_gt_traj
 
 DT = 0.5
+FINISH_RADIUS_M = 2.0
+FINISH_PROGRESS = 0.95
 EGO_HIST_LEN = 12
 
 def yaw_to_quaternion(yaw):
@@ -330,6 +332,15 @@ class ClipWorldState:
         route = map_obj.route
         yaw = map_obj.yaw
         self._max_steps = max(0, len(route) - 1)
+        # Disable both gates for the whole clip if the start is already
+        # inside the goal. This includes stationary and returning routes.
+        # Delay GEOS loading until after the planner imports torch on GPU.
+        from shapely.geometry import LineString
+        self._finish_route = None
+        self._finish_arc_m = None
+        if math.hypot(*(route[-1] - route[0])) > FINISH_RADIUS_M:
+            self._finish_route = LineString(route)
+            self._finish_arc_m = self._finish_route.length * FINISH_PROGRESS
 
         # Per-step ego transforms E_{k+1}^{-1} E_k matching the dataset
         # convention used by the GT route and planners.
@@ -484,6 +495,7 @@ class ClipWorldState:
 
     # -- decision step ------------------------------------------------
     def step(self, plan):
+        from shapely.geometry import Point
         if self._done:
             raise RuntimeError("Reset before stepping a finished clip")
         assert 0 <= self._step_count < self._max_steps, "Episode done"
@@ -499,6 +511,8 @@ class ClipWorldState:
         contact = False
         contact_tick = None
         coverage_fail = False
+        finished = False
+        goal_x, goal_y = map_obj.route[-1]
         last_substeps = 0
         last_ego_w = 0.0
         last_ego_vel = np.zeros(2, dtype=np.float64)
@@ -533,8 +547,17 @@ class ClipWorldState:
             vxw, vyw = v_next * math.cos(yaw), v_next * math.sin(yaw)
             last_ego_vel = np.array([c * vxw - s * vyw,
                                      s * vxw + c * vyw], dtype=np.float64)
+            # Check only committed poses. Contact wins on the same tick,
+            # and a finish on the last tick takes precedence over timeout.
             if contact:
                 break
+            if self._finish_route is not None:
+                # Project onto the continuous GT polyline as in route_completion.
+                # The threshold is in metres, independent of reference speed.
+                if (math.hypot(x - goal_x, y - goal_y) <= FINISH_RADIUS_M
+                        or self._finish_route.project(Point(x, y)) >= self._finish_arc_m):
+                    finished = True
+                    break
         actual_tick = start_tick + (last_substeps if last_substeps else 0)
         self._actual_tick = actual_tick
         self._last_step_substeps = last_substeps
@@ -585,14 +608,16 @@ class ClipWorldState:
             self._occ_frames.append(self._occ.copy())
             self._ego_poses.append(self._ego_gt_pose.copy())
         self._step_count += 1
-        truncated_end = (self._step_count >= self._max_steps)
-        self._truncated = bool(coverage_fail or (not contact and truncated_end))
-        self._done = bool(contact or coverage_fail or truncated_end)
+        timed_out = self._step_count >= self._max_steps and not (contact or finished)
+        self._truncated = bool(coverage_fail or timed_out)
+        self._done = bool(contact or finished or self._truncated)
         if contact:
             self._term_reason = "collision"
         elif coverage_fail:
             self._term_reason = "scene_support"
-        elif truncated_end:
+        elif finished:
+            self._term_reason = "finish"
+        elif timed_out:
             self._term_reason = "scene_end"
         else:
             self._term_reason = ""
@@ -612,6 +637,7 @@ class ClipWorldState:
                 "pos_0": np.array([x, y], dtype=np.float64),
                 "out_of_range": False,
                 "scene_support": bool(coverage_fail),
+                "finished": finished,
                 "coverage_margin": float(margin),
                 "collision_frac": 1.0 if contact else 0.0,
                 "gt_collision_frac": 1.0 if contact else 0.0,

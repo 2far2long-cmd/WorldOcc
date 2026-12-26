@@ -5,7 +5,7 @@
 <h1 align="center">WorldOcc</h1>
 
 <p align="center">
-  <strong>Counterfactual simulation and closed-loop planner evaluation in 3D occupancy</strong><br>
+  <strong>Real-Time Counterfactual Simulation in 3D Occupancy for Closed-Loop Policy Learning and Evaluation</strong><br>
   Cong Feng, Jiakai Wang, Haozheng Wang, Pu Feng, Xuesong Bai, Hui He, Xianglong Liu
 </p>
 
@@ -24,21 +24,29 @@
   <a href="docs/EVALUATION.md">Run Bench</a>
 </p>
 
-What happens if the ego vehicle brakes earlier, or another driver changes course? WorldOcc lets you try both decisions on the same recorded street. The planner acts at 2 Hz. The simulator updates motion and checks for collisions at 20 Hz.
+What happens if the ego vehicle brakes earlier, or another driver changes course? WorldOcc lets you test both counterfactual decisions on the same recorded street in real time. The planner acts at 2 Hz, while the simulator updates vehicle motion and checks for collisions at 20 Hz.
+
+[![WorldOcc counterfactual overview on nuScenes scene 0221](docs/images/counterfactual-overview.png)](docs/images/counterfactual-overview.png)
+
+## Architecture
 
 [![WorldOcc pipeline showing clip reconstruction, ego-centered occupancy, actor placement and policy control](docs/images/clip-scene-method.png)](docs/images/clip-scene-method.png)
 
-**How it works.** WorldOcc separates traffic from static geometry **(a)** and rebuilds the occupancy grid around the driven vehicle **(b)**. For controlled actors, the simulator uses the executed pose for both occupancy and collision checks **(c)**. The actor policy samples nearby occupancy features to choose its next target **(d)**.
+**How it works.** WorldOcc reconstructs static geometry, actor templates, and tracks from a driving clip **(a)** and factorizes transitions into **Ego Warp-Recenter** **(b)** and **Actor Erase-Print** **(c)**. For controlled actors, the executed pose updates both the occupancy template and the oriented collision box, while a plug-and-play actor policy samples nearby occupancy features to choose its next target **(d)**.
+
+## Interactive Demo: WorldOcc Drive
+
+Play directly in your browser at **[WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/)** (WebGL 2, with Free Drive, Challenge, Replay, and Dual Mode).
+
+[![WorldOcc Drive interactive simulator in Light mode](docs/images/drive-interface.png)](docs/images/drive-interface.png)
 
 ## Release timeline
-
-**Coming soon · WorldOcc 2.0 paper.** We’re preparing an updated paper on clip-based simulation and closed-loop planner evaluation.
 
 | Date | Where | What changed |
 | --- | --- | --- |
 | 2026-12-21 | [WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/) | Enabled simulated LiDAR in every scene and added a [narrated walkthrough](https://2far2long-cmd.github.io/WorldOcc-Drive/demo/WorldOcc-Drive.mp4) with English and Chinese subtitles in the browser player. |
 | 2026-12-20 | [Hugging Face](https://huggingface.co/datasets/HF-Boy/WorldOcc) | Added 405 validation clips across nuScenes, Waymo, KITTI-360 and PandaSet in one gated dataset. |
-| 2026-12-20 | [GitHub](https://github.com/2far2long-cmd/WorldOcc/commit/081544dfa6090ae18446e5c96de7f45a0ae38e76) | Staged the simulator, WorldOcc Bench, local scene builders and a runnable crossing example for private review. |
+| 2026-12-20 | [GitHub](https://github.com/2far2long-cmd/WorldOcc/commit/081544dfa6090ae18446e5c96de7f45a0ae38e76) | Released the WorldOcc 2.0 simulator, WorldOcc-Bench, local scene builders, and a runnable crossing example. |
 | 2026-12-19 | [WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/) | Added two-player Dual Mode and a neural planner that runs in the browser. |
 | 2026-12-18 | [Browser demo](https://2far2long-cmd.github.io/WorldOcc-Drive/) | Launched WorldOcc Drive with synthetic crossings, recorded nuScenes clips and local scoring. |
 | 2026-12-18 | [Project page](https://2far2long-cmd.github.io/page/) | Added the English overview video and side-by-side driving comparisons. |
@@ -110,11 +118,9 @@ python -m tools.clip_map.assets inspect maps/waymo/*.wmap maps/nuplan/*.wmap map
 3. [Run closed-loop evaluation](docs/EVALUATION.md) or supply a six-waypoint plan through [WorldOccBenchEnv](worldocc/simulator/clip_env.py).
 4. [Check the model inventory](docs/MODELS.md) for learned planners and traffic policies.
 
-## Scope
+## Notes
 
-This code implements the **clip-v2.1** protocol. The original paper used a retired per-frame transition. Its tables and timing results describe that earlier implementation. This release does not reproduce those numbers. [Validation status](docs/RELEASE.md) distinguishes simulator tests, model integration and full evaluation.
-
-Scene reconstruction uses observations from the full recording, including later frames. Recorded actors use logged motion. The scene has finite spatial support, and interventions cannot establish the ground truth of an unobserved outcome. Dynamic coverage depends on each dataset's annotations. This is an offline simulation benchmark.
+WorldOcc reconstructs static geometry and actor templates offline from full driving clips to support counterfactual ego and actor interventions in 3D semantic occupancy. See [release verification](docs/RELEASE.md) for environment checks and data inventory verification.
 
 ## Acknowledgements
 

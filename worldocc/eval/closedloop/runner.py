@@ -11,7 +11,7 @@ import numpy as np
 from worldocc.simulator.clip_env import WorldOccBenchEnv, DT
 from worldocc.simulator.traj_controller import GtReplayPlanner
 
-PROTOCOL = 'clip-v2.1'
+PROTOCOL = 'worldocc-bench'
 PLANNERS = ('gt', 'go-straight', 'ego-mlp', 'bev-plus', 'bev-plusplus',
             'resworld', 'resworld-bev-plan', 'ssr', 'diffusion',
             'worldengine-imitation', 'worldengine-rlft', 'occworld')
@@ -101,7 +101,7 @@ def driven_official_lcf(env, prev_vel):
     return lcf, (float(vx), float(vy))
 
 
-def evaluate(env, planner, name):
+def evaluate(env, planner, name, *, planner_view=None):
     from worldocc.metrics.clip_metrics import score_clip_episode
     obs, _ = env.reset()
     oracle = GtReplayPlanner(env)
@@ -110,14 +110,18 @@ def evaluate(env, planner, name):
     w = env.world
     start = time.perf_counter()
     while not w.done:
+        # Traffic, physics and scoring always retain the original Bench observation.
+        policy_obs = planner_view(env) if planner_view is not None else obs
         if name == 'gt':
             plan = oracle.plan()
+        elif name == 'wasd-ppo':
+            plan = planner.plan(w, policy_obs, obs['cmd'])
         elif name == 'go-straight':
             v = abs(float(obs['actor_velocity'][1]))
             plan = np.column_stack((v * DT * np.arange(1, 7), np.zeros(6)))
         elif name == 'occworld':
             from .occworld import build_plan_from_obs
-            raw = w.ego_obs()
+            raw = policy_obs if planner_view is not None else w.ego_obs()
             plan = build_plan_from_obs(env, raw, planner, 'observed', velocities)
             velocities.append(raw['actor_velocity'][1:] * DT)
         else:
@@ -126,7 +130,7 @@ def evaluate(env, planner, name):
             if name == 'ego-mlp':
                 plan = planner.plan(np.r_[lcf[[1, 0, 2, 3, 4, 5, 6, 7, 8]], cmd])
             else:
-                plan = planner.plan(obs['bev_history'], lcf, cmd)
+                plan = planner.plan(policy_obs['bev_history'], lcf, cmd)
         if not np.isfinite(plan).all():
             raise ValueError('Nonfinite plan')
         if w.traffic is not None:
@@ -147,7 +151,10 @@ def evaluate(env, planner, name):
                                           env.ego_sizes, live_boxes=live)
     sums = {key: sum(row[key] for row in steps.values())
             for key in ('nc', 'dac', 'ttc', 'c', 'pdms')}
+    route = w._clip_map.route
     return dict(scene=w._clip_map.id, seconds=elapsed, term=w.term_reason,
+                start_distance_m=float(np.linalg.norm(route[0] - route[-1])),
+                end_distance_m=float(np.linalg.norm(w._ego_world[:2] - route[-1])),
                 ticks=w._actual_tick, sums=sums, **agg, **diag,
                 selections=w.traffic.selections if w.traffic else [],
                 controlled_hash=w.traffic.path_hash.hexdigest() if w.traffic else None,
@@ -162,6 +169,7 @@ def summarize(protocol, rows):
     return dict(protocol=protocol, n_ep=len(rows), n_steps=steps, **means,
                 rc=np.mean([r['rc'] for r in rows]),
                 worldocc_score=100 * np.mean([r['driving_score'] for r in rows]),
+                finish_episodes=sum(r['term'] == 'finish' for r in rows),
                 contact_episodes=sum(r['episode_has_contact'] for r in rows),
                 support_episodes=sum(r['scene_support'] for r in rows),
                 interventions=sum(r['interventions'] for r in rows),

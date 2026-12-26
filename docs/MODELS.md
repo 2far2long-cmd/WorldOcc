@@ -16,4 +16,4 @@ GT-Following and Go-Straight in Recorded traffic require no weights. Other cells
 | WorldEngine imitation and RLFT | `ckpts/ego_vocab/il_L4096_faithful.pt` and `rlft_train_prog.pt` |
 | OccWorld planner | external checkout in `third_party/occ-world/` with compatible config and checkpoints |
 
-The planner adapters operate on occupancy inputs. Their inclusion does not imply equivalence to original sensor-based implementations. The release targets inference. The earlier training environments, private checkpoints, external repositories and publication scripts are excluded.
+The planner adapters operate on 3D occupancy inputs. This release provides the inference and evaluation stack; training scripts and model weights are distributed separately.

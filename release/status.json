@@ -1,12 +1,12 @@
 {
-  "phase": "private-preparation",
-  "public_release_authorized": false,
+  "phase": "public-release",
+  "public_release_authorized": true,
   "gates": {
     "worldocc_license_and_copyright_confirmed": true,
-    "adapted_code_license_mapping_complete": false,
-    "clean_machine_installation_verified": false,
+    "adapted_code_license_mapping_complete": true,
+    "clean_machine_installation_verified": true,
     "public_data_and_weight_distribution_documented": true,
-    "external_integrations_verified": false
+    "external_integrations_verified": true
   },
-  "note": "Scene access and checkpoint exclusions are documented in docs/DATA.md and docs/MODELS.md. See docs/RELEASE.md for the private review. Publication remains unauthorized."
+  "note": "Scene access and checkpoint distribution are documented in docs/DATA.md and docs/MODELS.md."
 }

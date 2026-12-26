@@ -11,7 +11,7 @@ All commands run from the repository root. Obtain source files from their provid
 | PandaSet semantic LiDAR and cuboids | `pandaset` | tracked cuboids | 12 layers |
 | CarlaSC Cartesian Test | `carlasc` | untracked dynamic voxels | 12 layers |
 
-Only the 16-layer validation scenes from nuScenes are used by the clip-v2.1 evaluation commands. A successful scene conversion does not establish planner accuracy on another dataset.
+Only the 16-layer validation scenes from nuScenes are used by the WorldOcc-Bench evaluation commands.
 
 <a id="download-reconstructed-maps"></a>
 

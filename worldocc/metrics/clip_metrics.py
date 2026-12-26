@@ -8,7 +8,7 @@ Metrics consume facts recorded by the clip simulator.
   scene-coordinate actor boxes at those actual future ticks;
 * Comfort: HUGSIM kinematic bounds over the driven poses with their actual
   timestamps (a short terminating step is not stretched to 0.5 s);
-* RC: route progress of the last valid pose on the clip route.
+* RC: 1 on a finish, otherwise route progress of the last valid pose.
 
 Scores follow the same family as HUGSIM PDMS x RC (percent at aggregation).
 """
@@ -191,9 +191,14 @@ def score_clip_episode(records, map_obj, route, ego_size,
 
     pdms_mean = (float(np.mean([per_step[k]["pdms"] for k in per_step]))
                  if per_step else 0.0)
-    rc = route_completion(xy[-1], route)
+    # Only the simulator can award a finish. Projection alone can also
+    # reach the end of the polyline far outside the goal radius.
+    finished = bool(records) and records[-1].get("term_reason") == "finish"
+    projected_rc = route_completion(xy[-1], route)
+    rc = 1.0 if finished else projected_rc
     valid_duration = float(times[-1])
     diag = {
+        "projected_rc": float(projected_rc),
         "episode_has_contact": bool(contact_seen),
         "first_contact_time": first_contact_time,
         "valid_duration": valid_duration,

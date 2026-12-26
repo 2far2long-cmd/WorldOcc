@@ -2,7 +2,7 @@
 
 Use [the 150 prebuilt nuScenes validation scenes](DATA.md#download-reconstructed-scenes) or [build them locally](DATA.md#1-occ3d-nuscenes). Commands below assume `maps/val`. For the prebuilt collection, replace that path with `data/WorldOcc/nuScenes/maps`. The entry point discovers `scene-*.wmap` in lexicographic order. Keep a single split and depth in that directory. No raw annotation file is read during a rollout.
 
-Use a fresh output directory for **clip-v2.1**. During clip-v2 runs, early termination could leave unused iLQR commands for the next scene. Recompute scores and closed-loop timings when migrating. Reconstructed scenes and checkpoints are unchanged.
+Use a dedicated output directory for **WorldOcc-Bench** evaluations. Reconstructed scenes and checkpoints are shared across settings.
 
 ## Recorded traffic
 
@@ -50,7 +50,11 @@ To split a cell, use disjoint `--skip` and `--n-scenes` ranges and a distinct `-
 
 ## Scores and limits
 
-A rollout stops at contact, loss of whole-scene support or clip end. There is no distance-to-reference cutoff. Per-step PDMS is NC × DAC × (5 × TTC + 2 × comfort) / 7. The WorldOcc-Score in the summary is 100 times the mean of each episode's mean PDMS multiplied by its own route completion. Individual diagnostic components and the per-scene driving_score stay in [0, 1]. Each complete schedule/count/seed cell has equal weight within its mode. Average the three mode scores with equal weights for the overall score.
+At 20 Hz, test each proposed ego footprint against scene support before committing the pose. A contact on that tick takes precedence over a finish. Otherwise the first accepted ego centre within 2 m of the last reference point **or** at least 95% along the reference polyline ends the episode with `term=finish` and `rc=1`. Progress uses the arc length to the nearest point on the continuous polyline divided by its total length. A finish on the last tick takes precedence over timeout.
+
+If the first and last reference positions are at most 2 m apart, disable both finish tests for the entire episode. Contact and loss of support still stop the rollout. Reaching the time limit yields `scene_end`. For any stop other than `finish`, use the final projected progress as RC, including the existing value 1 for a zero-length route. Count successes with `term` or `finish_episodes`. The per-scene fields `projected_rc`, `start_distance_m` and `end_distance_m` retain the underlying geometry.
+
+There is no distance-to-reference cutoff. Per-step PDMS is NC × DAC × (5 × TTC + 2 × comfort) / 7. The WorldOcc-Score in the summary is 100 times the mean of each episode's mean PDMS multiplied by its own route completion. Individual diagnostic components and the per-scene driving_score stay in [0, 1]. Each complete schedule/count/seed cell has equal weight within its mode. Average the three mode scores with equal weights for the overall score.
 
 DAC uses observed ground. TTC uses future boxes at 0.5 s and 1 s. Recorded traffic can query the recorded traffic timeline after an early stop. Controlled traffic uses the realized box history up to termination. Unavailable horizons add no conflict and are counted in `ttc_missing_horizons`. Report missing coverage when comparing settings. The protocol differs from the original publication.
 

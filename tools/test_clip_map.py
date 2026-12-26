@@ -174,14 +174,14 @@ def test_clip_worldstate_gt_following_and_metrics():
             yaw_rate=float(ev['ego_w']), speed=speed,
             term_reason=env._term_reason,
             substeps=int(ev['substeps_taken'])))
-    assert env._term_reason == 'scene_end'
+    assert env._term_reason == 'finish' and not trunc
     assert obs['bev'].shape == (200, 200, 16)
     per_step, agg, diag = score_clip_episode(
         records, env.world._clip_map, env.world._clip_map.route,
         env.ego_sizes)
     assert len(per_step) == len(records)
     assert agg['pdms_mean'] > 0.95
-    assert agg['rc'] > 0.9
+    assert agg['rc'] == 1.0
     assert diag['episode_has_contact'] is False
 
 
