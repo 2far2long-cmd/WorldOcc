@@ -24,6 +24,8 @@
   <a href="docs/EVALUATION.md">Run Bench</a>
 </p>
 
+> **Paper status:** [arXiv:2611.36881v1](https://arxiv.org/abs/2611.36881) is live; **paper v2 is coming soon.**
+
 What happens if the ego vehicle brakes earlier, or another driver changes course? WorldOcc lets you test both counterfactual decisions on the same recorded street in real time. The planner acts at 2 Hz, while the simulator updates vehicle motion and checks for collisions at 20 Hz.
 
 [![WorldOcc counterfactual overview on nuScenes scene 0221](docs/images/counterfactual-overview.png)](docs/images/counterfactual-overview.png)
@@ -44,6 +46,7 @@ Play directly in your browser at **[WorldOcc Drive](https://2far2long-cmd.github
 
 | Date | Where | What changed |
 | --- | --- | --- |
+| Upcoming | [arXiv](https://arxiv.org/abs/2611.36881) | **Paper v2 coming soon** (updated manuscript aligned with the current codebase and experiments). |
 | 2026-12-21 | [WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/) | Enabled simulated LiDAR in every scene and added a [narrated walkthrough](https://2far2long-cmd.github.io/WorldOcc-Drive/demo/WorldOcc-Drive.mp4) with English and Chinese subtitles in the browser player. |
 | 2026-12-20 | [Hugging Face](https://huggingface.co/datasets/HF-Boy/WorldOcc) | Added 405 validation clips across nuScenes, Waymo, KITTI-360 and PandaSet in one gated dataset. |
 | 2026-12-20 | [GitHub](https://github.com/2far2long-cmd/WorldOcc/commit/081544dfa6090ae18446e5c96de7f45a0ae38e76) | Released the WorldOcc 2.0 simulator, WorldOcc-Bench, local scene builders, and a runnable crossing example. |
