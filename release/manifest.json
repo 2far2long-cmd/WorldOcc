@@ -7,13 +7,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 679,
-      "sha256": "7e86fc7f1e780998ea7d42660717bb1edf604901a9dbba115380f427ef5852b3"
+      "bytes": 691,
+      "sha256": "1745b7ff63f4604e75b638068606519b673e2789a96adeab5d525cc83a8b29a9"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 668,
-      "sha256": "170afa96205c42d06bfa6c5bf04f9d0836aadb7355965164bcb2109371c532c9"
+      "bytes": 659,
+      "sha256": "a152dfeaf89f3c2b316faacc35627a87c6340e375c5295cb02c783fde0ec881b"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -52,8 +52,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11273,
-      "sha256": "67c690a201620eb322151509788f0acc6fd22c720d65ae512fef01589e1ccc42"
+      "bytes": 11379,
+      "sha256": "378092b0b6f62e57de11fab48121110046ecd930761baa0bf62ea5f6ecc960df"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -142,13 +142,13 @@
     },
     {
       "path": "docs/DATA.md",
-      "bytes": 15006,
-      "sha256": "d25d5c744842ebdc1d7e937acdb14f9ad0d6bb94b9cb4261b592a740a9b794b8"
+      "bytes": 14925,
+      "sha256": "74e5f5ad1fce14e54770f6e6df33ec48ada7c361378425f369bf08c3f2c33b34"
     },
     {
       "path": "docs/EVALUATION.md",
-      "bytes": 6570,
-      "sha256": "ae053c2102f913b65ab1708ebaf19788a82c5ef609f07fc048e8d5d768cd4385"
+      "bytes": 6500,
+      "sha256": "9439f75ef054d54ac05d2603f1d7824063fb6502dc6f6abbe10b99a8569a6c2a"
     },
     {
       "path": "docs/INSTALL.md",
@@ -157,18 +157,28 @@
     },
     {
       "path": "docs/MODELS.md",
-      "bytes": 1610,
-      "sha256": "5db982f19c62ffcd1e2b25224399856dfa0d8364f0dd2be20dd494532bcef12a"
+      "bytes": 1502,
+      "sha256": "2f470f6de84ee8fd36a3ca86f50e7c068b1ac6a25f0c9bf256441e46ac9431f3"
     },
     {
       "path": "docs/RELEASE.md",
-      "bytes": 2682,
-      "sha256": "bb6ff3186b5205b750804bf0253c8f36e0783379df214a1ecbe68b16612a2bb1"
+      "bytes": 937,
+      "sha256": "af53f9aa60e9e4eee9f6c2d3ce32ef7cf1730eca84c99b55a174a2eca8e60df4"
     },
     {
       "path": "docs/images/clip-scene-method.png",
       "bytes": 305849,
       "sha256": "7ccd30f63581b321ecee4a43801993d710e58f92c6384ff6a13f0700e2b725c9"
+    },
+    {
+      "path": "docs/images/counterfactual-overview.png",
+      "bytes": 1035480,
+      "sha256": "f5479ee294028c6ba36f5168608d32185cbd5b2d5e4251813d63cb8691c05ddd"
+    },
+    {
+      "path": "docs/images/drive-interface.png",
+      "bytes": 409689,
+      "sha256": "33e9bf46b4903587fc58f4aa26873d1cb66885cdeabc94a5d0347814327bdb42"
     },
     {
       "path": "docs/images/worldocc.png",
@@ -1052,8 +1062,8 @@
     },
     {
       "path": "pyproject.toml",
-      "bytes": 720,
-      "sha256": "4e83c8eaced4f6816e7f9f1d0358a0f699a8dac69edbee7e01c82acbea9d7fe7"
+      "bytes": 729,
+      "sha256": "cf912a6438c470337be15a05a348a041af0c2586dbf07dc40f12d331ad4827c9"
     },
     {
       "path": "release/checkpoints.json",
@@ -1062,8 +1072,8 @@
     },
     {
       "path": "release/status.json",
-      "bytes": 534,
-      "sha256": "58f8bec72be805e99ede059b4f2b756a355712320fd82b9c8529e7e9c2c95273"
+      "bytes": 449,
+      "sha256": "77775968d2a62231dc7e782a80562021db6c986ce5cab5f783df2e4dc2eb674a"
     },
     {
       "path": "requirements.txt",
@@ -1232,8 +1242,8 @@
     },
     {
       "path": "worldocc/eval/closedloop/runner.py",
-      "bytes": 11251,
-      "sha256": "be263060f9581c4e3ccd216e06445374a103dc1604b0e5c4e0bc5d31b7727a8a"
+      "bytes": 11582,
+      "sha256": "8b83dfb076db086d5126a4bb611a5132c8b26eefb220359c539bd91fe08de811"
     },
     {
       "path": "worldocc/metrics/__init__.py",
