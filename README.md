@@ -5,7 +5,7 @@
 <h1 align="center">WorldOcc</h1>
 
 <p align="center">
-  <strong>Real-Time Counterfactual Simulation in 3D Occupancy</strong><br>
+  <strong>Real-Time Counterfactual Simulation in 3D Occupancy for Autonomous Driving</strong><br>
   Cong Feng, Jiakai Wang, Haozheng Wang, Pu Feng, Xuesong Bai, Hui He, Xianglong Liu
 </p>
 
