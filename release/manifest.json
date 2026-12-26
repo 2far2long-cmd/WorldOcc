@@ -1117,8 +1117,8 @@
     },
     {
       "path": "tools/check_release.py",
-      "bytes": 6237,
-      "sha256": "21156d271524b4de171803cf808a3121e0cbea7f72f666f8a63c0dc214ee0930"
+      "bytes": 6459,
+      "sha256": "912d42dde0c19b1e6a36c872950cf25a6c77d3270f82cc206dad59b0751597e7"
     },
     {
       "path": "tools/clip_map/__init__.py",
