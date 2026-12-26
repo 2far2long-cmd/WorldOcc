@@ -12,8 +12,8 @@
     },
     {
       "path": "CITATION.cff",
-      "bytes": 659,
-      "sha256": "a152dfeaf89f3c2b316faacc35627a87c6340e375c5295cb02c783fde0ec881b"
+      "bytes": 612,
+      "sha256": "8cb6690aae7adcff0ab5da37d10841cee76a0873bf2107ea968448acc3235acc"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -52,8 +52,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11649,
-      "sha256": "d2b0ea94ac87b7e6e967f6ed1c02ec20bfce09beb24aa92dc633419b278f77ec"
+      "bytes": 11602,
+      "sha256": "891b5cfc5556e3157bd3e083a6b8dfb71eb1e6aaf43f48c4939716c507bbc162"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
