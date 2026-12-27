@@ -18,8 +18,8 @@ dependencies = {file = ["requirements.txt"]}
 license-files = ["LICENSE", "LICENSES/*.txt", "THIRD_PARTY_NOTICES.md"]
 
 [tool.setuptools.packages.find]
-include = ["worldocc", "worldocc.*", "mmdet3d", "mmdet3d.*"]
+include = ["worldocc", "worldocc.*"]
 exclude = ["third_party*", "result*", "report*", "notes*"]
 
 [tool.pytest.ini_options]
-testpaths = ["tools"]
+testpaths = ["tools", "tests"]

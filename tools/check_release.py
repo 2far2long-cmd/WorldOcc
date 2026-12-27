@@ -19,7 +19,7 @@ README_IMAGES = {
 
 REQUIRED = ('README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'CITATION.cff',
             'CONTRIBUTING.md', 'pyproject.toml', 'setup.py', 'requirements.txt',
-            'docs/INSTALL.md', 'docs/DATA.md', 'docs/MODELS.md', 'docs/EVALUATION.md',
+            'docs/INSTALL.md', 'docs/DATA.md', 'docs/EVALUATION.md',
             'docs/RELEASE.md', 'release/status.json')
 
 
@@ -35,7 +35,7 @@ def main():
     for name in (*REQUIRED, *README_IMAGES):
         if not (root / name).is_file():
             errors.append('Missing required file: ' + name)
-    for directory in ('worldocc', 'mmdet3d', 'configs', 'scripts', 'tools', 'examples'):
+    for directory in ('worldocc', 'tools', 'examples', 'tests'):
         for path in (root / directory).rglob('*.py'):
             if '__pycache__' in path.parts:
                 continue
@@ -91,13 +91,13 @@ def main():
     module_paths = {}
     if args.runtime:
         sys.path.insert(0, str(root))
-        for module in ('torch', 'mmcv', 'mmdet', 'mmseg', 'gymnasium', 'stable_baselines3'):
+        for module in ('numpy', 'scipy'):
             try:
                 loaded = importlib.import_module(module)
                 versions[module] = getattr(loaded, '__version__', 'unknown')
             except Exception as e:
                 errors.append('Runtime import ' + module + ': ' + str(e))
-        for module in ('mmdet3d.datasets', 'worldocc.simulator.world'):
+        for module in ('worldocc.simulator.world', 'worldocc.simulator.clip_map'):
             try:
                 loaded = importlib.import_module(module)
                 location = Path(loaded.__file__).resolve()

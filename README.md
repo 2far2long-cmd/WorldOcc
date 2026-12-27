@@ -34,7 +34,7 @@ What happens if the ego vehicle brakes earlier, or another driver changes course
 
 [![WorldOcc pipeline showing clip reconstruction, ego-centered occupancy, actor placement and policy control](docs/images/clip-scene-method.png)](docs/images/clip-scene-method.png)
 
-**How it works.** WorldOcc reconstructs static geometry, actor templates, and tracks from a driving clip **(a)** and factorizes transitions into **Ego Warp-Recenter** **(b)** and **Actor Erase-Print** **(c)**. For controlled actors, the executed pose updates both the occupancy template and the oriented collision box, while a plug-and-play actor policy samples nearby occupancy features to choose its next target **(d)**.
+**How it works.** WorldOcc reconstructs static geometry, non-planar 6-DoF road elevation, actor templates, and tracks from a driving clip **(a)** and factorizes transitions into **Ego Warp-Recenter** **(b)** and **Actor Erase-Print** **(c)**. For controlled actors, the executed pose updates both the occupancy template and the oriented collision box, with built-in replay and kinematic heuristic traffic dynamics plus a modular `step(u_ego, u_actors)` API for external ego planners and traffic policies.
 
 ## Interactive Demo: WorldOcc Drive
 
@@ -47,11 +47,10 @@ Play directly in your browser at **[WorldOcc Drive](https://2far2long-cmd.github
 | Date | Where | What changed |
 | --- | --- | --- |
 | Upcoming | [arXiv](https://arxiv.org/abs/2611.36881) | **Paper v2 coming soon** (updated manuscript aligned with the current codebase and experiments). |
-| 2026-12-21 | [WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/) | Enabled simulated LiDAR in every scene and added a [narrated walkthrough](https://2far2long-cmd.github.io/WorldOcc-Drive/demo/WorldOcc-Drive.mp4) with English and Chinese subtitles in the browser player. |
+| 2026-12-27 | [GitHub](https://github.com/2far2long-cmd/WorldOcc) | Streamlined repository to the core 3D occupancy simulator with non-planar 6-DoF elevation lifting and online 6-camera visibility masking; moved learned policies and sensor-rendering pipelines to dedicated downstream repositories. |
 | 2026-12-20 | [Hugging Face](https://huggingface.co/datasets/HF-Boy/WorldOcc) | Added 405 validation clips across nuScenes, Waymo, KITTI-360 and PandaSet in one gated dataset. |
-| 2026-12-20 | [GitHub](https://github.com/2far2long-cmd/WorldOcc/commit/081544dfa6090ae18446e5c96de7f45a0ae38e76) | Released the WorldOcc 2.0 simulator, WorldOcc-Bench, local scene builders, and a runnable crossing example. |
-| 2026-12-19 | [WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/) | Added two-player Dual Mode and a neural planner that runs in the browser. |
-| 2026-12-18 | [Browser demo](https://2far2long-cmd.github.io/WorldOcc-Drive/) | Launched WorldOcc Drive with synthetic crossings, recorded nuScenes clips and local scoring. |
+| 2026-12-20 | [GitHub](https://github.com/2far2long-cmd/WorldOcc/commit/081544dfa6090ae18446e5c96de7f45a0ae38e76) | Released the WorldOcc clip-map simulator, local scene builders, and a runnable crossing example. |
+| 2026-12-18 | [Browser demo](https://2far2long-cmd.github.io/WorldOcc-Drive/) | Launched WorldOcc Drive with synthetic crossings, recorded multi-dataset clips, and client-side WebGL2 simulation. |
 | 2026-12-18 | [Project page](https://2far2long-cmd.github.io/page/) | Added the English overview video and side-by-side driving comparisons. |
 | 2026-11-27 | [arXiv](https://arxiv.org/abs/2611.36881v1) | Submitted the original WorldOcc paper. |
 | 2026-08-25 | [Project page](https://2far2long-cmd.github.io/page/) | Added the first version of the WorldOcc project website to GitHub. |
@@ -90,7 +89,7 @@ hf auth login
 hf download HF-Boy/WorldOcc nuScenes/WorldOcc-nuScenes.zip --repo-type dataset --local-dir cache/worldocc
 python -m zipfile -e cache/worldocc/nuScenes/WorldOcc-nuScenes.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/nuScenes/maps
-python scripts/eval_closedloop.py --clip-root data/WorldOcc/nuScenes/maps --planner gt --n-scenes 1
+python -m tools.bench_clip data/WorldOcc/nuScenes/maps/scene-0092.wmap
 ```
 
 See [download commands and SHA-256 checks](docs/DATA.md#download-reconstructed-scenes) for all four collections.
