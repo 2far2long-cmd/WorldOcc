@@ -108,16 +108,29 @@ def _read_scene(path):
         steps = anchors[1:] @ np.linalg.inv(anchors[:-1])
         grids = grids[::stride]
     frames = [np.eye(4)]
+    se3_frames = [np.eye(4)]
     for step in steps:
+        se3_frames.append(step @ se3_frames[-1])
         yaw = angle(step)
         c, s = math.cos(yaw), math.sin(yaw)
         rt = np.eye(4)
         rt[:2, :2] = [[c, -s], [s, c]]
         rt[:2, 3] = step[:2, 3]
         frames.append(rt @ frames[-1])
+    se3_w0 = np.stack([np.linalg.inv(m) for m in se3_frames])
+    pts_w0 = se3_w0[:, :3, 3]
+    eul = Rotation.from_matrix(se3_w0[:, :3, :3]).as_euler("xyz", degrees=False)
+    A = np.column_stack([pts_w0[:, 0], pts_w0[:, 1], np.ones(len(pts_w0))])
+    plane, *_ = np.linalg.lstsq(A, pts_w0[:, 2], rcond=None)
+    plane_rms = float(np.sqrt(np.mean((pts_w0[:, 2] - A @ plane) ** 2)))
     return SimpleNamespace(name=name, grids=grids, frames=frames, native_frames=native, hz=hz, windows={},
                            speed=float(np.linalg.norm(steps[0, :2, 3]) * 2),
                            route=[np.linalg.inv(m)[:2, 3].tolist() for m in frames],
+                           z=pts_w0[:, 2].tolist(),
+                           roll=eul[:, 0].tolist(),
+                           pitch=eul[:, 1].tolist(),
+                           road_plane=plane.tolist(),
+                           road_plane_rms=plane_rms,
                            tracks=[dict(_boxes(info)) for info in infos[::stride]]), infos
 
 
@@ -133,6 +146,11 @@ def build_scene(args):
         speed=round(float(scene.speed), 3),
         route=np.round(scene.route, 3).tolist(),
         yaw=[round(float(-angle(m)), 5) for m in scene.frames],
+        z=np.round(scene.z, 4).tolist(),
+        pitch=np.round(scene.pitch, 5).tolist(),
+        roll=np.round(scene.roll, 5).tolist(),
+        road_plane=[round(float(v), 6) for v in scene.road_plane],
+        road_plane_rms=round(float(scene.road_plane_rms), 6),
         windows=[],
         traffic=[],
     )

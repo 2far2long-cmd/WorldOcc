@@ -235,9 +235,38 @@ class ClipMap:
         self.offsets = np.asarray(meta["offsets"], dtype=np.int64)
         self.route = np.asarray(meta["route"], dtype=np.float64)
         self.yaw = np.asarray(meta["yaw"], dtype=np.float64)
-        self.period = (len(self.route) - 1) * TICKS_PER_FRAME
+        n_kf = len(self.route)
+        self.z = np.asarray(meta.get("z", np.zeros(n_kf)), dtype=np.float64)
+        self.pitch = np.asarray(meta.get("pitch", np.zeros(n_kf)), dtype=np.float64)
+        self.roll = np.asarray(meta.get("roll", np.zeros(n_kf)), dtype=np.float64)
+        self.road_plane = np.asarray(meta.get("road_plane", [0.0, 0.0, 0.0]), dtype=np.float64)
+        self.road_plane_rms = float(meta.get("road_plane_rms", 0.0))
+        self.period = (n_kf - 1) * TICKS_PER_FRAME
         self.edges = self._outline()
         self.timeline = actor_timeline(meta, self)
+
+    def road_z(self, x, y):
+        """Evaluate true 3D scene road elevation z_road(x, y) in frame-0 coordinates.
+
+        Uses the exact 6-DoF least-squares plane z = a*x + b*y + c on constant-grade
+        roads (millimeter RMS), or inverse-distance weighted interpolation along the
+        6-DoF ego trajectory on curved ramps where plane RMS > 0.05 m.
+        """
+        xa = np.asarray(x, dtype=np.float64)
+        ya = np.asarray(y, dtype=np.float64)
+        if self.road_plane_rms <= 0.05 or len(self.route) < 3:
+            a, b, c = self.road_plane
+            return a * xa + b * ya + c
+        # Smooth local IDW along 6-DoF trajectory for curved hills / overpasses
+        dx = xa[..., None] - self.route[:, 0]
+        dy = ya[..., None] - self.route[:, 1]
+        d2 = dx * dx + dy * dy + 1.0
+        w = 1.0 / d2
+        return (w * self.z).sum(axis=-1) / w.sum(axis=-1)
+
+    def lift_z(self, x, y, z_rel):
+        """Lift road-relative occupancy height z_rel to true 3D scene elevation."""
+        return self.road_z(x, y) + np.asarray(z_rel, dtype=np.float64)
 
     # -- map geometry -------------------------------------------------
     def _outline(self) -> np.ndarray:
@@ -869,3 +898,96 @@ def level_from_map(map_obj: ClipMap) -> dict:
     """Small level dictionary compatible with browser-style helper calls."""
     return dict(meta=map_obj.meta, map=map_obj, timeline=map_obj.timeline,
                 route=map_obj.route, yaw=map_obj.yaw)
+
+
+def _quat_to_rot(q) -> np.ndarray:
+    w, x, y, z = q
+    return np.array(
+        [
+            [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+        ],
+        dtype=np.float64,
+    )
+
+
+# Canonical nuScenes 6-camera ego-frame extrinsics and 1600x900 pinhole intrinsics.
+NUSCENES_DEFAULT_CAMERAS = (
+    dict(name="CAM_FRONT", t=(1.7008, 0.0159, 1.5110), q=(0.499802, -0.503032, 0.499780, -0.497371), fx=1266.4, fy=1266.4, cx=816.3, cy=491.5),
+    dict(name="CAM_FRONT_LEFT", t=(1.5239, 0.4946, 1.5093), q=(0.675727, -0.673627, 0.212140, -0.211228), fx=1272.6, fy=1272.6, cx=826.6, cy=479.8),
+    dict(name="CAM_FRONT_RIGHT", t=(1.5508, -0.4934, 1.4957), q=(0.206035, -0.202694, 0.682451, -0.671361), fx=1260.8, fy=1260.8, cx=808.0, cy=495.3),
+    dict(name="CAM_BACK", t=(0.0283, 0.0035, 1.5791), q=(0.503787, -0.497402, -0.494185, 0.504550), fx=809.2, fy=809.2, cx=829.2, cy=481.8),
+    dict(name="CAM_BACK_LEFT", t=(1.0357, 0.4848, 1.5910), q=(0.692419, -0.703162, -0.116483, 0.112033), fx=1256.7, fy=1256.7, cx=792.1, cy=492.8),
+    dict(name="CAM_BACK_RIGHT", t=(1.0149, -0.4806, 1.5624), q=(0.122810, -0.132401, -0.700431, 0.690496), fx=1259.5, fy=1259.5, cx=807.3, cy=501.2),
+)
+
+
+class SixCamVisibility:
+    """Online 6-camera Z-buffer visibility masking operator V(X) in the ego frame.
+
+    Precomputes the static ego-frame projection table once at initialization.
+    At runtime, projects occupied voxels into each camera's depth buffer and
+    marks voxels with depth <= zbuf + tol in any camera as visible, dynamically
+    culling regions occluded by static geometry or counterfactually moved actors.
+    """
+
+    def __init__(self, cameras=NUSCENES_DEFAULT_CAMERAS, depth: int = 16,
+                 downscale: int = 8, tol: float = 0.6,
+                 image_size=(1600, 900)):
+        self.depth = int(depth)
+        self.downscale = int(downscale)
+        self.tol = np.float32(tol)
+        self.w = int(image_size[0]) // self.downscale
+        self.h = int(image_size[1]) // self.downscale
+        self.n_pix = self.w * self.h
+
+        z_lo = -1.0 if self.depth == 16 else -0.8
+        zs = (np.arange(self.depth, dtype=np.float64) + 0.5) * RES + z_lo
+        gx, gy, gz = np.meshgrid(AXIS, AXIS, zs, indexing="ij")
+        pts = np.stack([gx.ravel(), gy.ravel(), gz.ravel()], axis=1)
+
+        self._vox_idx = []
+        self._pix_idx = []
+        self._depths = []
+        for cam in cameras:
+            t = np.asarray(cam["t"], dtype=np.float64)
+            R = np.asarray(cam["R"], dtype=np.float64) if "R" in cam else _quat_to_rot(cam["q"])
+            pc = (pts - t) @ R
+            d = pc[:, 2]
+            in_front = d > 0.2
+            safe_d = np.where(in_front, d, 1.0)
+            u = (cam["fx"] * pc[:, 0] / safe_d + cam["cx"]) / self.downscale
+            v = (cam["fy"] * pc[:, 1] / safe_d + cam["cy"]) / self.downscale
+            ui = np.floor(u).astype(np.int32)
+            vi = np.floor(v).astype(np.int32)
+            ok = in_front & (ui >= 0) & (ui < self.w) & (vi >= 0) & (vi < self.h)
+            self._vox_idx.append(np.nonzero(ok)[0].astype(np.int32))
+            self._pix_idx.append((vi[ok] * self.w + ui[ok]).astype(np.int32))
+            self._depths.append(d[ok].astype(np.float32))
+
+    def mask(self, grid: np.ndarray) -> np.ndarray:
+        """Return boolean visibility mask of shape ``(200, 200, depth)``."""
+        occ = grid.ravel() < FREE
+        vis = np.zeros(occ.shape[0], dtype=bool)
+        for vidx, pidx, depth in zip(self._vox_idx, self._pix_idx, self._depths):
+            zbuf = np.full(self.n_pix, np.inf, dtype=np.float32)
+            is_occ = occ[vidx]
+            if np.any(is_occ):
+                np.minimum.at(zbuf, pidx[is_occ], depth[is_occ])
+                # 3x3 min-filter closes sub-pixel cracks between adjacent 0.4 m voxel centers
+                zb2 = zbuf.reshape(self.h, self.w)
+                pad = np.pad(zb2, 1, mode="edge")
+                zb_min = np.minimum.reduce([
+                    pad[dy:dy + self.h, dx:dx + self.w]
+                    for dy in (0, 1, 2) for dx in (0, 1, 2)
+                ])
+                zbuf = zb_min.ravel()
+            vis[vidx] |= depth <= (zbuf[pidx] + self.tol)
+        return vis.reshape(SIZE, SIZE, self.depth)
+
+    def __call__(self, grid: np.ndarray, fill_value: int = FREE):
+        """Return ``(masked_grid, vis_mask)`` with occluded voxels set to ``fill_value``."""
+        vis = self.mask(grid)
+        out = np.where(vis, grid, np.uint8(fill_value))
+        return out, vis

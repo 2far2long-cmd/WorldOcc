@@ -325,7 +325,7 @@ def build_scene(root, name, out=OUT, original=0):
     poses = [seq.pose(f) for f in frame_indices]
     x0, y0, z0, yawp0, theta0 = poses[0]
     c0, s0 = math.cos(theta0), math.sin(theta0)
-    route, yaws = [], []
+    route, yaws, zs = [], [], []
     for x, y, z, yawp, theta in poses:
         dx, dy = x - x0, y - y0
         route.append(
@@ -335,6 +335,10 @@ def build_scene(root, name, out=OUT, original=0):
             ]
         )
         yaws.append(rounded(wrap(theta - theta0), 6))
+        zs.append(rounded(z - z0, 4))
+    A = np.column_stack([np.asarray(route), np.ones(len(route))])
+    plane, *_ = np.linalg.lstsq(A, np.asarray(zs), rcond=None)
+    rms = float(np.sqrt(np.mean((np.asarray(zs) - A @ plane) ** 2)))
 
     frames = []
     tracks = []
@@ -378,6 +382,11 @@ def build_scene(root, name, out=OUT, original=0):
         speed=round(2 * float(np.linalg.norm(np.array(route[1]) - route[0])), 3),
         route=route,
         yaw=yaws,
+        z=zs,
+        pitch=[0.0] * len(route),
+        roll=[0.0] * len(route),
+        road_plane=[rounded(v, 6) for v in plane],
+        road_plane_rms=rounded(rms, 6),
         windows=[],
         traffic=[],
     )
