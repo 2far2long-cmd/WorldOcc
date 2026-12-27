@@ -128,21 +128,20 @@ def route_from_poses(root, calibration=None, with_elevation=False):
         cam = np.asarray(rec["cam0_to_world"], dtype=np.float64)
         transforms.append(cam @ rect)
     ref = np.linalg.inv(transforms[0])
-    route, yaws, zs, pitches, rolls = [], [], [], [], []
+    route, yaws, zs, ups, pitches, rolls = [], [], [], [], [], []
     for T in transforms:
         rel = ref @ T
         route.append([rounded(rel[0, 3], 3), rounded(rel[1, 3], 3)])
         yaws.append(rounded(math.atan2(rel[1, 0], rel[0, 0]), 6))
         zs.append(rounded(rel[2, 3], 4))
+        ups.append(rel[:3, 2].tolist())
         pitches.append(rounded(math.asin(max(-1.0, min(1.0, -rel[2, 0]))), 5))
         rolls.append(rounded(math.atan2(rel[2, 1], rel[2, 2]), 5))
     if not with_elevation:
         return route, yaws
-    pts = np.column_stack([np.asarray(route), np.asarray(zs)])
-    A = np.column_stack([pts[:, 0], pts[:, 1], np.ones(len(pts))])
-    plane, *_ = np.linalg.lstsq(A, pts[:, 2], rcond=None)
-    rms = float(np.sqrt(np.mean((pts[:, 2] - A @ plane) ** 2)))
-    return route, yaws, zs, pitches, rolls, [rounded(v, 6) for v in plane], rounded(rms, 6)
+    from worldocc.simulator.clip_map import build_truez_header_fields
+    truez = build_truez_header_fields(route, zs, ups)
+    return route, yaws, truez, pitches, rolls
 
 
 def convert_label(path):
@@ -185,7 +184,7 @@ def convert_label(path):
 
 def build_scene(root, name, out=OUT, original=0):
     root = Path(root)
-    route, yaws, zs, pitches, rolls, plane, rms = route_from_poses(
+    route, yaws, truez, pitches, rolls = route_from_poses(
         root, root.parent / "calibration", with_elevation=True
     )
     recs = load_manifest(root)
@@ -197,11 +196,9 @@ def build_scene(root, name, out=OUT, original=0):
         speed=rounded(2 * float(np.linalg.norm(np.array(route[1]) - route[0])), 3),
         route=route,
         yaw=yaws,
-        z=zs,
+        **truez,
         pitch=pitches,
         roll=rolls,
-        road_plane=plane,
-        road_plane_rms=rms,
         windows=[],
         parked=[],
         actors=[],

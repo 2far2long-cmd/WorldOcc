@@ -336,9 +336,21 @@ def build_scene(root, name, out=OUT, original=0):
         )
         yaws.append(rounded(wrap(theta - theta0), 6))
         zs.append(rounded(z - z0, 4))
-    A = np.column_stack([np.asarray(route), np.ones(len(route))])
-    plane, *_ = np.linalg.lstsq(A, np.asarray(zs), rcond=None)
-    rms = float(np.sqrt(np.mean((np.asarray(zs) - A @ plane) ** 2)))
+    # Estimate local road normal along trajectory from dz/ds tangent
+    rxy_arr = np.asarray(route, dtype=np.float64)
+    zs_arr = np.asarray(zs, dtype=np.float64)
+    ups = np.zeros((len(route), 3), dtype=np.float64)
+    ups[:, 2] = 1.0
+    for idx_k in range(len(route)):
+        i0, i1 = max(0, idx_k - 1), min(len(route) - 1, idx_k + 1)
+        dxy = rxy_arr[i1] - rxy_arr[i0]
+        ds2 = float(dxy[0] ** 2 + dxy[1] ** 2)
+        if ds2 > 1e-4:
+            dz = float(zs_arr[i1] - zs_arr[i0])
+            ups[idx_k, 0] = -dz * dxy[0] / ds2
+            ups[idx_k, 1] = -dz * dxy[1] / ds2
+    from worldocc.simulator.clip_map import build_truez_header_fields
+    truez = build_truez_header_fields(route, zs, ups)
 
     frames = []
     tracks = []
@@ -382,11 +394,7 @@ def build_scene(root, name, out=OUT, original=0):
         speed=round(2 * float(np.linalg.norm(np.array(route[1]) - route[0])), 3),
         route=route,
         yaw=yaws,
-        z=zs,
-        pitch=[0.0] * len(route),
-        roll=[0.0] * len(route),
-        road_plane=[rounded(v, 6) for v in plane],
-        road_plane_rms=rounded(rms, 6),
+        **truez,
         windows=[],
         traffic=[],
     )

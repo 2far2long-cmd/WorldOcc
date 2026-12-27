@@ -216,6 +216,104 @@ def _bridge(a, b, frm: int, to: int, step: int):
                 dx=dx, dy=dy, dh=dh / dt)
 
 
+def eval_z_road_and_normal(hdr: dict, x, y):
+    """Evaluate non-planar TRUE-Z road elevation ``z_road(x, y)`` and unit road normal.
+
+    Implements the local tangent-plane weighted smooth surface (no global plane):
+      z_road(x, y) = sum_k w_k(x, y) [z_k - (u_kx/u_kz)(x-x_k) - (u_ky/u_kz)(y-y_k)] / sum_k w_k
+      w_k(x, y)    = exp(-d_k^2 / (2 * sigma^2)) / (d_k^2 + eps)
+    Falls back to ``0.0`` and ``[0, 0, 1]`` for legacy v1/v3 headers lacking ``route_z``.
+    """
+    xa = np.asarray(x, dtype=np.float64)
+    ya = np.asarray(y, dtype=np.float64)
+    scalar = (xa.ndim == 0 and ya.ndim == 0)
+    bcast_x, bcast_y = np.broadcast_arrays(xa, ya)
+    route = hdr.get("route")
+    route_z = hdr.get("route_z", hdr.get("z"))
+    if route is None or route_z is None or len(route) == 0 or len(route_z) != len(route):
+        z_out = np.zeros_like(bcast_x, dtype=np.float64)
+        n_out = np.zeros(bcast_x.shape + (3,), dtype=np.float64)
+        n_out[..., 2] = 1.0
+        if scalar:
+            return float(z_out), n_out
+        return z_out, n_out
+
+    rxy = np.asarray(route, dtype=np.float64)
+    rz = np.asarray(route_z, dtype=np.float64)
+    route_up = hdr.get("route_up")
+    if route_up is not None and len(route_up) == len(route):
+        rup = np.asarray(route_up, dtype=np.float64)
+    else:
+        rup = np.zeros((len(route), 3), dtype=np.float64)
+        rup[:, 2] = 1.0
+
+    elev = hdr.get("elevation") or {}
+    sigma = float(elev.get("sigma_m", 15.0))
+    eps = float(elev.get("eps_m2", 0.05))
+    inv_2s2 = 1.0 / (2.0 * sigma * sigma)
+
+    dx = bcast_x[..., None] - rxy[:, 0]
+    dy = bcast_y[..., None] - rxy[:, 1]
+    d2 = dx * dx + dy * dy
+    logw = -d2 * inv_2s2
+    logw = logw - np.max(logw, axis=-1, keepdims=True)
+    w = np.exp(logw) / (d2 + eps)
+    w_sum = np.sum(w, axis=-1)
+
+    uz = np.where(np.abs(rup[:, 2]) < 1e-6, 1.0, rup[:, 2])
+    z_tan = rz - (rup[:, 0] / uz) * dx - (rup[:, 1] / uz) * dy
+    z_out = np.sum(w * z_tan, axis=-1) / w_sum
+
+    n_out = np.einsum("...k,kj->...j", w, rup) / w_sum[..., None]
+    n_norm = np.linalg.norm(n_out, axis=-1, keepdims=True)
+    n_out = np.where(n_norm > 1e-8, n_out / np.where(n_norm > 1e-8, n_norm, 1.0), np.array([0.0, 0.0, 1.0]))
+    if scalar:
+        return float(z_out), n_out
+    return z_out, n_out
+
+
+def eval_z_road(hdr: dict, x, y):
+    """Evaluate non-planar TRUE-Z road elevation ``z_road(x, y)`` in ``w0`` coordinates."""
+    z_out, _ = eval_z_road_and_normal(hdr, x, y)
+    return z_out
+
+
+def build_truez_header_fields(route_xy, route_z, route_up,
+                              sigma_m: float = 15.0, eps_m2: float = 0.05) -> dict:
+    """Build backward-compatible TRUE-Z elevation header fields for ``.wmap``."""
+    rxy = np.asarray(route_xy, dtype=np.float64)
+    rz = np.asarray(route_z, dtype=np.float64)
+    rup = np.asarray(route_up, dtype=np.float64)
+    # Normalize up vectors
+    norms = np.linalg.norm(rup, axis=1, keepdims=True)
+    rup = np.where(norms > 1e-8, rup / np.where(norms > 1e-8, norms, 1.0), np.array([0.0, 0.0, 1.0]))
+    # Optional global plane fallback metadata (diagnostic only; never used when route_z exists)
+    if len(rxy) >= 3:
+        A = np.column_stack([rxy[:, 0], rxy[:, 1], np.ones(len(rxy))])
+        plane, *_ = np.linalg.lstsq(A, rz, rcond=None)
+    else:
+        plane = np.zeros(3, dtype=np.float64)
+    tmp_hdr = {
+        "route": rxy.tolist(),
+        "route_z": rz.tolist(),
+        "route_up": rup.tolist(),
+        "elevation": {"mode": "local_tangent_blend", "sigma_m": sigma_m, "eps_m2": eps_m2},
+    }
+    zp = eval_z_road(tmp_hdr, rxy[:, 0], rxy[:, 1])
+    max_res_mm = float(np.max(np.abs(zp - rz))) * 1000.0 if len(rz) else 0.0
+    return {
+        "route_z": [round(float(v), 4) for v in rz],
+        "route_up": [[round(float(c), 5) for c in row] for row in rup],
+        "elevation": {
+            "mode": "local_tangent_blend",
+            "sigma_m": float(sigma_m),
+            "eps_m2": float(eps_m2),
+            "plane_abc_fallback": [round(float(v), 6) for v in plane],
+            "max_residual_mm": round(max_res_mm, 3),
+        },
+    }
+
+
 class ClipMap:
     """Static world-aligned map plus residual traffic layers and actor clock."""
 
@@ -236,33 +334,25 @@ class ClipMap:
         self.route = np.asarray(meta["route"], dtype=np.float64)
         self.yaw = np.asarray(meta["yaw"], dtype=np.float64)
         n_kf = len(self.route)
-        self.z = np.asarray(meta.get("z", np.zeros(n_kf)), dtype=np.float64)
+        self.route_z = np.asarray(meta.get("route_z", meta.get("z", np.zeros(n_kf))), dtype=np.float64)
+        self.z = self.route_z
+        default_up = np.zeros((n_kf, 3), dtype=np.float64)
+        default_up[:, 2] = 1.0
+        self.route_up = np.asarray(meta.get("route_up", default_up), dtype=np.float64)
         self.pitch = np.asarray(meta.get("pitch", np.zeros(n_kf)), dtype=np.float64)
         self.roll = np.asarray(meta.get("roll", np.zeros(n_kf)), dtype=np.float64)
-        self.road_plane = np.asarray(meta.get("road_plane", [0.0, 0.0, 0.0]), dtype=np.float64)
-        self.road_plane_rms = float(meta.get("road_plane_rms", 0.0))
+        self.elevation = meta.get("elevation") or {}
         self.period = (n_kf - 1) * TICKS_PER_FRAME
         self.edges = self._outline()
         self.timeline = actor_timeline(meta, self)
 
     def road_z(self, x, y):
-        """Evaluate true 3D scene road elevation z_road(x, y) in frame-0 coordinates.
+        """Evaluate non-planar TRUE-Z road elevation z_road(x, y) in frame-0 coordinates."""
+        return eval_z_road(self.meta, x, y)
 
-        Uses the exact 6-DoF least-squares plane z = a*x + b*y + c on constant-grade
-        roads (millimeter RMS), or inverse-distance weighted interpolation along the
-        6-DoF ego trajectory on curved ramps where plane RMS > 0.05 m.
-        """
-        xa = np.asarray(x, dtype=np.float64)
-        ya = np.asarray(y, dtype=np.float64)
-        if self.road_plane_rms <= 0.05 or len(self.route) < 3:
-            a, b, c = self.road_plane
-            return a * xa + b * ya + c
-        # Smooth local IDW along 6-DoF trajectory for curved hills / overpasses
-        dx = xa[..., None] - self.route[:, 0]
-        dy = ya[..., None] - self.route[:, 1]
-        d2 = dx * dx + dy * dy + 1.0
-        w = 1.0 / d2
-        return (w * self.z).sum(axis=-1) / w.sum(axis=-1)
+    def road_z_and_normal(self, x, y):
+        """Evaluate non-planar TRUE-Z road elevation and unit road surface normal."""
+        return eval_z_road_and_normal(self.meta, x, y)
 
     def lift_z(self, x, y, z_rel):
         """Lift road-relative occupancy height z_rel to true 3D scene elevation."""
