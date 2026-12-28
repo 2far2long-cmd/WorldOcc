@@ -131,6 +131,11 @@
       "sha256": "097e003e8478bbdf3eed6cae15a225bfecd4af9e1ca59d4d82d730d526673f94"
     },
     {
+      "path": "tests/test_idm_traffic.py",
+      "bytes": 2142,
+      "sha256": "3e54d1832f5205f73cd1b487ed9837785a55ff90e7345830d77cd3eea237ea06"
+    },
+    {
       "path": "tests/test_truez_elevation.py",
       "bytes": 3782,
       "sha256": "9f1b2a2afdc7fbb41d38c9770ffe12780d213991cbd96f84309f1cc3efd3e264"
@@ -299,6 +304,11 @@
       "path": "worldocc/simulator/clip_world.py",
       "bytes": 27473,
       "sha256": "7db797ab059f9d73ebf846a696c6a787b2070fad552aeda4df476fd5e3a41efa"
+    },
+    {
+      "path": "worldocc/simulator/idm.py",
+      "bytes": 5015,
+      "sha256": "3abf32aee38e94d301950f126303c2a42ab2e227cad6fc3e94a263a431b4c1de"
     },
     {
       "path": "worldocc/simulator/ilqr/__init__.py",
