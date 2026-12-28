@@ -13,6 +13,54 @@ from typing import Iterable, Optional, Tuple
 import numpy as np
 
 TRAFFIC_MODES = ("static", "recorded", "idm")
+TRAFFIC_LABELS = frozenset({2, 3, 4, 5, 6, 7, 9, 10})
+GROUND_LABELS = frozenset({11, 12, 13, 14})
+
+
+def strip_traffic_from_grid(
+    grid: np.ndarray,
+    flags: Optional[np.ndarray] = None,
+    free_label: int = 17,
+) -> np.ndarray:
+    """Return a copy of static map ``grid`` (nx, ny, depth) with all traffic
+    classes (labels 2..7, 9, 10) erased and empty ground columns infilled from
+    local neighboring ground labels (defaulting to road label 11 at z=1).
+    """
+    out = np.array(grid, copy=True)
+    nx, ny, depth = out.shape
+    is_traffic = np.isin(out, list(TRAFFIC_LABELS))
+    had_traffic = is_traffic.any(axis=2)
+    out[is_traffic] = np.uint8(free_label)
+    has_ground = np.isin(out, list(GROUND_LABELS)).any(axis=2)
+    need_fill = had_traffic & ~has_ground
+    if flags is not None:
+        need_fill &= (flags > 0)
+    xs, ys = np.nonzero(need_fill)
+    z_lim = min(4, depth)
+    for i, j in zip(xs.tolist(), ys.tolist()):
+        fill_lbl, fill_z = 11, min(1, depth - 1)
+        found = False
+        for r in range(1, 5):
+            for di in range(-r, r + 1):
+                for dj in range(-r, r + 1):
+                    if abs(di) != r and abs(dj) != r:
+                        continue
+                    ni, nj = i + di, j + dj
+                    if 0 <= ni < nx and 0 <= nj < ny:
+                        for z in range(z_lim):
+                            c = int(out[ni, nj, z])
+                            if c in GROUND_LABELS:
+                                fill_lbl, fill_z = c, z
+                                found = True
+                                break
+                    if found:
+                        break
+                if found:
+                    break
+            if found:
+                break
+        out[i, j, fill_z] = np.uint8(fill_lbl)
+    return out
 
 
 @dataclass

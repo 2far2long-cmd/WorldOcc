@@ -7,6 +7,7 @@ from worldocc.simulator.idm import (
     TRAFFIC_MODES,
     idm_acceleration,
     step_idm_along_path,
+    strip_traffic_from_grid,
 )
 
 
@@ -49,6 +50,17 @@ class TestIDMTraffic(unittest.TestCase):
         )
         self.assertGreater(v, 5.0)
         self.assertGreater(x, 10.0)
+
+
+    def test_static_strip_erases_vehicles_and_infills_ground(self):
+        g = np.full((10, 10, 12), 17, dtype=np.uint8)
+        g[:, :, 1] = 11  # road
+        # Parked car covering (5, 5) with occluded ground under it
+        g[5, 5, 1] = 17
+        g[5, 5, 2:5] = 4  # car
+        clean = strip_traffic_from_grid(g)
+        self.assertFalse(np.isin(clean, [2, 3, 4, 5, 6, 7, 9, 10]).any())
+        self.assertEqual(int(clean[5, 5, 1]), 11)
 
 
 if __name__ == "__main__":
