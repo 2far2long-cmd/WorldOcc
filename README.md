@@ -28,11 +28,7 @@ What happens if the ego vehicle brakes earlier, or another driver changes course
 
 [![WorldOcc counterfactual overview on nuScenes scene 0221](docs/images/counterfactual-overview.png)](docs/images/counterfactual-overview.png)
 
-## Architecture
-
-[![WorldOcc pipeline showing clip reconstruction, ego-centered occupancy, actor placement and policy control](docs/images/clip-scene-method.png)](docs/images/clip-scene-method.png)
-
-**How it works.** WorldOcc reconstructs static geometry, non-planar 6-DoF road elevation, actor templates, and tracks from a driving clip **(a)** and factorizes transitions into **Ego Warp-Recenter** **(b)** and **Actor Erase-Print** **(c)**. For controlled actors, the executed pose updates both the occupancy template and the oriented collision box, with built-in replay and kinematic heuristic traffic dynamics plus a modular `step(u_ego, u_actors)` API for external ego planners and traffic policies.
+**How it works.** WorldOcc reconstructs static geometry, non-planar 6-DoF road elevation, actor templates, and tracks from a driving clip and factorizes transitions into **Ego Warp-Recenter** and **Actor Erase-Print**. For controlled actors, the executed pose updates both the occupancy template and the oriented collision box, with built-in `Static / Recorded / IDM` traffic modes plus a modular `step(u_ego, u_actors)` API for external ego planners and traffic policies.
 
 ## Interactive Demo: WorldOcc Drive
 
