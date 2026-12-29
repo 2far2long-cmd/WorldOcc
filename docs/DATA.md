@@ -19,33 +19,54 @@ Only the 16-layer validation scenes from nuScenes are used by the WorldOcc-Bench
 
 Each `.wmap` file stores a reconstructed 3D occupancy scene. We retain the `maps/` directory and the `maps` field in `inventory.json` for compatibility with existing loaders.
 
-All four archives share [one gated dataset](https://huggingface.co/datasets/HF-Boy/WorldOcc). [Register with Waymo](https://waymo.com/open/), accept its [terms](https://waymo.com/open/terms/) and request access on Hugging Face. This applies even if you only need nuScenes. Review the [per-collection terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md). For nuScenes, [register](https://www.nuscenes.org/nuscenes) and accept the [Motional terms](https://www.nuscenes.org/terms-of-use).
+All six archives (**532 reconstructed scenes** across nuScenes, Waymo, nuPlan, KITTI-360, CarlaSC, and PandaSet) share [one gated dataset](https://huggingface.co/datasets/HF-Boy/WorldOcc). [Register with Waymo](https://waymo.com/open/), accept its [terms](https://waymo.com/open/terms/) and request access on Hugging Face. This applies even if you only need nuScenes. Review the [per-collection terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md). For nuScenes and nuPlan, [register](https://www.nuscenes.org/nuscenes) and accept the [Motional terms](https://www.nuscenes.org/terms-of-use).
 
-Once approved, sign in with the approved account. Use a separate CLI environment if your model dependencies require an older Hub client. Extract into a fresh directory to avoid mixing validation scenes with older demo clips.
+> **Bench subset:** Only the **150 16-layer Occ3D-nuScenes validation scenes** are used for the WorldOcc Bench and cross-modal evaluation commands.
+
+Once approved, sign in with the approved account. Always pass the same pinned `--revision` for both archive downloads and `SHA256SUMS` verification, and extract into a fresh directory to avoid mixing revisions.
 
 ```bash
 python -m pip install -U 'huggingface_hub>=1.0,<2'
 hf auth login
-REV=75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9
+REV=7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091
 hf download HF-Boy/WorldOcc --repo-type dataset --revision "$REV" --include '*/*.zip' SHA256SUMS --local-dir cache/worldocc
 (cd cache/worldocc && shasum -a 256 -c SHA256SUMS)
 ```
 
-For a single collection, replace `'*/*.zip'` with its archive path below. Instead of running the full checksum command, compare the output of `shasum -a 256 cache/worldocc/nuScenes/WorldOcc-nuScenes.zip` (adjust the path for your collection) with its entry in [SHA256SUMS](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9/SHA256SUMS) before extracting. Run only the pair of commands for each downloaded collection.
+Expected SHA-256 digests for the current pinned revision [`7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091`](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091/SHA256SUMS) (**532 scenes, 6 datasets**):
+
+| Archive | Scenes | SHA-256 (`7e1bf990`) |
+| --- | ---: | --- |
+| `nuScenes/WorldOcc-nuScenes.zip` *(Bench subset)* | 150 | `c03c6edaeb362cce973f457f117038c4cc03cd2dd9c12a943f0302a25e191e6a` |
+| `Waymo/WorldOcc-Waymo-val.zip` | 202 | `d2d5791a23bdeec72d929a51d59da008531e6feeec180bcf69837a8eba69dda4` |
+| `nuPlan/WorldOcc-nuPlan-100.zip` | 100 | `b43943e5913fe2671f9eb92b8fa7a3b2f5987c18d4be5d86a26b2032caabc25e` |
+| `KITTI-360/WorldOcc-KITTI-360-val.zip` | 46 | `39d918542e7c54c684ee142715c8ed2ac293252cc988f9d6dd5892be952bea4a` |
+| `CarlaSC/WorldOcc-CarlaSC-test.zip` | 27 | `f244113f32ac0d2491bb19b107031ed6094a189a0f20acd0aaf7e5f51e3a3386` |
+| `PandaSet/WorldOcc-PandaSet.zip` | 7 | `6e7dce9dd82de483b7671110480cf65f42385362b446e7813307e38a230f72af` |
+
+For a single collection, replace `'*/*.zip'` with its archive path above and verify against the matching line of [SHA256SUMS](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091/SHA256SUMS) before extracting. Run only the extraction commands for the collections you downloaded:
 
 ```bash
 python -m zipfile -e cache/worldocc/nuScenes/WorldOcc-nuScenes.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/nuScenes/maps
 
-python -m zipfile -e cache/worldocc/PandaSet/WorldOcc-PandaSet.zip data/WorldOcc
-python -m tools.clip_map.bundle verify data/WorldOcc/PandaSet/maps
+python -m zipfile -e cache/worldocc/Waymo/WorldOcc-Waymo-val.zip data/WorldOcc
+python -m tools.clip_map.bundle verify data/WorldOcc/Waymo/maps
+
+python -m zipfile -e cache/worldocc/nuPlan/WorldOcc-nuPlan-100.zip data/WorldOcc
+python -m tools.clip_map.assets inspect data/WorldOcc/nuPlan/maps/*.wmap > /dev/null
 
 python -m zipfile -e cache/worldocc/KITTI-360/WorldOcc-KITTI-360-val.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/KITTI-360/validation/maps
 
-python -m zipfile -e cache/worldocc/Waymo/WorldOcc-Waymo-val.zip data/WorldOcc
-python -m tools.clip_map.bundle verify data/WorldOcc/Waymo/maps
+python -m zipfile -e cache/worldocc/CarlaSC/WorldOcc-CarlaSC-test.zip data/WorldOcc
+python -m tools.clip_map.assets inspect data/WorldOcc/CarlaSC/maps/*.wmap > /dev/null
+
+python -m zipfile -e cache/worldocc/PandaSet/WorldOcc-PandaSet.zip data/WorldOcc
+python -m tools.clip_map.bundle verify data/WorldOcc/PandaSet/maps
 ```
+
+> **Historical 405-scene revision (`75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9`):** The initial 2026-12-20 release contained 405 scenes across 4 collections (`nuScenes` 150, `Waymo` 202, `KITTI-360` 46, `PandaSet` 7) prior to updating `nuScenes`/`Waymo` with 6-DoF elevation and adding `nuPlan` (100) and `CarlaSC` (27). To reproduce or verify that historical snapshot, pin `REV=75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9` and check against [its revision-specific `SHA256SUMS`](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9/SHA256SUMS).
 
 If a mirror is missing the pinned revision, use the official Hugging Face endpoint. Point the simulator at the extracted `maps/` directory, for example `data/WorldOcc/nuScenes/maps`. Verification opens every scene and can take several minutes for nuScenes. On a mismatch, download the pinned version again into a fresh directory. Keep the included notices with the scenes.
 
