@@ -13,7 +13,7 @@ from update_manifest import files
 README_IMAGES = {
     'docs/images/clip-scene-method.png': '7ccd30f63581b321ecee4a43801993d710e58f92c6384ff6a13f0700e2b725c9',
     'docs/images/counterfactual-overview.png': 'f5479ee294028c6ba36f5168608d32185cbd5b2d5e4251813d63cb8691c05ddd',
-    'docs/images/drive-interface.png': '33e9bf46b4903587fc58f4aa26873d1cb66885cdeabc94a5d0347814327bdb42',
+    'docs/images/drive-interface.png': 'bb479ca59a64d7ffc822577c8bc1b7b6c6e6512c9828de7a7d3a75b6d7eb1300',
     'docs/images/worldocc.png': '6ddc99af4cfa9bc6626f90bd7a84fc5570e9c0e685825bb9de659761bb1fca7b',
 }
 

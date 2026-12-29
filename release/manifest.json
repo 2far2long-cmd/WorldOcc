@@ -52,8 +52,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 13415,
-      "sha256": "07410524fe6a4f82848464f2d9fb6373a53eac2ea467e3216c27cd35395abf01"
+      "bytes": 13216,
+      "sha256": "59c5d02b3a36c7eea0b704a9fafd42c1f9c68c74effc49306817ef690ae3fbe4"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -62,13 +62,13 @@
     },
     {
       "path": "docs/DATA.md",
-      "bytes": 16943,
-      "sha256": "473a7ffc33d25a893b1c8b58f136d4ad7cd9aab02e1999b62464d263abb75d65"
+      "bytes": 16682,
+      "sha256": "6b82133ce70f3c264ff44a1ed33aa63c43f72ee1ad20db784aff58c9d2116fa0"
     },
     {
       "path": "docs/EVALUATION.md",
-      "bytes": 6500,
-      "sha256": "9439f75ef054d54ac05d2603f1d7824063fb6502dc6f6abbe10b99a8569a6c2a"
+      "bytes": 1975,
+      "sha256": "f3022ddf304dc7dc5f9294d0f2163af9747def69eccbee81e5e3826c5fbe6bb6"
     },
     {
       "path": "docs/INSTALL.md",
@@ -92,8 +92,8 @@
     },
     {
       "path": "docs/images/drive-interface.png",
-      "bytes": 409689,
-      "sha256": "33e9bf46b4903587fc58f4aa26873d1cb66885cdeabc94a5d0347814327bdb42"
+      "bytes": 350006,
+      "sha256": "bb479ca59a64d7ffc822577c8bc1b7b6c6e6512c9828de7a7d3a75b6d7eb1300"
     },
     {
       "path": "docs/images/worldocc.png",
@@ -158,7 +158,7 @@
     {
       "path": "tools/check_release.py",
       "bytes": 6377,
-      "sha256": "1e95dd0f0b6632cfc9e5719e7d47a10911f15bc611c61b957763c9123190d3e0"
+      "sha256": "e52d3b139e1c4f5e8d009f559b45bfe95e0eae7c3e51fcce8584611595109a0f"
     },
     {
       "path": "tools/clip_map/__init__.py",

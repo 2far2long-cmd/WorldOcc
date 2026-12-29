@@ -4,14 +4,12 @@ All commands run from the repository root. Obtain source files from their provid
 
 | Input | Builder | Motion | Output |
 | --- | --- | --- | --- |
-| Occ3D-nuScenes + nuScenes | `nuscenes`, `build_bench` | annotated instance IDs | 16 layers for Bench, 12 optional |
+| Occ3D-nuScenes + nuScenes | `nuscenes`, `build_bench` | annotated instance IDs | 16 layers (12 optional) |
 | Occ3D-Waymo + matching box metadata | `assets waymo` | associated 10 Hz boxes | 12 or 16 layers |
 | nuPlan-Occupancy + OpenScene | `assets nuplan` | annotated track tokens | 12 layers |
 | SSCBench-KITTI-360 + KITTI-360 | `kitti_poses`, `kitti360` | untracked dynamic voxels | 12 layers |
 | PandaSet semantic LiDAR and cuboids | `pandaset` | tracked cuboids | 12 layers |
 | CarlaSC Cartesian Test | `carlasc` | untracked dynamic voxels | 12 layers |
-
-Only the 16-layer validation scenes from nuScenes are used by the WorldOcc-Bench evaluation commands.
 
 <a id="download-reconstructed-maps"></a>
 
@@ -20,8 +18,6 @@ Only the 16-layer validation scenes from nuScenes are used by the WorldOcc-Bench
 Each `.wmap` file stores a reconstructed 3D occupancy scene. We retain the `maps/` directory and the `maps` field in `inventory.json` for compatibility with existing loaders.
 
 All six archives (**532 reconstructed scenes** across nuScenes, Waymo, nuPlan, KITTI-360, CarlaSC, and PandaSet) share [one gated dataset](https://huggingface.co/datasets/HF-Boy/WorldOcc). [Register with Waymo](https://waymo.com/open/), accept its [terms](https://waymo.com/open/terms/) and request access on Hugging Face. This applies even if you only need nuScenes. Review the [per-collection terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md). For nuScenes and nuPlan, [register](https://www.nuscenes.org/nuscenes) and accept the [Motional terms](https://www.nuscenes.org/terms-of-use).
-
-> **Bench subset:** Only the **150 16-layer Occ3D-nuScenes validation scenes** are used for the WorldOcc Bench and cross-modal evaluation commands.
 
 Once approved, sign in with the approved account. Always pass the same pinned `--revision` for both archive downloads and `SHA256SUMS` verification, and extract into a fresh directory to avoid mixing revisions.
 
