@@ -18,44 +18,42 @@
 </p>
 
 <p align="center">
-  <a href="#try-a-crossing-in-under-a-minute">Quick start</a> ·
+  <a href="#quick-start">Quick start</a> ·
   <a href="https://2far2long-cmd.github.io/WorldOcc-Drive/demo/WorldOcc-Drive.mp4">Watch demo</a> ·
   <a href="docs/DATA.md">Build scenes</a> ·
   <a href="docs/EVALUATION.md">Simulator API &amp; timing</a>
 </p>
 
-What happens if the ego vehicle brakes earlier, or another driver changes course? WorldOcc lets you test both counterfactual decisions on the same recorded street in real time. The planner acts at 2 Hz, while the simulator updates vehicle motion and checks for collisions at 20 Hz.
+**WorldOcc** is a real-time 3D semantic occupancy simulator formulated as a factorized geometric forward model. By decoupling static world geometry, non-planar 6-DoF road terrain, and dynamic actor templates offline from driving logs, WorldOcc synthesizes counterfactual 3D occupancy observations under arbitrary ego and traffic motions via two analytic rigid-body operators (**Ego Warp-Recenter** and **Actor Erase-Print**) paired with online 6-camera visibility masking.
 
 [![WorldOcc counterfactual overview on nuScenes scene 0221](docs/images/counterfactual-overview.png)](docs/images/counterfactual-overview.png)
 
-**How it works.** WorldOcc reconstructs static geometry, non-planar 6-DoF road elevation, actor templates, and tracks from a driving clip and factorizes transitions into **Ego Warp-Recenter** and **Actor Erase-Print**. For controlled actors, the executed pose updates both the occupancy template and the oriented collision box, with built-in `Static / Recorded / IDM` traffic modes plus a modular `step(u_ego, u_actors)` API for external ego planners and traffic policies.
-
-## Interactive Demo: WorldOcc Drive
-
-Play directly in your browser at **[WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/)** (WebGL 2, with Free Drive, Challenge, Replay, and Dual Mode).
-
-[![WorldOcc Drive interactive simulator in Light mode](docs/images/drive-interface.png)](docs/images/drive-interface.png)
-
 ## News
 
-- **`[2026-12-29]`** Submitted [arXiv v2](https://arxiv.org/abs/2611.36881), expanded [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc) to **532 scenes across 6 datasets**, and upgraded [WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/) with live 6-DoF elevation, online 6-camera visibility masking, and `Static / Recorded / IDM` traffic modes.
+- **`[2026-12-29]`** Submitted [arXiv v2](https://arxiv.org/abs/2611.36881), expanded [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc) to **532 scenes across 6 datasets**, and upgraded [WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/) with live 6-DoF elevation, online 6-camera visibility masking, `Static / Recorded / IDM` traffic modes, and HD-Score.
 - **`[2026-12-20]`** Released the open-source WorldOcc clip-map simulator, local multi-dataset scene builders, and initial Hugging Face scene archives.
 - **`[2026-11-27]`** Released the initial WorldOcc preprint on [arXiv](https://arxiv.org/abs/2611.36881v1).
 
-## Try a crossing in under a minute
+## Interactive Web Simulator: WorldOcc Drive
 
-From the repository root, run the following in a Python environment.
+Drive directly in your browser—zero installation, zero backend GPU—at **[WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/)** (WebGL2, 6 datasets, 6 palettes, live dynamic elevation, real-time 6-camera visibility mask, and `Static / Recorded / IDM` traffic).
+
+[![WorldOcc Drive interactive WebGL2 simulator on PandaSet 021](docs/images/drive-interface.png)](docs/images/drive-interface.png)
+
+## Quick start
+
+Run a synthetic counterfactual crossing in under a minute (only NumPy required; see [docs/INSTALL.md](docs/INSTALL.md) for the full CPU/CUDA stack and [docs/EVALUATION.md](docs/EVALUATION.md) for the Python API and throughput benchmarks):
 
 ```bash
 python -m pip install numpy
 python -m examples.clip_smoke
 ```
 
-The same vehicle crosses the road twice. Coasting produces contact at 0.65 s, between two decisions. Braking avoids contact through the end of the three-second clip. The example uses a synthetic scene and needs no downloads beyond NumPy.
+The same vehicle crosses the road twice at 20 Hz with swept collision checks: coasting makes contact at 0.65 s, while braking clears the crossing through the end of the 3 s clip.
 
-## Scene assets
+## Scene assets (532 scenes across 6 datasets)
 
-Request access to **532 reconstructed 3D occupancy scenes across 6 datasets** from [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc) (pinned revision [`7e1bf990`](https://huggingface.co/datasets/HF-Boy/WorldOcc/tree/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091)). One manually reviewed request covers all six collections. [Register with Waymo](https://waymo.com/open/) and accept the [Waymo terms](https://waymo.com/open/terms/) before requesting access, even for a single collection. Each ZIP includes the scene files, inventory, attribution and license notices. Read the [per-dataset terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md) before use. The software license does not cover the scenes.
+Request access to **532 reconstructed 3D occupancy scenes** from [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc) (pinned revision [`7e1bf990`](https://huggingface.co/datasets/HF-Boy/WorldOcc/tree/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091)). One manually reviewed request covers all six collections. [Register with Waymo](https://waymo.com/open/) and accept the [Waymo terms](https://waymo.com/open/terms/) before requesting access, and review the [per-dataset terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md) before use.
 
 | Download | Coverage | Height layers | Terms |
 | --- | --- | --- | --- |
@@ -66,11 +64,11 @@ Request access to **532 reconstructed 3D occupancy scenes across 6 datasets** fr
 | [CarlaSC ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091/CarlaSC/WorldOcc-CarlaSC-test.zip?download=true) | Full Cartesian/Test split (27 clips), 1,080 keyframes | 12 | CarlaSC / MotionSC research terms |
 | [PandaSet ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091/PandaSet/WorldOcc-PandaSet.zip?download=true) | 7 sequences from the [Duerr et al. validation list](https://arxiv.org/pdf/2103.02263#page=11), 560 source scans | 12 | CC BY 4.0 and PandaSet Dataset Terms of Use |
 
-Each `.wmap` represents one recorded clip (~60 KB per 20 s clip). It combines a static occupancy grid, continuous 6-DoF road elevation, time-varying traffic, and a reference ego trajectory. The simulator reads these files directly without MapAPI or a separate HD lane graph.
+Each `.wmap` archive (~60 KB per 20 s clip) stores static occupancy, continuous 6-DoF road elevation, time-varying traffic, and a reference ego trajectory—no MapAPI or HD lane graph required.
 
-> **Dataset notes:** Occ3D-nuScenes (150 scenes) and Occ3D-Waymo (202 scenes) include 16-layer occupancy and continuous 6-DoF road elevation; PandaSet occupancy is reconstructed from semantic LiDAR and tracked cuboids; KITTI-360 and CarlaSC retain moving voxels without per-actor IDs. For nuScenes and nuPlan, [register with the data provider](https://www.nuscenes.org/nuscenes) and accept the linked terms before use.
+> **Dataset notes:** Occ3D-nuScenes (150 scenes) and Occ3D-Waymo (202 scenes) include 16-layer occupancy and continuous 6-DoF road elevation; PandaSet occupancy is reconstructed from semantic LiDAR and tracked cuboids; KITTI-360 and CarlaSC retain moving voxels without per-actor IDs.
 
-After the [CPU installation](docs/INSTALL.md), download and verify the pinned nuScenes ZIP (matching the `SHA256SUMS` revision in [docs/DATA.md](docs/DATA.md#download-reconstructed-scenes)). The example verifies the validation scenes and runs one scene without any checkpoints.
+Download, verify, and run a scene from the pinned Hugging Face revision (see [docs/DATA.md](docs/DATA.md#download-reconstructed-scenes) for all six SHA-256 digests and the historical 405-scene snapshot):
 
 ```bash
 python -m pip install -U 'huggingface_hub>=1.0,<2'
@@ -83,11 +81,9 @@ python -m tools.clip_map.bundle verify data/WorldOcc/nuScenes/maps
 python -m tools.bench_clip data/WorldOcc/nuScenes/maps/scene-0092.wmap
 ```
 
-See [download commands, pinned SHA-256 checksums, and historical 405-scene revision notes](docs/DATA.md#download-reconstructed-scenes) for all six collections.
-
 ### Local scene builders
 
-Build Waymo, nuPlan and CarlaSC scenes locally. Use your own authorized inputs. Run the examples from the checkout root and replace the source paths. The linked recipes describe the expected layouts and input metadata.
+Build `.wmap` scenes locally from your own authorized raw datasets (full recipes in [docs/DATA.md](docs/DATA.md)):
 
 | Dataset | Input preparation | Builder |
 | --- | --- | --- |
@@ -104,20 +100,21 @@ python -m tools.clip_map.carlasc carlasc-light --source /path/to/Cartesian/Test 
 python -m tools.clip_map.assets inspect maps/waymo/*.wmap maps/nuplan/*.wmap maps/carla/*.wmap
 ```
 
-## Build and run a scene
-
-1. [Install the CPU stack](docs/INSTALL.md). CUDA is optional for basic rollouts.
-2. [Download the reconstructed scenes](docs/DATA.md#download-reconstructed-scenes) or [build them locally](docs/DATA.md#1-occ3d-nuscenes).
-3. Use the [Python simulator API and timing benchmarks](docs/EVALUATION.md) to step scenes or plug external ego/actor policies into [WorldOccBenchEnv](worldocc/simulator/clip_env.py).
-
-## Notes
-
-WorldOcc reconstructs static geometry, non-planar 6-DoF elevation, and actor templates offline from driving clips to support real-time counterfactual ego and traffic interventions in 3D semantic occupancy. See [release verification](docs/RELEASE.md) for environment checks and data inventory verification.
-
 ## Acknowledgements
 
 We thank the teams who made the [scene builders](docs/DATA.md) and simulator components possible: [Occ3D](https://github.com/Tsinghua-MARS-Lab/Occ3D) (nuScenes and Waymo occupancy labels), [SSCBench](https://github.com/ai4ce/SSCBench) (KITTI-360 labels), [OpenScene](https://github.com/OpenDriveLab/OpenScene) and [UniScene](https://huggingface.co/datasets/Arlolo0/Nuplan-Occupancy) (nuPlan logs and occupancy), [CarlaSC](https://umich-curly.github.io/CarlaSC.github.io/), [PandaSet](https://pandaset.org/), and [HUGSIM](https://github.com/hyzhou404/HUGSIM) (vehicle controller reference).
 
 ## Citation and licensing
 
-See [CITATION.cff](CITATION.cff) for the paper and authors. The [MIT license](LICENSE) covers WorldOcc contributions. [Third-party notices](THIRD_PARTY_NOTICES.md) describe adapted code. Dataset terms and model terms remain separate. The Git repository contains no recorded scenes, sensor images, annotations or weights.
+```bibtex
+@misc{worldocc2026,
+  title={WorldOcc: Real-Time Counterfactual Simulation in 3D Occupancy for Autonomous Driving},
+  author={Cong Feng and Jiakai Wang and Haozheng Wang and Pu Feng and Xuesong Bai and Hui He and Xianglong Liu},
+  year={2026},
+  eprint={2611.36881},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2611.36881}
+}
+```
+
+See [CITATION.cff](CITATION.cff) for citation metadata, [LICENSE](LICENSE) (MIT) for WorldOcc code, [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for adapted components, and [docs/RELEASE.md](docs/RELEASE.md) for release verification checks. Dataset terms remain separate; this repository contains no recorded scenes, sensor images, annotations, or model weights.
