@@ -24,8 +24,6 @@
   <a href="docs/EVALUATION.md">Simulator API &amp; timing</a>
 </p>
 
-> **Paper status:** [arXiv:2611.36881](https://arxiv.org/abs/2611.36881) v2 has been submitted (awaiting arXiv announcement).
-
 What happens if the ego vehicle brakes earlier, or another driver changes course? WorldOcc lets you test both counterfactual decisions on the same recorded street in real time. The planner acts at 2 Hz, while the simulator updates vehicle motion and checks for collisions at 20 Hz.
 
 [![WorldOcc counterfactual overview on nuScenes scene 0221](docs/images/counterfactual-overview.png)](docs/images/counterfactual-overview.png)
@@ -42,21 +40,11 @@ Play directly in your browser at **[WorldOcc Drive](https://2far2long-cmd.github
 
 [![WorldOcc Drive interactive simulator in Light mode](docs/images/drive-interface.png)](docs/images/drive-interface.png)
 
-## Release timeline
+## News
 
-| Date | Where | What changed |
-| --- | --- | --- |
-| 2026-12-29 | [arXiv](https://arxiv.org/abs/2611.36881) | Submitted **Paper v2** aligned with the pure 3D occupancy simulator, 6-dataset experiments, 6-DoF elevation, and online 6-camera visibility. |
-| 2026-12-29 | [Web demo](https://2far2long-cmd.github.io/WorldOcc-Drive/) | Renamed Challenge score display to **HD-Score** and refreshed both overview and Drive demo videos. |
-| 2026-12-29 | [Hugging Face](https://huggingface.co/datasets/HF-Boy/WorldOcc/commit/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091) | Expanded to **532 scenes across 6 datasets** (added 100 nuPlan and 27 CarlaSC Test clips; updated nuScenes & Waymo archives with 6-DoF elevation and refreshed `SHA256SUMS`). |
-| 2026-12-28 | [Web demo](https://2far2long-cmd.github.io/WorldOcc-Drive/) | Upgraded WorldOcc Drive to `Static / Recorded / IDM` traffic modes plus real-time **Dynamic elevation** and **Visibility mask** toggles. |
-| 2026-12-27 | [GitHub](https://github.com/2far2long-cmd/WorldOcc) | Streamlined repository to the core 3D occupancy simulator with non-planar 6-DoF elevation lifting and online 6-camera visibility masking; moved learned policies and sensor-rendering pipelines to dedicated downstream repositories. |
-| 2026-12-20 | [Hugging Face](https://huggingface.co/datasets/HF-Boy/WorldOcc/tree/75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9) | Initial gated release of 405 validation clips across nuScenes, Waymo, KITTI-360 and PandaSet (historical revision preserved in `docs/DATA.md`). |
-| 2026-12-20 | [GitHub](https://github.com/2far2long-cmd/WorldOcc/commit/081544dfa6090ae18446e5c96de7f45a0ae38e76) | Released the WorldOcc clip-map simulator, local scene builders, and a runnable crossing example. |
-| 2026-12-18 | [Browser demo](https://2far2long-cmd.github.io/WorldOcc-Drive/) | Launched WorldOcc Drive with synthetic crossings, recorded multi-dataset clips, and client-side WebGL2 simulation. |
-| 2026-12-18 | [Project page](https://2far2long-cmd.github.io/page/) | Added the English overview video and side-by-side driving comparisons. |
-| 2026-11-27 | [arXiv](https://arxiv.org/abs/2611.36881v1) | Submitted the original WorldOcc paper. |
-| 2026-08-25 | [Project page](https://2far2long-cmd.github.io/page/) | Added the first version of the WorldOcc project website to GitHub. |
+- **`[2026-12-29]`** Submitted [arXiv v2](https://arxiv.org/abs/2611.36881), expanded [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc) to **532 scenes across 6 datasets**, and upgraded [WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/) with live 6-DoF elevation, online 6-camera visibility masking, and `Static / Recorded / IDM` traffic modes.
+- **`[2026-12-20]`** Released the open-source WorldOcc clip-map simulator, local multi-dataset scene builders, and initial Hugging Face scene archives.
+- **`[2026-11-27]`** Released the initial WorldOcc preprint on [arXiv](https://arxiv.org/abs/2611.36881v1).
 
 ## Try a crossing in under a minute
 
