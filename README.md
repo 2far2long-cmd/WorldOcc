@@ -24,7 +24,7 @@
   <a href="docs/EVALUATION.md">Simulator API &amp; timing</a>
 </p>
 
-**WorldOcc** is a real-time 3D semantic occupancy simulator formulated as a factorized geometric forward model. By decoupling static world geometry, non-planar 6-DoF road terrain, and dynamic actor templates offline from driving logs, WorldOcc synthesizes counterfactual 3D occupancy observations under arbitrary ego and traffic motions via two analytic rigid-body operators (**Ego Warp-Recenter** and **Actor Erase-Print**) paired with online 6-camera visibility masking.
+**WorldOcc** is a real-time 3D semantic occupancy simulator built on a **policy-scene disentangled architecture**. By decoupling static world geometry, non-planar 6-DoF road terrain, and dynamic actor templates offline from driving logs, WorldOcc synthesizes counterfactual 3D occupancy observations under arbitrary ego and traffic motions via two analytic rigid-body operators (**Ego Warp-Recenter** and **Actor Erase-Print**) paired with online 6-camera visibility masking.
 
 [![WorldOcc counterfactual overview on nuScenes scene 0221](docs/images/counterfactual-overview.png)](docs/images/counterfactual-overview.png)
 
