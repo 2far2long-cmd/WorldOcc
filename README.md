@@ -11,8 +11,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/logo-hit.png" height="44" alt="Harbin Institute of Technology">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/images/logo-buaa.png" height="44" alt="Beihang University">
+  <img src="docs/images/logo-hit.png" height="62" alt="Harbin Institute of Technology">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/images/logo-zgclab.png" height="62" alt="Zhongguancun Laboratory">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/images/logo-buaa.png" height="62" alt="Beihang University">
 </p>
 
 <p align="center">
