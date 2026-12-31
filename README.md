@@ -6,14 +6,20 @@
 
 <p align="center">
   <strong>Real-Time Counterfactual Simulation in 3D Occupancy for Autonomous Driving</strong><br>
-  Cong Feng, Jiakai Wang, Haozheng Wang, Pu Feng, Xuesong Bai, Hui He, Xianglong Liu
+  Cong Feng<sup>1,2</sup>, Jiakai Wang<sup>2,*</sup>, Haozheng Wang<sup>3</sup>, Pu Feng<sup>2</sup>, Xuesong Bai<sup>3</sup>, Hui He<sup>1</sup>, Xianglong Liu<sup>2,3</sup><br>
+  <sub><sup>1</sup>Harbin Institute of Technology &nbsp;·&nbsp; <sup>2</sup>Zhongguancun Laboratory &nbsp;·&nbsp; <sup>3</sup>Beihang University &nbsp;·&nbsp; <sup>*</sup>Corresponding author</sub>
+</p>
+
+<p align="center">
+  <img src="docs/images/logo-hit.png" height="44" alt="Harbin Institute of Technology">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/images/logo-buaa.png" height="44" alt="Beihang University">
 </p>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2611.36881"><img alt="arXiv 2611.36881" src="https://img.shields.io/badge/arXiv-2611.36881-B31B1B?style=flat-square"></a>
   <a href="https://2far2long-cmd.github.io/page/"><img alt="Project page" src="https://img.shields.io/badge/Project-Website-315B88?style=flat-square"></a>
   <a href="https://2far2long-cmd.github.io/WorldOcc-Drive/"><img alt="Play WorldOcc Drive" src="https://img.shields.io/badge/WorldOcc_Drive-Play-00796B?style=flat-square"></a>
-  <a href="https://huggingface.co/datasets/HF-Boy/WorldOcc"><img alt="Hugging Face · 532 gated scenes" src="https://img.shields.io/badge/Hugging_Face-532_scenes-D89B18?style=flat-square"></a>
+  <a href="https://huggingface.co/datasets/HF-Boy/WorldOcc"><img alt="Hugging Face · 825 validation scenes" src="https://img.shields.io/badge/Hugging_Face-825_scenes-D89B18?style=flat-square"></a>
   <a href="LICENSE"><img alt="WorldOcc code license · MIT" src="https://img.shields.io/badge/Code-MIT-546880?style=flat-square"></a>
 </p>
 
@@ -30,7 +36,7 @@
 
 ## News
 
-- **`[2026-12-29]`** Submitted [arXiv v2](https://arxiv.org/abs/2611.36881), expanded [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc) to **532 scenes across 6 datasets**, and upgraded [WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/) with live 6-DoF elevation, online 6-camera visibility masking, `Static / Recorded / IDM` traffic modes, and HD-Score.
+- **`[2026-12-31]`** Updated [arXiv](https://arxiv.org/abs/2611.36881), expanded [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc) to **825 validation scenes across 6 datasets** (official `nuPlan-Occ` val & `Bench2Drive-V0.0.4`), and upgraded [WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/) with smooth 20 Hz dynamic traffic across all 6 datasets, 6-DoF elevation, online 6-camera visibility masking, and local `.wmap` drag-and-drop.
 - **`[2026-12-20]`** Released the open-source WorldOcc clip-map simulator, local multi-dataset scene builders, and initial Hugging Face scene archives.
 - **`[2026-11-27]`** Released the initial WorldOcc preprint on [arXiv](https://arxiv.org/abs/2611.36881v1).
 
