@@ -6,8 +6,9 @@
 
 <p align="center">
   <strong>Real-Time Counterfactual Simulation in 3D Occupancy for Autonomous Driving</strong><br>
-  Cong Feng<sup>1,2</sup>, Jiakai Wang<sup>2,*</sup>, Haozheng Wang<sup>3</sup>, Pu Feng<sup>2</sup>, Xuesong Bai<sup>3</sup>, Hui He<sup>1</sup>, Xianglong Liu<sup>2,3</sup><br>
-  <sub><sup>1</sup>Harbin Institute of Technology &nbsp;·&nbsp; <sup>2</sup>Zhongguancun Laboratory &nbsp;·&nbsp; <sup>3</sup>Beihang University &nbsp;·&nbsp; <sup>*</sup>Corresponding author</sub>
+  Cong Feng<sup>1,2</sup>, Jiakai Wang<sup>2,*</sup>, Haozheng Wang<sup>3</sup>, Pu Feng<sup>2</sup>, Xuesong Bai<sup>3</sup>, Hui He<sup>1</sup>, Xianglong Liu<sup>2,3,4</sup><br>
+  <sub><sup>1</sup>Harbin Institute of Technology &nbsp;·&nbsp; <sup>2</sup>Zhongguancun Laboratory &nbsp;·&nbsp; <sup>3</sup>Beihang University<br>
+  <sup>4</sup>State Key Laboratory of Software Development Environment &nbsp;·&nbsp; <sup>*</sup>Corresponding author</sub>
 </p>
 
 <p align="center">
