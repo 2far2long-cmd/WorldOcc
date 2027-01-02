@@ -17,30 +17,32 @@ All commands run from the repository root. Obtain source files from their provid
 
 Each `.wmap` file stores a reconstructed 3D occupancy scene. We retain the `maps/` directory and the `maps` field in `inventory.json` for compatibility with existing loaders.
 
-All six archives (**532 reconstructed scenes** across nuScenes, Waymo, nuPlan, KITTI-360, CarlaSC, and PandaSet) share [one gated dataset](https://huggingface.co/datasets/HF-Boy/WorldOcc). [Register with Waymo](https://waymo.com/open/), accept its [terms](https://waymo.com/open/terms/) and request access on Hugging Face. This applies even if you only need nuScenes. Review the [per-collection terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md). For nuScenes and nuPlan, [register](https://www.nuscenes.org/nuscenes) and accept the [Motional terms](https://www.nuscenes.org/terms-of-use).
+All six archives (**825 reconstructed scenes** across nuScenes, Waymo, nuPlan-Occ, KITTI-360, Bench2Drive-V0.0.4, and PandaSet) share [one gated dataset](https://huggingface.co/datasets/HF-Boy/WorldOcc). The primary paper benchmark evaluates **818 clips** (31,583 keyframes) across the five full benchmarks (`nuScenes` 150, `Waymo` 202, `nuPlan-Occ` 200, `KITTI-360` 46, and `Bench2Drive-V0.0.4` 220), while the Hugging Face release ships **825 clips** by including all 7 `PandaSet` validation sequences (the paper separately reports a 3-clip `PandaSet` compatibility check on sequences `021`, `027`, and `095`). Legacy `nuPlan-100` (`nuPlan/WorldOcc-nuPlan-100.zip`) and `CarlaSC-27` (`CarlaSC/WorldOcc-CarlaSC-test.zip`) are **not** part of the current 825-scene release; they remain accessible only under the historical 532-scene revision below.
+
+[Register with Waymo](https://waymo.com/open/), accept its [terms](https://waymo.com/open/terms/) and request access on Hugging Face. This applies even if you only need nuScenes. Review the [per-collection terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md). For nuScenes and nuPlan, [register](https://www.nuscenes.org/nuscenes) and accept the [Motional terms](https://www.nuscenes.org/terms-of-use).
 
 Once approved, sign in with the approved account. Always pass the same pinned `--revision` for both archive downloads and `SHA256SUMS` verification, and extract into a fresh directory to avoid mixing revisions.
 
 ```bash
 python -m pip install -U 'huggingface_hub>=1.0,<2'
 hf auth login
-REV=7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091
+REV=fbf183192b846328946a49b12f881bc26120a925
 hf download HF-Boy/WorldOcc --repo-type dataset --revision "$REV" --include '*/*.zip' SHA256SUMS --local-dir cache/worldocc
 (cd cache/worldocc && shasum -a 256 -c SHA256SUMS)
 ```
 
-Expected SHA-256 digests for the current pinned revision [`7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091`](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091/SHA256SUMS) (**532 scenes, 6 datasets**):
+Expected SHA-256 digests for the current pinned revision [`fbf183192b846328946a49b12f881bc26120a925`](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/fbf183192b846328946a49b12f881bc26120a925/SHA256SUMS) (**825 scenes, 6 datasets**):
 
-| Archive | Scenes | SHA-256 (`7e1bf990`) |
+| Archive | Scenes | SHA-256 (`fbf18319`) |
 | --- | ---: | --- |
-| `nuScenes/WorldOcc-nuScenes.zip` *(Bench subset)* | 150 | `c03c6edaeb362cce973f457f117038c4cc03cd2dd9c12a943f0302a25e191e6a` |
-| `Waymo/WorldOcc-Waymo-val.zip` | 202 | `d2d5791a23bdeec72d929a51d59da008531e6feeec180bcf69837a8eba69dda4` |
-| `nuPlan/WorldOcc-nuPlan-100.zip` | 100 | `b43943e5913fe2671f9eb92b8fa7a3b2f5987c18d4be5d86a26b2032caabc25e` |
-| `KITTI-360/WorldOcc-KITTI-360-val.zip` | 46 | `39d918542e7c54c684ee142715c8ed2ac293252cc988f9d6dd5892be952bea4a` |
-| `CarlaSC/WorldOcc-CarlaSC-test.zip` | 27 | `f244113f32ac0d2491bb19b107031ed6094a189a0f20acd0aaf7e5f51e3a3386` |
-| `PandaSet/WorldOcc-PandaSet.zip` | 7 | `6e7dce9dd82de483b7671110480cf65f42385362b446e7813307e38a230f72af` |
+| [`nuScenes/WorldOcc-nuScenes.zip`](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/fbf183192b846328946a49b12f881bc26120a925/nuScenes/WorldOcc-nuScenes.zip?download=true) *(Bench subset)* | 150 | `c03c6edaeb362cce973f457f117038c4cc03cd2dd9c12a943f0302a25e191e6a` |
+| [`Waymo/WorldOcc-Waymo-val.zip`](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/fbf183192b846328946a49b12f881bc26120a925/Waymo/WorldOcc-Waymo-val.zip?download=true) | 202 | `d2d5791a23bdeec72d929a51d59da008531e6feeec180bcf69837a8eba69dda4` |
+| [`nuPlan-Occ/WorldOcc-nuPlan-val200.zip`](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/fbf183192b846328946a49b12f881bc26120a925/nuPlan-Occ/WorldOcc-nuPlan-val200.zip?download=true) *(official val split)* | 200 | `bd2537848dc676ae1f525e1dd9aaa1defa72d2bad543c8cbe96f58fc387fef5a` |
+| [`KITTI-360/WorldOcc-KITTI-360-val.zip`](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/fbf183192b846328946a49b12f881bc26120a925/KITTI-360/WorldOcc-KITTI-360-val.zip?download=true) *(updated 20 Hz tracks)* | 46 | `ed96981e132a76d437245cb137279e2c3b20917ed941bdf901e92f69302b9042` |
+| [`Bench2Drive/WorldOcc-Bench2Drive-val220.zip`](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/fbf183192b846328946a49b12f881bc26120a925/Bench2Drive/WorldOcc-Bench2Drive-val220.zip?download=true) *(V0.0.4, 44 × 5)* | 220 | `23efed80cb4db73753cba9cb4d39bb69ed6b6f35fdb5af138bcb16ebf0d55c73` |
+| [`PandaSet/WorldOcc-PandaSet.zip`](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/fbf183192b846328946a49b12f881bc26120a925/PandaSet/WorldOcc-PandaSet.zip?download=true) *(7 val; 3-clip paper check)* | 7 | `6e7dce9dd82de483b7671110480cf65f42385362b446e7813307e38a230f72af` |
 
-For a single collection, replace `'*/*.zip'` with its archive path above and verify against the matching line of [SHA256SUMS](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091/SHA256SUMS) before extracting. Run only the extraction commands for the collections you downloaded:
+For a single collection, replace `'*/*.zip'` with its archive path above and verify against the matching line of [SHA256SUMS](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/fbf183192b846328946a49b12f881bc26120a925/SHA256SUMS) before extracting. Run only the extraction commands for the collections you downloaded:
 
 ```bash
 python -m zipfile -e cache/worldocc/nuScenes/WorldOcc-nuScenes.zip data/WorldOcc
@@ -49,20 +51,22 @@ python -m tools.clip_map.bundle verify data/WorldOcc/nuScenes/maps
 python -m zipfile -e cache/worldocc/Waymo/WorldOcc-Waymo-val.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/Waymo/maps
 
-python -m zipfile -e cache/worldocc/nuPlan/WorldOcc-nuPlan-100.zip data/WorldOcc
-python -m tools.clip_map.assets inspect data/WorldOcc/nuPlan/maps/*.wmap > /dev/null
+python -m zipfile -e cache/worldocc/nuPlan-Occ/WorldOcc-nuPlan-val200.zip data/WorldOcc
+python -m tools.clip_map.assets inspect data/WorldOcc/nuPlan-Occ/*.wmap > /dev/null
 
 python -m zipfile -e cache/worldocc/KITTI-360/WorldOcc-KITTI-360-val.zip data/WorldOcc
-python -m tools.clip_map.bundle verify data/WorldOcc/KITTI-360/validation/maps
+python -m tools.clip_map.assets inspect data/WorldOcc/KITTI-360/validation/maps/*.wmap > /dev/null
 
-python -m zipfile -e cache/worldocc/CarlaSC/WorldOcc-CarlaSC-test.zip data/WorldOcc
-python -m tools.clip_map.assets inspect data/WorldOcc/CarlaSC/maps/*.wmap > /dev/null
+python -m zipfile -e cache/worldocc/Bench2Drive/WorldOcc-Bench2Drive-val220.zip data/WorldOcc/Bench2Drive
+python -m tools.clip_map.assets inspect data/WorldOcc/Bench2Drive/*.wmap > /dev/null
 
 python -m zipfile -e cache/worldocc/PandaSet/WorldOcc-PandaSet.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/PandaSet/maps
 ```
 
-> **Historical 405-scene revision (`75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9`):** The initial 2026-12-20 release contained 405 scenes across 4 collections (`nuScenes` 150, `Waymo` 202, `KITTI-360` 46, `PandaSet` 7) prior to updating `nuScenes`/`Waymo` with 6-DoF elevation and adding `nuPlan` (100) and `CarlaSC` (27). To reproduce or verify that historical snapshot, pin `REV=75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9` and check against [its revision-specific `SHA256SUMS`](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9/SHA256SUMS).
+> **Historical 532-scene revision (`7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091`):** The earlier 6-dataset snapshot contained 532 scenes (`nuScenes` 150, `Waymo` 202, legacy `nuPlan-100` 100, `KITTI-360` 46, legacy `CarlaSC-27` 27, `PandaSet` 7). Neither `nuPlan-100` nor `CarlaSC-27` is included in the current 825-scene release. To reproduce or verify that historical snapshot, pin `REV=7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091` and check against [its revision-specific `SHA256SUMS`](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091/SHA256SUMS).
+
+> **Historical 405-scene revision (`75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9`):** The initial 2026-12-20 release contained 405 scenes across 4 collections (`nuScenes` 150, `Waymo` 202, `KITTI-360` 46, `PandaSet` 7) prior to updating `nuScenes`/`Waymo` with 6-DoF elevation and adding `nuPlan` and `CarlaSC` (later superseded by `nuPlan-Occ` 200 and `Bench2Drive-V0.0.4` 220). To reproduce or verify that historical snapshot, pin `REV=75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9` and check against [its revision-specific `SHA256SUMS`](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/75f840d263dbdb0e22e8fe12d9c98f0cd9c1f0b9/SHA256SUMS).
 
 If a mirror is missing the pinned revision, use the official Hugging Face endpoint. Point the simulator at the extracted `maps/` directory, for example `data/WorldOcc/nuScenes/maps`. Verification opens every scene and can take several minutes for nuScenes. On a mismatch, download the pinned version again into a fresh directory. Keep the included notices with the scenes.
 

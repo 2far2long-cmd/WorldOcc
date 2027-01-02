@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2611.36881"><img alt="arXiv 2611.36881" src="https://img.shields.io/badge/arXiv-2611.36881-B31B1B?style=flat-square"></a>
+  <a href="https://arxiv.org/abs/2611.36881v2"><img alt="arXiv 2611.36881v2" src="https://img.shields.io/badge/arXiv-2611.36881v2-B31B1B?style=flat-square"></a>
   <a href="https://2far2long-cmd.github.io/page/"><img alt="Project page" src="https://img.shields.io/badge/Project-Website-315B88?style=flat-square"></a>
   <a href="https://2far2long-cmd.github.io/WorldOcc-Drive/"><img alt="Play WorldOcc Drive" src="https://img.shields.io/badge/WorldOcc_Drive-Play-00796B?style=flat-square"></a>
   <a href="https://huggingface.co/datasets/HF-Boy/WorldOcc"><img alt="Hugging Face · 825 validation scenes" src="https://img.shields.io/badge/Hugging_Face-825_scenes-D89B18?style=flat-square"></a>
@@ -37,7 +37,7 @@
 
 ## News
 
-- **`[2026-12-31]`** Updated [arXiv](https://arxiv.org/abs/2611.36881), expanded [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc) to **825 validation scenes across 6 datasets** (official `nuPlan-Occ` val & `Bench2Drive-V0.0.4`), and upgraded [WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/) with smooth 20 Hz dynamic traffic across all 6 datasets, 6-DoF elevation, online 6-camera visibility masking, and local `.wmap` drag-and-drop.
+- **`[2026-12-31]`** The **[v2 paper is ready](https://arxiv.org/abs/2611.36881v2)** on arXiv! Expanded [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc) to **825 validation scenes across 6 datasets** (official `nuPlan-Occ` val 200 & `Bench2Drive-V0.0.4` 220, plus updated 20 Hz dynamic tracks on `KITTI-360`), and upgraded [WorldOcc Drive](https://2far2long-cmd.github.io/WorldOcc-Drive/) with smooth 20 Hz dynamic traffic across all 6 datasets, 6-DoF elevation, online 6-camera visibility masking, and local `.wmap` drag-and-drop.
 - **`[2026-12-20]`** Released the open-source WorldOcc clip-map simulator, local multi-dataset scene builders, and initial Hugging Face scene archives.
 - **`[2026-11-27]`** Released the initial WorldOcc preprint on [arXiv](https://arxiv.org/abs/2611.36881v1).
 
@@ -58,34 +58,34 @@ python -m examples.clip_smoke
 
 The same vehicle crosses the road twice at 20 Hz with swept collision checks: coasting makes contact at 0.65 s, while braking clears the crossing through the end of the 3 s clip.
 
-## Scene assets (532 scenes across 6 datasets)
+## Scene assets (825 scenes across 6 datasets)
 
-Request access to **532 reconstructed 3D occupancy scenes** from [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc) (pinned revision [`7e1bf990`](https://huggingface.co/datasets/HF-Boy/WorldOcc/tree/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091)). One manually reviewed request covers all six collections. [Register with Waymo](https://waymo.com/open/) and accept the [Waymo terms](https://waymo.com/open/terms/) before requesting access, and review the [per-dataset terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md) before use.
+Request access to **825 reconstructed 3D occupancy scenes** from [HF-Boy/WorldOcc](https://huggingface.co/datasets/HF-Boy/WorldOcc) (pinned revision [`fbf18319`](https://huggingface.co/datasets/HF-Boy/WorldOcc/tree/fbf183192b846328946a49b12f881bc26120a925)). One manually reviewed request covers all six collections. [Register with Waymo](https://waymo.com/open/) and accept the [Waymo terms](https://waymo.com/open/terms/) before requesting access, and review the [per-dataset terms](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/main/LICENSE.md) before use.
 
 | Download | Coverage | Height layers | Terms |
 | --- | --- | --- | --- |
-| [nuScenes ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091/nuScenes/WorldOcc-nuScenes.zip?download=true) | All 150 validation scenes, 6,019 keyframes | 16 | [Motional terms](https://www.nuscenes.org/terms-of-use), CC BY-NC-SA 4.0 and [Occ3D notice](https://github.com/Tsinghua-MARS-Lab/Occ3D#license) |
-| [Waymo ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091/Waymo/WorldOcc-Waymo-val.zip?download=true) | 202 Occ3D-Waymo validation segments, 8,069 keyframes | 16 | [Waymo terms](https://waymo.com/open/terms/) and [Occ3D notice](https://github.com/Tsinghua-MARS-Lab/Occ3D#license) |
-| [nuPlan ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091/nuPlan/WorldOcc-nuPlan-100.zip?download=true) | 100 curated OpenScene scenarios, 3,740 keyframes | 12 | [nuPlan terms](https://www.nuscenes.org/terms-of-use) and CC BY-NC-SA 4.0 |
-| [KITTI-360 ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091/KITTI-360/WorldOcc-KITTI-360-val.zip?download=true) | 46 clips from SSCBench drive 0006, 1,812 keyframes | 12 | [CC BY-NC-SA 3.0](https://github.com/ai4ce/SSCBench/blob/main/dataset/KITTI-360/README.md#license) |
-| [CarlaSC ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091/CarlaSC/WorldOcc-CarlaSC-test.zip?download=true) | Full Cartesian/Test split (27 clips), 1,080 keyframes | 12 | CarlaSC / MotionSC research terms |
-| [PandaSet ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091/PandaSet/WorldOcc-PandaSet.zip?download=true) | 7 sequences from the [Duerr et al. validation list](https://arxiv.org/pdf/2103.02263#page=11), 560 source scans | 12 | CC BY 4.0 and PandaSet Dataset Terms of Use |
+| [nuScenes ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/fbf183192b846328946a49b12f881bc26120a925/nuScenes/WorldOcc-nuScenes.zip?download=true) | All 150 validation scenes, 6,019 keyframes | 16 | [Motional terms](https://www.nuscenes.org/terms-of-use), CC BY-NC-SA 4.0 and [Occ3D notice](https://github.com/Tsinghua-MARS-Lab/Occ3D#license) |
+| [Waymo ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/fbf183192b846328946a49b12f881bc26120a925/Waymo/WorldOcc-Waymo-val.zip?download=true) | 202 Occ3D-Waymo validation segments, 8,069 keyframes | 16 | [Waymo terms](https://waymo.com/open/terms/) and [Occ3D notice](https://github.com/Tsinghua-MARS-Lab/Occ3D#license) |
+| [nuPlan-Occ ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/fbf183192b846328946a49b12f881bc26120a925/nuPlan-Occ/WorldOcc-nuPlan-val200.zip?download=true) | 200 official validation split scenes (UniScene-V2), 8,000 keyframes | 12 | [nuPlan terms](https://www.nuscenes.org/terms-of-use) and CC BY-NC-SA 4.0 |
+| [KITTI-360 ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/fbf183192b846328946a49b12f881bc26120a925/KITTI-360/WorldOcc-KITTI-360-val.zip?download=true) | 46 clips from SSCBench drive 0006, 1,812 keyframes | 12 | [CC BY-NC-SA 3.0](https://github.com/ai4ce/SSCBench/blob/main/dataset/KITTI-360/README.md#license) |
+| [Bench2Drive ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/fbf183192b846328946a49b12f881bc26120a925/Bench2Drive/WorldOcc-Bench2Drive-val220.zip?download=true) | 220 stratified Bench2Drive-V0.0.4 scenes (44 scenarios × 5 routes), 7,683 keyframes | 12 | Apache-2.0 / Bench2Drive terms |
+| [PandaSet ZIP](https://huggingface.co/datasets/HF-Boy/WorldOcc/resolve/fbf183192b846328946a49b12f881bc26120a925/PandaSet/WorldOcc-PandaSet.zip?download=true) | 7 sequences from the [Duerr et al. validation list](https://arxiv.org/pdf/2103.02263#page=11), 560 source scans | 12 | CC BY 4.0 and PandaSet Dataset Terms of Use |
 
 Each `.wmap` archive (~60 KB per 20 s clip) stores static occupancy, continuous 6-DoF road elevation, time-varying traffic, and a reference ego trajectory—no MapAPI or HD lane graph required.
 
-> **Dataset notes:** Occ3D-nuScenes (150 scenes) and Occ3D-Waymo (202 scenes) include 16-layer occupancy and continuous 6-DoF road elevation; PandaSet occupancy is reconstructed from semantic LiDAR and tracked cuboids; KITTI-360 and CarlaSC retain moving voxels without per-actor IDs.
+> **Dataset & evaluation notes:** The primary paper benchmark evaluates **818 clips** (31,583 keyframes) across the five full benchmarks (`nuScenes` 150, `Waymo` 202, `nuPlan-Occ` 200, `KITTI-360` 46, and `Bench2Drive-V0.0.4` 220), while the Hugging Face release ships **825 clips** by adding the full 7-sequence `PandaSet` validation list (the paper separately reports a 3-clip `PandaSet` compatibility check on sequences `021`, `027`, and `095`). Occ3D-nuScenes (150) and Occ3D-Waymo (202) include 16-layer occupancy and continuous 6-DoF road elevation; `PandaSet` occupancy is reconstructed from semantic LiDAR and tracked cuboids; `KITTI-360` and `Bench2Drive` archives include 20 Hz dynamic actor tracks. The legacy `nuPlan-100` and `CarlaSC-27` archives from the historical 532-scene release are **not** part of the current 825-scene release (see [docs/DATA.md](docs/DATA.md#download-reconstructed-maps) for historical 532-scene and 405-scene revisions).
 
-Download, verify, and run a scene from the pinned Hugging Face revision (see [docs/DATA.md](docs/DATA.md#download-reconstructed-scenes) for all six SHA-256 digests and the historical 405-scene snapshot):
+Download, verify, and run a scene from the pinned Hugging Face revision (see [docs/DATA.md](docs/DATA.md#download-reconstructed-maps) for all six [SHA-256 digests](https://huggingface.co/datasets/HF-Boy/WorldOcc/blob/fbf183192b846328946a49b12f881bc26120a925/SHA256SUMS) and historical 532-scene / 405-scene snapshots):
 
 ```bash
 python -m pip install -U 'huggingface_hub>=1.0,<2'
 hf auth login
-REV=7e1bf9900ef24e9917fb4f889efd2b9e5cbb1091
+REV=fbf183192b846328946a49b12f881bc26120a925
 hf download HF-Boy/WorldOcc nuScenes/WorldOcc-nuScenes.zip SHA256SUMS --repo-type dataset --revision "$REV" --local-dir cache/worldocc
 (cd cache/worldocc && grep nuScenes SHA256SUMS | shasum -a 256 -c -)
 python -m zipfile -e cache/worldocc/nuScenes/WorldOcc-nuScenes.zip data/WorldOcc
 python -m tools.clip_map.bundle verify data/WorldOcc/nuScenes/maps
-python -m tools.bench_clip data/WorldOcc/nuScenes/maps/scene-0092.wmap
+python -m tools.bench_clip --clip-root data/WorldOcc/nuScenes/maps --n-scenes 1 --out worldocc-cpu-smoke.json
 ```
 
 ### Local scene builders
@@ -109,7 +109,7 @@ python -m tools.clip_map.assets inspect maps/waymo/*.wmap maps/nuplan/*.wmap map
 
 ## Acknowledgements
 
-We thank the teams who made the [scene builders](docs/DATA.md) and simulator components possible: [Occ3D](https://github.com/Tsinghua-MARS-Lab/Occ3D) (nuScenes and Waymo occupancy labels), [SSCBench](https://github.com/ai4ce/SSCBench) (KITTI-360 labels), [OpenScene](https://github.com/OpenDriveLab/OpenScene) and [UniScene](https://huggingface.co/datasets/Arlolo0/Nuplan-Occupancy) (nuPlan logs and occupancy), [CarlaSC](https://umich-curly.github.io/CarlaSC.github.io/), [PandaSet](https://pandaset.org/), and [HUGSIM](https://github.com/hyzhou404/HUGSIM) (vehicle controller reference).
+We thank the teams who made the [scene builders](docs/DATA.md) and simulator components possible: [Occ3D](https://github.com/Tsinghua-MARS-Lab/Occ3D) (nuScenes and Waymo occupancy labels), [SSCBench](https://github.com/ai4ce/SSCBench) (KITTI-360 labels), [OpenScene](https://github.com/OpenDriveLab/OpenScene) and [UniScene](https://huggingface.co/datasets/Arlolo0/Nuplan-Occupancy) (nuPlan logs and occupancy), [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive) (V0.0.4 interactive 3D occupancy scenarios), [PandaSet](https://pandaset.org/), [CarlaSC](https://umich-curly.github.io/CarlaSC.github.io/) (historical 532-scene release), and [HUGSIM](https://github.com/hyzhou404/HUGSIM) (vehicle controller reference).
 
 ## Citation and licensing
 
